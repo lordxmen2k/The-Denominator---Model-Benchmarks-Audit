@@ -1,0 +1,66 @@
+{
+  "pool": [
+    "watercolour",
+    "Swiss / International style",
+    "blueprint / technical drawing",
+    "holographic gradient",
+    "vaporwave",
+    "minimalist geometric",
+    "retro sci-fi pulp",
+    "woodcut / linocut",
+    "isometric 3D",
+    "paper-cut layers",
+    "vintage NASA poster",
+    "cyberpunk neon",
+    "art deco",
+    "ink and line art"
+  ],
+  "draws": [
+    {
+      "seed_material": "The Denominator: An Audit of the Benchmarks We Judge Models By | Tico Internet LLC | 2026-11-29",
+      "seed": 7380806528226667,
+      "draw_order": [
+        "vaporwave",
+        "cyberpunk neon",
+        "watercolour",
+        "art deco",
+        "isometric 3D",
+        "blueprint / technical drawing",
+        "vintage NASA poster",
+        "ink and line art",
+        "woodcut / linocut",
+        "holographic gradient",
+        "retro sci-fi pulp",
+        "paper-cut layers",
+        "Swiss / International style",
+        "minimalist geometric"
+      ],
+      "DRAWN": "vaporwave",
+      "verdict": "vaporwave --- clashed badly with the subject; redrawn once under the house rule"
+    },
+    {
+      "seed_material": "The Denominator: An Audit of the Benchmarks We Judge Models By | Tico Internet LLC | 2026-11-29 | redraw 1, the first draw clashed",
+      "seed": 24325852181630573,
+      "draw_order": [
+        "cyberpunk neon",
+        "Swiss / International style",
+        "vaporwave",
+        "isometric 3D",
+        "woodcut / linocut",
+        "minimalist geometric",
+        "blueprint / technical drawing",
+        "ink and line art",
+        "retro sci-fi pulp",
+        "holographic gradient",
+        "paper-cut layers",
+        "watercolour",
+        "art deco",
+        "vintage NASA poster"
+      ],
+      "DRAWN": "cyberpunk neon",
+      "verdict": "accepted"
+    }
+  ],
+  "method": "int.from_bytes(sha256(seed_material)[:8], 'big') % 2**55, then python random.Random(seed).randrange on a shrinking list, 14 draws",
+  "DRAWN": "cyberpunk neon"
+}

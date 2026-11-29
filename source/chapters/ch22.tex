@@ -51,8 +51,8 @@ condition that has already been found on the coding leaderboard.
 
 \begin{seamnote}{The thread}
 Saturation is the condition under which the effective size collapses.
-The ladder of Chapter~7 and the saturation index are two measurements of
-the same fact from two ends of the field.
+The ladder of Chapter~\ref{ch:ladder} and the saturation index are two
+measurements of the same fact from two ends of the field.
 \end{seamnote}
 
 \section{The mechanics: the spread shrinks into the noise}
@@ -148,8 +148,8 @@ Math-500 & March 2021 & 99.2\% & Flagged \\
 \end{tabular}
 \end{center}
 
-Three facts sit in that row. The benchmark is five years old. The best
-systems now score 99.2 per cent on it. And it is flagged for
+Three facts sit in that row. The benchmark was released in March 2021.
+The best systems now score 99.2 per cent on it. And it is flagged for
 contamination, which means some of that score may be recall of a
 solution the model has already seen rather than the ability to produce
 one.
@@ -164,11 +164,12 @@ historical artefact.
 \section{Why this is the same disease as the one in Part~II}
 
 The audit in Part~II did not use the word saturation, and it did not need
-to. It measured the effective size of a comparison set directly: the
-fraction of instances on which the members of the set disagree, which is
-0.94 across all 134 Verified submissions and 0.07 across the top two.
-That is a denominator that shrinks as the comparison set narrows, and a
-denominator of 0.07 cannot support the ordering printed above it.
+to. It measured the effective size of a comparison set directly
+(Chapter~\ref{ch:degenerate}): the fraction of instances on which the
+members of the set disagree, which is 0.94 across all 134 Verified
+submissions and 0.07 across the top two. That is a denominator that
+shrinks as the comparison set narrows, and a denominator of 0.07 cannot
+support the ordering printed above it.
 
 The saturation index is the same quantity viewed from the leaderboard
 rather than from the instance matrix. It asks a question that any reader
@@ -183,9 +184,11 @@ models are equal. It is that a score has been asked to carry an ordering
 it cannot carry, and has carried it anyway, in public, for two years.
 
 \begin{commonmyths}
-\item[\textbf{``Saturation means the task is solved.''}] It means the
+\item[
+\item[\textbf{``Saturation means the task is solved.''}]
+ It means the
 instrument has stopped separating the systems using it. A benchmark on
-which every leading system scores 99.2 per cent is not thereby a
+which the leading system scores 99.2 per cent is not thereby a
 finished task; it is a task with no measurable gradient left, which is a
 statement about the benchmark's ability to rank, not about the state of
 the science.
@@ -197,10 +200,10 @@ numbers no longer support, and no entry is marked as provisional.
 
 \item[\textbf{``Saturation is a property of the benchmark.''}] It is a
 property of the pair --- the benchmark together with the set of systems
-being compared on it. The same task can discriminate a model of 2024
-against a model of 2023 and fail to discriminate two models of 2026.
-Every instrument in this book has been a property of a pair, and the
-denominator is the half of the pair that the leaderboard does not show.
+being compared on it. The same task can discriminate a weak system from
+a strong one and fail to discriminate two strong ones. Every instrument
+in this book has been a property of a pair, and the denominator is the
+half of the pair that the leaderboard does not show.
 \end{commonmyths}
 
 \begin{keytakeaways}
@@ -219,3 +222,13 @@ secrecy. Public test data are not the cause of a benchmark's decay.
 was released in March 2021, its top score is now 99.2 per cent, and it
 is flagged for contamination.
 \end{keytakeaways}
+
+% ASK: BRIEF.md carries only three facts from the saturation paper's
+% Math-500 row: the release date (March 2021), the top score now (99.2%)
+% and the contamination flag. The paper's own table also gives a saturation
+% index for that row (Sindex = 0.92, banded "very high"), the second
+% placed score (Grok-4: 99.0) and the leading score at release (GPT-2:
+% 6.9), and the paper's property analysis reports which of the fourteen
+% properties the benchmark carries. None of these is in the brief, so
+% none is printed above. May the index value be quoted, and the table row
+% extended?

@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 13 — Twenty-nine points and eight point eight
+% =====================================================================
+
+\chapter{Twenty-Nine Points and Eight Point Eight}
+\label{ch:ranges}
+
+\thispagestyle{opener}
+
+Hold the model fixed and vary the loop, and the number moves further than
+the leaderboard moves as a whole.
+
+The model is \code{claude-3-5-sonnet}. On the Verified split it appears
+under nine different scaffolds. The worst of those nine resolves 168 of
+the 500 instances. The best resolves 317. The range is 149 instances, or
+29.8 percentage points.
+
+The entire spread of the top thirty submissions on that leaderboard is
+8.8 percentage points.
+
+That is the comparison, and it is the whole of this chapter: the choice
+of scaffold, with the model held constant, moves the score further than
+the whole leaderboard's top thirty moves. Everything else here is the
+audit of that statement.
+
+\section{The ranges in full}
+
+The 29.8-point figure is the largest case. Across every model on the
+leaderboard with at least two scaffolds, the median within-model scaffold
+range is 78 instances, or 15.6 percentage points. The reverse direction
+is almost as large: the median within-scaffold model range is 60
+instances, or 12.0 percentage points.
+
+\begin{center}
+\begin{tabular}{p{1.65in}p{0.85in}p{1.4in}}
+\toprule
+\textbf{Model} & \textbf{Scaffolds} & \textbf{Within-model range} \\
+\midrule
+\code{claude-3-5-sonnet} & nine & 168 to 317 instances (29.8 pp) \\
+\code{claude-4-sonnet} & eight & 99 instances \\
+\code{gpt-4o} & six & 78 instances \\
+Median over models with two or more scaffolds & & 78 instances (15.6 pp) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the table with the direction of travel in mind. At a fixed model,
+substituting one scaffold for another moves the score by a median of 78
+instances. At a fixed scaffold, substituting one model for another moves
+it by a median of 60. Those two numbers are the same order of magnitude,
+and they are the same order of magnitude as the 8.8-point spread of the
+top thirty, which is the spread the leaderboard prints and the industry
+argues about.
+
+\section{The floor under the ranges}
+
+A range means nothing until it is compared with the noise of the
+instrument. How far apart do two submissions of the \emph{same}
+configuration land?
+
+Five cells on the grid hold repeat submissions of the same scaffold and
+the same model at different dates. Their ranges are 13, 15, 27, 41 and
+116 instances, and the median of the five is 27 instances, or 5.4
+percentage points. That is the replication floor: the distance the
+instrument itself produces when nothing is changed except the date.
+
+Two things follow. The median within-model scaffold spread of 78
+instances exceeds that floor by 2.9 times, so the scaffold effect is
+not a rounding error dressed up as a finding. And the largest of the
+five repeat cells, at 116 instances, is larger than the median
+within-model scaffold range itself: some of what looks like a scaffold
+effect is a date effect wearing the same clothes.
+
+Chapter~\ref{ch:moving} takes the floor apart. Here it is the
+denominator against which the ranges are read.
+
+\begin{seamnote}{Two directions}
+At a fixed model the scaffold moves the score by a median of 78
+instances; at a fixed scaffold the model moves it by a median of 60. The
+leaderboard prints neither, only their sum.
+\end{seamnote}
+
+\section{The additive fit}
+
+The natural way to ask whether the loop can be separated from the model
+is to fit both at once. On the connected core of the grid, 20 cells
+spanning 10 scaffolds and 7 models, an additive model of the score,
+
+$y = \mu + \alpha_{\mathrm{scaffold}} + \beta_{\mathrm{model}}$,
+
+gives $R^2 = 0.989$, with a fitted scaffold-effect range of 37.6
+percentage points against 47.9 percentage points for the model effects, a
+ratio of 0.78.
+
+Two readings of that are available and only one of them is honest. The
+dishonest one is that the scaffold explains most of the score. The
+honest one is that on a sparse grid of this kind, almost all of the
+variation in resolved instances is accounted for by adding up a scaffold
+offset and a model offset, and that the two offsets are of the same
+order of magnitude. The scaffold effect is not a footnote to the model
+effect. It is the same size.
+
+The caveats are not decorative. These are observational associations on a
+sparse core, not causal effects and not fractions of variance explained.
+Team effort is confounded with the scaffold, because the teams who build
+the strongest loops are also the teams that tune hardest against this
+particular benchmark. Co-optimisation is confounded too, because a
+scaffold is usually developed against the model it will be shipped with.
+And the fitted ranges are not the raw ranges in the table above: a
+fitted offset spread over the scaffolds in the core and an observed score
+spread over the cells are two different quantities, and neither is a
+substitute for the other.
+
+\section{What the leaderboard cannot say}
+
+The point of all this is not that scaffolds are secretly more important
+than models. The fitted ranges, 37.6 against 47.9 percentage points,
+say the opposite if they say anything at all about magnitude: the model
+effect is the larger of the two.
+
+The point is that the leaderboard cannot tell a reader which is which.
+A row is a total. It is the sum of a model effect and a scaffold effect
+and, in five cells, a date effect, and the row does not say how the sum
+splits. To separate them, a reader would have to subtract something, and
+what they would need to subtract is a function of the model as well as of
+the scaffold, for reasons that Chapter~\ref{ch:interaction} will give in
+detail.
+
+What the leaderboard therefore cannot say is any of the following: which
+model is better; which scaffold is better; and, most importantly, that
+two rows ordered one above the other are ordered because of anything a
+reader can name. The ordering is real as an ordering of configurations.
+As an ordering of models it is an inference the artefact does not
+support.
+
+% FIGURE: fig:scaffold-ranges  -- scaffold and model ranges against the leaderboard spread
+
+The figure below sets the three numbers side by side: the spread the
+scaffold produces at a fixed model, the spread the model produces at a
+fixed scaffold, and the spread the whole top thirty produces. The
+middle two are the instrument's own properties. The third is the one
+that appears on the leaderboard.
+
+\begin{commonmyths}
+\item[
+\item[\textbf{``Scaffolds matter more than models.''}]
+ The fit gives a
+scaffold-effect range of 37.6 percentage points against 47.9 for models,
+a ratio of 0.78. The claim is not about which is larger. It is about
+what a leaderboard that prints only the pair can separate at all.
+
+\item[\textbf{``$R^2 = 0.989$ means the scaffold explains 98.9 per cent of the score.''}]
+ It is the fit of a two-way additive model on 20 cells,
+10 scaffolds and 7 models, and these are observational associations on
+a sparse core with team effort and co-optimisation confounded, not
+causal effects and not fractions of variance explained.
+
+\item[\textbf{``A 29.8-point swing means the leaderboard is
+nonsense.''}] It means the leaderboard's unit is a configuration. The
+instrument is measuring what it measures; what fails is the reading that
+treats a row as though it were a model.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item One model across nine scaffolds spans 149 instances, or 29.8
+percentage points, against a total top-thirty spread of 8.8 per cent.
+\item The median within-model scaffold range is 78 instances (15.6 pp);
+the median within-scaffold model range is 60 instances (12.0 pp).
+\item The replication floor is 27 instances, or 5.4 per cent. The median
+scaffold spread exceeds it by 2.9 times.
+\item An additive fit on the 20-cell connected core gives $R^2 = 0.989$,
+with fitted effect ranges of 37.6 pp for scaffolds and 47.9 pp for
+models.
+\item That is not a claim that scaffolds outweigh models. It is a claim
+that a leaderboard printing only the pair cannot separate them.
+\end{keytakeaways}

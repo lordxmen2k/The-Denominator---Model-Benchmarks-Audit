@@ -7,10 +7,10 @@
 
 \thispagestyle{opener}
 
-A leaderboard cell has no expiry date. A score from 2023 is printed in
-the same typeface, on the same background, in the same column, as a score
-from last month, and nothing on the page says which is which. That is
-defensible if scores do not go stale. They do.
+A leaderboard cell has no expiry date. A score from a previous year is
+printed in the same typeface, on the same background, in the same column,
+as a score from last month, and nothing on the page says which is which.
+That is defensible if scores do not go stale. They do.
 
 In July 2026, Sankalp Gilda of DeepThought Solutions and Shlok Gilda of
 Meta published a position paper with a plain title: \emph{Evaluation
@@ -101,7 +101,7 @@ leaderboards are read as evidence, and much shorter than the interval at
 which model families turn over. It is also shorter than the working life
 of the coding leaderboard this book has audited, whose maintainer stopped
 reporting scores on it in February 2026 and recommended that other
-developers do the same.
+developers do the same (Chapter~\ref{ch:retire}).
 
 The honest caveat is that six to twelve months is an estimate rather than
 a law, and that it varies with how fast the corpus is growing, how
@@ -145,10 +145,8 @@ the individual score.
 The first is prompt sensitivity. Minor formatting changes --- switching
 to a different enumerator style, reordering the answer choices, adjusting
 whitespace --- can swing model accuracy by ten percentage points or
-more. A ten-point swing from whitespace is larger than the entire spread
-of the top thirty entries on the coding leaderboard, which is 8.8
-percentage points. Whatever that leaderboard is measuring, it is not
-measuring something that survives a change of enumerator.
+more. Whatever that leaderboard is measuring, it is not measuring
+something that survives a change of enumerator.
 
 The second is reproducibility. Six years of reproducibility studies find
 that the majority of human natural-language-generation evaluations fail
@@ -168,8 +166,9 @@ The discrepancies are not distributed around the ordering; they are
 larger than the ordering.
 
 \begin{commonmyths}
-\item[\textbf{``The leaderboard reports one number, so there is one
-number.''}] There are at least two, one per aggregation rule, and on the
+\item[
+\item[\textbf{``The leaderboard reports one number, so there is one number.''}]
+ There are at least two, one per aggregation rule, and on the
 public HELM leaderboard the two disagree at the very top: the five
 leaders by mean and the five leaders by weakest link share no model at
 all. The rule is a choice, and a leaderboard that does not name it has

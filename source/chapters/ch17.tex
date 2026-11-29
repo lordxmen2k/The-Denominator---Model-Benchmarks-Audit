@@ -1,0 +1,242 @@
+% =====================================================================
+%  Chapter 17 — The benchmark retires itself
+% =====================================================================
+
+\part{The Maintainer's Confession}
+
+\chapter{The Benchmark Retires Itself}
+\label{ch:retire}
+
+\thispagestyle{opener}
+
+On 23 February 2026 OpenAI published a post with an unusual title:
+``Why SWE-bench Verified no longer measures frontier coding capabilities''.
+The post said that OpenAI would stop reporting scores on SWE-bench
+Verified, asked other developers to stop reporting them too, and
+recommended SWE-bench Pro in the meantime.
+
+SWE-bench Verified was OpenAI's own construction. The original SWE-bench
+came from Princeton; Verified was built in August 2024 by OpenAI, by
+annotating 1,699 randomly sampled problems, filtering out 68.3 per cent of
+them, and keeping 500. It became the instrument the industry used to
+measure coding agents, and it is the instrument this book audits. So the
+post of February 2026 is the benchmark's own maintainer saying, in print
+and with numbers attached, that the benchmark no longer measures what it
+is used to measure.
+
+The trigger was arithmetic. State-of-the-art progress had slowed from
+74.9 per cent to 80.9 per cent in six months, and OpenAI asked whether the
+failures that remained were model limitations or properties of the
+dataset.
+
+What came back was a measurement of the benchmark. OpenAI audited the 138
+Verified problems that o3 did not consistently solve across 64 independent
+runs. Each case was independently reviewed by at least six experienced
+software engineers, and any case an expert flagged was re-verified by an
+additional team. **59.4 per cent** of the 138 contained material issues in
+test design and/or problem description, rendering them extremely difficult
+or impossible even for the most capable model or human to solve. **35.5
+per cent** had strict test cases enforcing specific implementation details.
+
+There was a second finding, and the rest of this part follows it. All of
+the frontier models tested could reproduce the **gold patch** --- the
+human-written fix that serves as ground truth --- or verbatim
+problem-statement specifics, for certain tasks. Models that had seen the
+problems were more likely to succeed, because they had the extra
+information they needed to pass underspecified tests.
+
+\begin{seamnote}{What the maintainer concluded}
+Improvements on SWE-bench Verified no longer reflect meaningful
+improvements in real-world software development ability; they increasingly
+reflect how much the model was exposed to the benchmark at training time.
+\end{seamnote}
+
+\section{The question OpenAI asked}
+
+The six-month slowdown was not, on its own, a finding. Progress on a hard
+benchmark slows for ordinary reasons: the easy problems are gone, the
+remaining ones are hard, and the returns to engineering effort fall. A
+slowdown is also compatible with the interpretation that the benchmark had
+stopped discriminating.
+
+OpenAI's move was to ask a question that a slowdown alone cannot answer:
+are the remaining failures properties of the models, or properties of the
+tasks? Those two explanations have different remedies. If the models are at
+their limit, the benchmark has done its job and a new one is needed. If the
+tasks are broken, then the score is not measuring capability at all, and
+the remedy is to find out which tasks are broken and stop counting them.
+
+The second remedy is the one that can be carried out on evidence, and
+OpenAI chose it. That is the significance of this chapter in the book: the
+question was settled by measurement rather than by argument, and the
+measurement is reported with a denominator attached to every rate.
+
+Note what the question was not. It was not ``which model is best'', and it
+was not ``is the model good enough to ship''. It was a question about the
+instrument, asked by the people in the best position to ask it, and it
+produced a result that is uncomfortable for everybody who has been quoting
+the number.
+
+\section{What was audited, and what ``consistent'' meant}
+
+The audited set was defined by a rule: the 138 Verified problems that o3
+did not consistently solve, where consistency was judged over 64
+independent runs. The word doing the work is \emph{consistent}. A single
+failed run is not evidence of anything; a failure that survives 64
+independent attempts is.
+
+Two consequences follow from the selection rule, and both matter for how
+the headline percentage should be read.
+
+The first is that the audited subset is the hard tail of the benchmark, by
+construction. It is not a random sample of the 500 instances, and no
+statistic computed on it generalises to the benchmark as a whole without
+an argument. A reader who takes 59.4 per cent and applies it to 500
+instances is making an error of exactly the kind this book is about: the
+denominator has been quietly widened from the audited subset to the whole
+benchmark.
+
+The second is that the problems the frontier \emph{did} solve consistently
+were not part of this campaign, and that nothing in the February post
+reports on them. The audit examined the hardest 138 problems in the
+instrument and found them materially defective at a high rate. Whether the
+easier remainder is sound is a separate question, and the post does not
+answer it.
+
+There is a third consequence, which is the book's own subject. The audited
+subset sits in the region of the benchmark where the leaderboard's
+comparisons carry least information --- the instances that no top system
+resolves. The overlap between the two sets is not the same set, and no
+published analysis measures it; that is a gap, stated here as a gap. But
+the direction of the coincidence is the point of the part: the region of
+the benchmark where the instrument is least able to tell one frontier
+system from another is the region where its tasks are most likely to be
+broken.
+
+\section{Six engineers, and a second team}
+
+The method is the part of the post that generalises, so it is worth
+stating precisely.
+
+Every case was independently reviewed by at least six experienced
+software engineers. Six is not a quorum and not a poll; it is a threshold
+for disagreement. A reviewer who found an issue triggered a second stage:
+the case was re-verified by an additional team. Note the asymmetry. The
+second stage only ever saw cases that someone had already flagged, so it
+is a confirmation stage and not a re-audit. Its function is to stop a
+single mistaken flag from surviving, not to find defects that the first
+pass missed.
+
+Compare that with the curation of August 2024, which is the same instinct
+at a different scale. There, 93 software developers experienced in Python
+screened 1,699 random samples, each sample was labelled three times by
+separate annotators, and the ensemble took the highest severity of the
+three. Annotators had to pass onboarding tests against 50 hand-labelled
+samples first. Both designs use the same resource --- people who write
+this kind of code for a living --- and both put the burden of severity on
+the aggregate, so that one worried reviewer is enough to condemn a task.
+
+\section{What the audit found}
+
+Two figures carry the February post. The first: **59.4 per cent** of the
+138 audited problems contained material issues in test design and/or
+problem description, and were therefore, in OpenAI's words, extremely
+difficult or impossible even for the most capable model or human to solve.
+The second: **35.5 per cent** had strict test cases enforcing specific
+implementation details.
+
+The direction of this error is worth pausing on, because the popular
+account of broken benchmarks assumes every defect flatters the leader.
+It does not. A test that enforces an implementation detail the issue
+never specified rejects a correct fix, so it \emph{understates} the
+model's ability. A task that six experienced engineers describe as
+impossible, when the model also fails it, is scored as a failure that the
+model earned. The 59.4 per cent is an overstatement of difficulty, and
+therefore an understatement of capability.
+
+That is the opposite sign from the second finding of the same post, and
+from the category of broken task that inflates a score rather than
+deflating it. Chapter~\ref{ch:fourways} sets out all four. The suite of
+defects in an evaluation is not all one sign, which is why ``the benchmark
+is broken'' is not a usable conclusion: a reader needs to know which kind
+of broken, because the corrections point in opposite directions.
+
+\section{What the maintainer did}
+
+OpenAI stopped reporting SWE-bench Verified scores, recommended that other
+developers do the same, and recommended SWE-bench Pro in the meantime.
+
+What the post gives its reader is a judgement about the instrument and a
+recommendation about practice: 138 problems, six reviewers, two headline
+percentages, and a conclusion. It is not a remediation, and this book's
+account of the leaderboard does not depend on one: the per-instance
+verdicts the audit in Part~II uses are a different artefact, and they
+stand on their own.
+
+That distinction matters, because the shape of this chapter is unusual.
+The most damaging evidence against the benchmark came from the benchmark's
+own maintainer, and the maintainer's own account is the one a sceptical
+reader should trust least, since the same party recommended its successor.
+The reader's recourse is the same as anywhere else in this book: check the
+numbers against something the party did not write. The per-instance
+verdicts are published; the curation's own counts are published; the July
+2026 audit of the successor is published. Those three sets of numbers are
+independent of each other, and the argument of this part stands or falls
+on all three.
+
+\section{What the rest of this part does}
+
+Five chapters follow, and they are five ways in which a benchmark score can
+fail to mean what it claims.
+
+Chapter~\ref{ch:fourways} gives the taxonomy: the four categories of
+defective task that OpenAI's own audits produced, what each one does to a
+score, and the rate at which an independent audit of 168 benchmarks finds
+the same faults.
+
+Chapter~\ref{ch:goldpatch} follows the second finding of the February
+post, which is the more serious of the two, because it cannot be fixed by
+re-curing the benchmark. If the models have seen the answers, the
+instrument is measuring recall.
+
+Chapter~\ref{ch:successor} is the July 2026 post, in which OpenAI audits
+its own successor, finds that the successor has the same problem, and sets
+out a method that anyone can run.
+
+Chapter~\ref{ch:lucky} turns to the failure mode that is not about the
+tasks at all: agents that pass an evaluation without producing a correct
+patch.
+
+\begin{commonmyths}
+\item \textbf{``The 59.4 per cent is a property of the benchmark as a
+whole.''} It is a property of the 138 problems o3 did not consistently
+solve over 64 runs, and that subset is the hard tail by construction. The
+problems the frontier solved consistently were not audited by this
+campaign, and the post reports nothing about them.
+
+\item \textbf{``OpenAI retired the benchmark because progress stopped.''}
+The post gives two grounds: materially defective tasks in the audited
+subset, and exposure to the benchmark at training time. The six-month
+slowdown is what prompted the question; it is not the finding.
+
+\item \textbf{``The audit shows the models are weak.''} It shows the
+opposite sign for this category of defect. A test that enforces an
+implementation detail the issue never specified rejects a correct fix, so
+the audited tasks were scoring capable models as failures.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The benchmark's own maintainer stopped reporting its scores on
+23 February 2026 and asked the industry to do the same.
+\item The audited set was the 138 problems o3 did not consistently solve
+across 64 runs, so it is the hard tail by construction and not a sample of
+the 500.
+\item At least six experienced engineers reviewed each case, and any
+flagged case was re-verified by an additional team.
+\item 59.4 per cent of the audited problems were materially defective and
+35.5 per cent had strict tests; both are defects that understate
+capability.
+\item All frontier models tested could reproduce the gold patch or verbatim
+problem-statement specifics, which is a defect that no amount of
+re-curing removes.
+\end{keytakeaways}

@@ -1,0 +1,206 @@
+% =====================================================================
+%  Chapter 16 — No fixed correction
+% =====================================================================
+
+\chapter{No Fixed Correction}
+\label{ch:correction}
+
+\thispagestyle{opener}
+
+There is an obvious repair for a leaderboard that compares models and
+scaffolds together, and it does not work.
+
+The repair is arithmetic. If a row is the sum of a model effect and a
+scaffold effect, then subtract the scaffold effect and what is left is
+the model. Every evaluation that has ever reported an adjusted score has
+been doing something like this, usually without saying so.
+
+Chapter~\ref{ch:interaction} rules it out. The scaffold's contribution
+is not a constant that can be subtracted once and for all; it changes
+with the model inside it, in magnitude and in two observed cases in
+sign. The correction you would need for one model is wrong for another.
+
+\section{Why a fixed correction cannot work}
+
+Write the score of a configuration as $y = \mu + \alpha_{s} +
+\beta_{m} + \gamma_{s,m}$. The additive part, $\mu + \alpha_{s} +
+\beta_{m}$, is what a fixed correction assumes. The interaction term
+$\gamma_{s,m}$ is what it discards.
+
+That term is not a rounding error. It is the object the previous chapter
+measured: the difference between two scaffolds' gaps at two models,
+bootstrapped over the 500 instances. \code{epam-ai-run} against
+\code{sweagent} carries an interaction of +44 instances with an adjusted
+$p = 0.0035$. \code{agentless} against \code{epam-ai-run} carries
+$-75.5$ instances, $-15.1$ percentage points, with an adjusted
+$p < 0.001$. \code{autocoderover} against \code{epam-ai-run} carries
+$-83$ instances. Six of nine such tests survive Holm correction across
+the family of nine at $\alpha = 0.05$.
+
+A fixed correction estimates one $\alpha_{s}$ per scaffold and applies
+it everywhere. The reversal cases are precisely the places where
+$\alpha_{s}$ is not the same at two models, and in two of them it is not
+even the same sign. Subtracting the correction that suits the model at
+one end of the comparison will mis-rank the model at the other end, and
+the error is not a rounding of a hundredth of a percentage point. It is
+tens of instances.
+
+The audit's own summary is the plainest statement of it: the observed
+scaffold ordering depends on the model, and a fixed scaffold correction
+cannot recover a model ranking from these submissions.
+
+\section{What a leaderboard would have to record}
+
+The reversal is not an argument against correction in principle. It is an
+argument about what has to be in the record for a correction to be
+possible at all, and the list is short.
+
+\begin{center}
+\begin{tabular}{p{1.45in}p{2.6in}}
+\toprule
+\textbf{Field} & \textbf{What it licenses} \\
+\midrule
+Model identifier & Attributing the row to a model, and joining rows
+that used the same one. \\
+Scaffold identifier & Attributing the row to a loop, and subtracting the
+loop from the model. \\
+Harness version & Knowing what graded the row, so that two rows graded
+by different harnesses are not treated as one measurement. \\
+Date & Knowing when the row was true, and how long it stayed true.
+Contamination gives a static test set a shelf life of six to twelve
+months. \\
+Per-instance verdicts & Recomputing any of it: the effective size, the
+paired tests, the tiers. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Four of those five are fields in a row of a table. The fifth is the
+expensive one, and it is already done: the harness publishes the set of
+instances each submission resolved and the set it did not, which is why
+every number in this book could be recomputed by anyone who cared to do
+it.
+
+\section{The four questions}
+
+The audit protocol has five steps. Its first is to profile the effective
+size of the comparison set over nested comparison sets, and to say where
+that profile collapses, because where it collapses the ranks stop being
+readable. Its last is to estimate the instance budget needed for
+resolution. Put as questions, those two steps read as four.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[
+\item[\textbf{What can this comparison set distinguish?}]
+ How many
+instances separate its members at all: the effective size, as a
+fraction of the set, for the set itself and for every set nested inside
+it.
+
+\item[\textbf{Where does the profile collapse?}] At which level of
+nesting the effective fraction becomes too small to carry an ordering,
+so that a rank above a given row is no longer a statement about
+anything.
+
+\item[\textbf{What is left to read at the top?}] Which instances carry
+the ordering that remains: 285 solved by all ten of the top ten, 51 by
+none, 164 in between; and 378 by both of the top two, 86 by neither,
+36 in between.
+
+\item[\textbf{How many instances would it take?}] The budget for the
+gap being claimed, at a stated baseline and a stated power. Detecting a
+0.2 percentage-point gap, one instance in 500, at a 75 per cent baseline
+with 80 per cent power takes about 734,000 instances per system.
+\end{description}
+
+The first three questions are about the instrument as it stands, and they
+can be answered from the published verdicts alone. The fourth is the
+one that decides what to build. It says that no amount of care with a
+500-instance benchmark will produce a leaderboard that orders systems
+separated by one instance, and that a benchmark of the size required for
+that ordering is a different kind of object from the one the field has
+been using.
+
+\section{What it would cost}
+
+The other three steps of the protocol are also already written: explain
+the nesting coefficient against its score-implied null, test every pair
+with exact paired McNemar and report raw and Holm-adjusted p-values over
+a declared comparison family, and partition the ranking into tiers by
+comparing each entry to the current tier leader, reporting the
+sensitivity of the partition to requiring all current members to be
+non-significant. They are five steps, and the evidence they need is
+published per-instance verdicts.
+
+The normalisation that Chapter~\ref{ch:pair} had to perform by hand is
+a script. The fields in the table above are columns. The cost of doing
+this is a schema change and a line of validation code, applied to a
+thing that already exists in machine-readable form.
+
+It has not been done. Only 61 of the 134 Verified submissions carry a
+single usable model tag, and the rest have to be read by hand. Eighty per
+cent of benchmarks fail to acknowledge weaknesses in their own design,
+which is the finding of Zhu and their twenty-two co-authors, who audited
+agentic benchmarks for lucky passes and mis-estimated capability. The
+field's own survey of evaluation, by Sheikhi and others, describes an
+evaluation crisis and proposes a benchmark lifecycle covering design,
+validation, deployment, monitoring and retirement, which is to say that
+the instruments are supposed to be maintained, and mostly are not.
+
+\begin{seamnote}{The shape of the failure}
+The expensive part of this artefact is published and machine-readable.
+The cheap part, the identification of the system that produced it, is a
+free-text field, and it is missing.
+\end{seamnote}
+
+\section{What follows}
+
+The claim of this book is that a benchmark's score is a statement about
+a denominator, and that the denominator shrinks as the comparison set
+narrows. Part~II took that apart on the arithmetic. This part has taken
+it apart on the other side: the quantity being divided is not a model,
+it is a configuration, and the configuration is not written down.
+
+So the repair is not a bigger benchmark, though the arithmetic says a
+bigger one would be needed for the resolutions the field wants. The
+repair is a record that says what it ran. A leaderboard that cannot say
+which system produced a score has not measured the thing it appears to
+have measured, and no amount of downstream statistics will put that back.
+
+\begin{commonmyths}
+\item[\textbf{``Just subtract the scaffold effect.''}] The scaffold's
+effect is model-dependent. Two of the observed interactions change sign
+between models, so the correction that suits one model mis-ranks
+another.
+
+\item[\textbf{``The problem is that the benchmark is too small.''}] That
+is a different problem, and it is real: separating a one-instance gap
+at a 75 per cent baseline with 80 per cent power takes about 734,000
+instances per system. The failure in this chapter is not resolution. It
+is that the artefact does not record what it compares.
+
+\item[\textbf{``The metadata can be tidied up later.''}] It was tidied up
+by hand for this book, and a wrong cell join or a wrong cell split
+produces no error message anywhere. Every range in Part~III rests on
+that grid, and nothing else exists to check it against.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item A fixed scaffold correction assumes one offset per scaffold that
+holds at every model. The observed interactions are +44, $-75.5$ and
+$-83$ instances, and six of nine survive Holm correction.
+\item A correctable leaderboard needs five fields: model identifier,
+scaffold identifier, harness version, date and per-instance verdicts.
+Four are columns in a table, and the fifth is already published.
+\item The protocol's first and last steps read as four questions: what
+the comparison set can distinguish, where the profile collapses, what
+is left to read at the top, and how many instances the claimed
+resolution would need.
+\item One instance in 500 needs about 734,000 instances per system to
+separate at 80 per cent power, so the resolution wanted and the record
+needed are two separate problems.
+\item The expensive part of the artefact is machine-readable and public.
+The cheap part, naming the system that produced it, is missing.
+\end{keytakeaways}

@@ -1,0 +1,141 @@
+% =====================================================================
+%  Chapter 15 — The ordering reverses
+% =====================================================================
+
+\chapter{The Ordering Reverses}
+\label{ch:interaction}
+
+\thispagestyle{opener}
+
+Two scaffolds were compared with one another on two models, and the
+comparison gave two different answers.
+
+\code{epam-ai-run} leads \code{sweagent} by 95 instances at
+\code{claude-3-5-sonnet}. At \code{claude-4-sonnet} it leads by 51. The
+two differences are the same quantity measured twice, and the difference
+between them is an interaction of +44 instances, which survives Holm
+correction over the family of nine tests with an adjusted $p = 0.0035$.
+
+The sharper cases are the ones where the sign changes.
+\code{agentless} against \code{epam-ai-run} reverses sign between
+\code{claude-3-5-sonnet} and \code{gpt-4o}: the interaction is $-75.5$
+instances, or $-15.1$ percentage points, with an adjusted $p < 0.001$.
+\code{autocoderover} against \code{epam-ai-run} reverses as well, by
+$-83$ instances.
+
+Six of the nine cell-mean interaction tests remain significant after
+Holm correction across all nine tests at $\alpha = 0.05$. These are not
+oddities at the edge of the family. They are what the family looks like.
+
+\section{The method}
+
+The quantity under test is a paired difference-in-differences. For a
+pair of scaffolds $s_1$ and $s_2$ and a model $m$, the gap is
+
+$\delta(m) = \mathrm{score}(s_1, m) - \mathrm{score}(s_2, m)$,
+
+and the interaction is the change in that gap between two models,
+$\delta(m_1) - \delta(m_2)$.
+
+The pairing does the work. Both systems are graded by the same official
+harness on the same 500 instances, so instance difficulty cancels in the
+difference: whatever the instances are like, they are like it for both
+systems. What remains in the difference is the part of the score that
+distinguishes the two configurations. Subtracting that difference
+across two models removes everything the two models have in common and
+leaves only what depends on the pairing.
+
+The sampling distribution comes from bootstrapping over the 500
+instances: resample the instances with replacement, recompute both
+gaps and the interaction on each resample, and read the distribution of
+the result. The instances are the right unit because they are the shared
+randomness. Two submissions are not two independent draws from a
+population of attempts; they are two measurements on the same items.
+
+The tests are run on cell means, and there are nine of them. Holm
+correction is applied across that family of nine, not across each
+comparison separately, so the reported adjusted $p$-values are what
+survive the whole family rather than one test at a time.
+
+\section{What the reversals rule out}
+
+Suppose the scaffold contributed to a score in a way that did not depend
+on the model: a fixed offset, the same at every model, the same way for
+every pair. Then $\delta(m)$ would be the same number for every $m$, the
+interaction $\delta(m_1) - \delta(m_2)$ would be zero, and all nine
+tests would come back null. Six do not.
+
+The magnitudes are not small either. The interaction between
+\code{epam-ai-run} and \code{sweagent} is +44 instances between
+\code{claude-3-5-sonnet} and \code{claude-4-sonnet}. The interaction
+between \code{agentless} and \code{epam-ai-run} is $-75.5$ instances,
+and between \code{autocoderover} and \code{epam-ai-run} it is $-83$.
+These are gaps of the same order as the ranges of Chapter~\ref{ch:ranges}
+and far larger than the median gap between adjacent ranks, which is one
+instance.
+
+A change of magnitude is suggestive. A reversal is decisive. When
+\code{agentless} and \code{epam-ai-run} trade places between two models,
+the ordering of the two scaffolds is a property of the pair of models
+and scaffolds, not a property of either one. There is no version of the
+leaderboard on which the same two rows mean the same thing for every
+model on the sheet.
+
+\section{What this means for a leaderboard}
+
+A leaderboard prints one number per row and presents the rows as an
+ordering. It has been established in Part~II that the ordering cannot
+be read as a separation between adjacent rows. Chapter~\ref{ch:moving}
+established that the rows are snapshots of configurations whose
+configuration is not recorded. This chapter establishes the third thing:
+the components of the rows are not separable, because their ordering
+depends on which model you hold fixed.
+
+The consequence for the reader is precise. The observed scaffold
+ordering depends on the model, and a fixed scaffold correction cannot
+recover a model ranking from these submissions. Not because the
+correction is hard to estimate, but because there is no constant to
+estimate. The correction you would need for one model is wrong for
+another, and in two of the observed cases it has the wrong sign.
+
+% FIGURE: fig:interaction-reversals  -- the scaffold ordering reverses with the model
+
+The figure below plots the model-specific gap for each pair of scaffolds
+that was tested across two models, so that a reversal appears as two bars
+of opposite sign rather than as a number to be interpreted.
+
+\begin{deeper}{Go deeper: what the interaction test does and does not say}
+It does say something precise. It says that, for these cells of this
+grid, the gap between two scaffolds is not the same at two models, by
+more than the instances can be expected to wobble on their own.
+
+It does not say that one scaffold is better for a model in general. The
+tests run on the cell means of a sparse grid, and a reversal observed
+between two models that happen to share a scaffold is a statement about
+those cells, not a theorem about the scaffolds. Nor does it identify a
+cause. A scaffold that reverses order against another scaffold may do so
+because the prompt templates suit one model's style and not another's,
+or because the tool set exposes a capability one model uses well. The
+audit measures the reversal; it does not diagnose it.
+
+That distinction matters for the next chapter, which is about what to do
+with a reversal once you have one. A cause you can name can be adjusted
+for. What the reversal demonstrates is that the adjustment is not
+constant, and that is enough.
+\end{deeper}
+
+\begin{keytakeaways}
+\item \code{epam-ai-run} leads \code{sweagent} by 95 instances at one
+model and 51 at another, an interaction of +44 with Holm-adjusted
+$p = 0.0035$.
+\item \code{agentless} against \code{epam-ai-run} reverses sign between
+two models, $-75.5$ instances ($-15.1$ pp) with adjusted $p < 0.001$;
+\code{autocoderover} against \code{epam-ai-run} reverses by $-83$.
+\item Six of nine cell-mean interaction tests survive Holm correction
+across the family of nine at $\alpha = 0.05$.
+\item The test is a paired difference-in-differences,
+$\delta(m) = \mathrm{score}(s_1, m) - \mathrm{score}(s_2, m)$,
+bootstrapped over the 500 instances.
+\item The observed scaffold ordering depends on the model, so no fixed
+scaffold correction can recover a model ranking from these submissions.
+\end{keytakeaways}

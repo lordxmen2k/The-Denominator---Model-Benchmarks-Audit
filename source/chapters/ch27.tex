@@ -1,0 +1,214 @@
+% =====================================================================
+%  Chapter 27 — What remains open
+% =====================================================================
+
+\chapter{What Remains Open}
+\label{ch:open}
+
+\thispagestyle{opener}
+
+An audit that closes by claiming everything is settled is not an audit.
+It is a sales document. This one closes with a list of things it does
+not know, and the list is longer than the list of things it does.
+
+The list matters for a specific reason. Every argument in this book has
+been an argument about an instrument: what a leaderboard's denominator
+is, what its ordering can carry, what its metadata omits, what its
+maintainer found when it looked inside. That kind of argument can be
+settled. If the per-instance verdicts are published and the snapshot is
+dated, the arithmetic can be redone by anyone who wants to redo it. But
+an argument about instruments sits next to a larger set of arguments
+about models, about contamination, about scaffolds and about the
+structure of the field, and those are not settled by this audit or by
+any audit yet.
+
+Here is what remains open, in the order of how much it would change the
+conclusions if it were resolved.
+
+\section{Non-rejection is not equivalence}
+
+The audit establishes what a comparison set can support. It does not
+establish that two systems are the same, and the distinction is not a
+technical nicety.
+
+On the audited leaderboard, not one of the 29 adjacent pairs among the
+top thirty is separable at $\alpha = 0.05$; widening the test to rank
+distances of two through five leaves the count at zero, and the smallest
+adjacent p-value is 0.545. Across all 435 pairs in the top thirty, 194
+are separable without correction and 41 survive Holm--Bonferroni over
+the whole family. Membership in a descriptive tier does not establish
+equivalence either, and non-significance is not transitive: three
+systems can each fail to separate from the others while separating
+sharply from one another.
+
+Two systems that the instrument cannot tell apart are not thereby the
+same system. They are systems the instrument cannot tell apart, and
+that is a much weaker and much safer claim. It is also the only claim
+the evidence reaches.
+
+\section{No sample size fixes a task whose tests are wrong}
+
+The resolution arithmetic in this book proposes a solution to a problem
+of resolution. It does not touch a problem of validity.
+
+Of the 138 problems that o3 failed to solve consistently, audited
+across 64 independent runs and reviewed by at least six experienced
+software engineers each, 59.4 per cent contained material issues in test
+design or problem description, and 35.5 per cent enforced specific
+implementation details. On the successor benchmark, the pipeline flagged
+286 tasks, confirmed 200 of them (27.4 per cent) as broken, and human
+reviewers identified 249 (34.1 per cent), with OpenAI's estimate at about
+30 per cent. The reviewer's judgement overlapped the agent pipeline in 74
+per cent of cases, and in no flagged task was ``not broken'' the most
+common human label.
+
+The successor was built by people who had read the original's failures.
+That it has the same defect rate is the finding: this is a property of
+the task, not of the curation. No number of instances repairs a test that
+enforces a requirement the prompt never stated, and a benchmark that
+resolved ten thousand such tasks would resolve them all wrongly.
+
+\section{The detection problem is unsolved, and the contamination rate is unknown}
+
+Statistically detecting whether a model was trained on a benchmark is
+not solved. Against frontier industry models the leading methods solve
+201 of 335 detection challenges, 60 per cent, and the failures are
+structural rather than incidental: distribution shift between the suspect
+and validation sets, and the scale gap between a benchmark and a
+pre-training corpus.
+
+The consequence is that the contamination rate of frontier models is
+unknown, and unknowable from the outside. Weights are closed and
+training corpora are closed, so the only measurements available are
+indirect ones and the strongest indirect evidence is not statistical at
+all: in February 2026 the benchmark's maintainer reported that all
+frontier models tested could reproduce the gold patch, or verbatim
+problem-statement specifics for certain tasks. That evidence was
+obtained with access. The sharpest systematic measurements available
+from outside --- 96 per cent of HumanEval problems leaking with their
+reference implementations in one public base model, 85 per cent of
+OpenBookQA questions with their answers, against 9 per cent and none in
+another --- are measurements of the models whose data is open, which is
+exactly the population for which the rates are known rather than
+guessed.
+
+The number that matters most to the interpretation of every score in
+this book is not known, and this method cannot discover it.
+
+\section{The scaffold's contribution is confounded}
+
+The scaffold and model effects in the additive fit are observational
+associations on a sparse core: 20 cells, 10 scaffolds and 7 models, with
+$R^2 = 0.989$, a fitted scaffold-effect range of 37.6 percentage points
+against 47.9 for models, and a ratio of 0.78. They are not causal
+effects and not fractions of variance explained. Team effort and
+co-optimisation are confounded with the scaffold: the teams whose
+scaffolds score well are the teams that tuned those scaffolds against
+this benchmark, and the leaderboard cannot separate the two.
+
+The interaction findings sharpen rather than resolve this. The scaffold
+ordering reverses with the model, so no fixed correction can recover a
+model ranking from these submissions --- but the reversals are also
+observed, not experimental. Nobody ran the same scaffold with the same
+model under controlled conditions; the cells are filled by whoever
+submitted what they had.
+
+\section{The problem may be structural, and this audit covers one artefact}
+
+The benchmark's own retreat is the strongest evidence on this point.
+The organisation that built the coding benchmark stopped reporting its
+scores, published its reasons, and recommended that other developers do
+the same (Chapter~\ref{ch:retire}) --- and then found the same defect
+in its successor (Chapter~\ref{ch:successor}). A separate study of
+sixty benchmarks found nearly half of them saturated, at rates rising
+with the benchmark's age. The field's own survey calls its condition an
+evaluation crisis and identifies three pathologies across the whole
+discipline. The natural reading is that one rotten benchmark was the
+visible instance of a general condition, and the honest position is that
+this book has demonstrated the condition on one artefact in detail and
+gestured at it elsewhere.
+
+The scope of the artefact is also finite. The audit covered 254
+submissions across four public splits. On the Lite split, 84 submissions
+over 299 instances share only 93 instances with Verified, 31 per cent of
+the set, so the two splits are not two views of the same benchmark. On
+the multimodal split, 12 of 22 submissions publish per-instance verdicts
+over 301 instances; the other ten record a count and a list cannot be
+reconstructed, so they cannot support per-instance analysis at all. And
+the snapshot is a snapshot: it was taken on 30 July 2026, and the
+leaderboard has moved since.
+
+\section{What the audit does establish}
+
+Three things, and they are enough to be worth the reading.
+
+The artefact can be audited. There is one official harness, one instance
+set, a published verdict for every submission on every instance, a
+dated snapshot, and a frozen analysis manifest in the paper's
+supplementary package. Nothing in this book rests on a vendor page, a
+press release or a news item, and every number can be recomputed by a
+reader with the published verdicts and patience. That is rare, and it is
+the reason the book exists.
+
+The audit reproduces. The effective sizes, the decomposition of 285 and
+51 and 164, the nesting coefficients, the McNemar results, the power
+arithmetic and the tiers are all functions of published data. A reader
+who disputes the conclusion can re-derive the arithmetic rather than
+argue with the author.
+
+And the numbers do not support the ordering they are used to support.
+The ordering of the top thirty is carried by 164 instances of 500; the
+ordering of the top two by 36; not one adjacent pair among the top
+thirty is statistically separable from its neighbour; the effective
+fraction of the comparison set is 0.33 over the top ten and 0.07 over
+the top two, against 0.94 over all 134 submissions.
+
+That is a statement about a comparison set, and it is the statement the
+evidence supports. It is not a statement that the models are equal, and
+it is not a statement that the benchmark is worthless. A benchmark with
+a denominator of 164 instances can still answer a great many questions
+about the systems using it --- it simply cannot answer the one that the
+ranking pretends to answer, which is which of the top thirty is better
+than which.
+
+\begin{commonmyths}
+\item[
+\item[\textbf{``The top thirty are statistically indistinguishable, so they are equal.''}]
+ The tests are about whether the instrument can
+separate the systems, and the answer is that it cannot. Two systems the
+instrument cannot tell apart may differ enormously, may differ in the
+direction that matters to a user, and may be separable on a larger task
+set or under a different harness. What has been shown is that the
+leaderboard's ordering is not readable from its own numbers.
+
+\item[\textbf{``With enough instances, the ranking would appear.''}] The
+ranking would appear because the test would have the power to detect a
+difference, and the difference it would detect is the one instance of
+500 that currently separates the entries. The point of publishing the
+budget is to let a reader see that the number they want is the number
+the instrument cannot supply.
+
+\item[\textbf{``The audit says the benchmark should be thrown away.''}]
+It says the opposite, in a narrower way. A benchmark with a small
+denominator is still a good instrument for coarse comparisons, for
+tracking a family's progress over years, and for catching regressions in
+a system's own harness. What it cannot do is what its leaderboard claims
+it does.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Non-rejection is not equivalence. The audit establishes what the
+comparison set can support, not that the models are the same.
+\item No sample size repairs a task whose tests are wrong: 59.4 per cent
+of the 138 hardest audited problems were materially defective, and the
+successor benchmark repeats the defect.
+\item Contamination detection solves 201 of 335 challenges against
+frontier models, so the contamination rate of frontier models is unknown
+and unknowable from outside.
+\item The scaffold's apparent contribution is confounded with team effort
+and co-optimisation, and the interaction reversals are observed rather
+than experimental.
+\item The artefact can be audited, the audit reproduces from published
+per-instance verdicts, and the numbers do not support the ordering they
+are used to support.
+\end{keytakeaways}

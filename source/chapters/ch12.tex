@@ -1,0 +1,204 @@
+% =====================================================================
+%  Chapter 12 — A leaderboard entry is a pair
+% =====================================================================
+
+\part{The Scaffold}
+
+\chapter{A Leaderboard Entry Is a Pair}
+\label{ch:pair}
+
+\thispagestyle{opener}
+
+Three times on the Verified leaderboard, the same configuration appears.
+The scaffold is \code{epam-ai-run}. The model tag is
+\code{claude-3-5-sonnet}. The three submissions were made on three
+different dates, and they resolved 198, 277 and 314 instances of the 500.
+
+A reader who has not been told what an agent scaffold is will read those
+three rows as three attempts by one model, and will conclude that the
+model is unstable: it swings by 116 instances between one day and the
+next. That conclusion would be wrong. The model was the same on all three
+days. What changed was the machinery around it, and the leaderboard does
+not say what the machinery was.
+
+Every number in this part comes from the audit of the leaderboard
+snapshot published on 30 July 2026 by Liu, Liu, Sun, Luo and Guo
+(arXiv:2609.17394), which recomputes its figures from the published
+per-instance verdicts of the 134 submissions on the Verified split.
+
+\section{What a leaderboard row contains}
+
+Strip the formatting off a row and it says: a name, a count of resolved
+instances out of a fixed set of 500, a date, and a model tag in a
+metadata field. The score is a property of a configuration, not of a
+model, because the configuration is what was actually run.
+
+A model is the component that turns a prompt into text. A scaffold is
+everything around it that decides what the model is asked, what it may
+call, what it reads back, when it gives up and what it tries next: the
+agent loop, the tool set, the retrieval policy, the control policy, the
+prompt templates, the retry rules, the harness version. A submission to
+the leaderboard is one model inside one scaffold, graded by one harness,
+on one set of instances, on one day.
+
+The benchmark's own documents show how much of the score the loop
+carries. In August 2024, when OpenAI published SWE-bench Verified, the
+best open-source scaffold, Agentless, doubled its previous 16 per cent
+on SWE-bench, and GPT-4o resolved 33.2 per cent of Verified. Two
+different instruments, two different numbers, and neither of them says
+which of the two things was being changed. The leaderboard printed a
+total. It never printed the components.
+
+\section{What the loop is for}
+
+The rules of the benchmark are unforgiving in a way that puts the loop
+under pressure. The model is given the issue text and the repository
+state before the fix. It never sees the tests. It produces a patch, and
+the harness applies that patch to a fresh copy of the repository and runs
+both test families, and the submission passes an instance only if
+\emph{every} test passes.
+
+That last condition is the whole difficulty. A single test that asserts
+an implementation detail the issue text never mentioned will reject a
+patch that is functionally correct, and the benchmark will score it as a
+failure. The loop is what decides how hard the system works at getting
+past that: which files to open first, whether to read the repository
+before editing or after, whether a failing test output is fed back for a
+second attempt, how many candidates are tried, and when to stop.
+
+Two scaffolds running the same model are therefore two different
+algorithms, and the score is the output of the algorithm rather than of
+the model alone. This is why the entry has to be read as a pair, and it
+is why the pair is what the rest of this part measures.
+
+\section{The metadata defect}
+
+Only 61 of the 134 submissions on the Verified split (46 per cent) carry
+a single usable model tag. The tag is a free-text field written by
+whoever submitted the entry, and it is not consistently written. The same
+model appears as \code{claude-sonnet-4} in one row and
+\code{claude-4-sonnet} in another. Some entries carry a date suffix and
+some do not. At least one carries a URL where an identifier belongs.
+
+The consequence is mechanical. A row without a usable tag cannot be
+attributed to a model from the published record at all. Attributing it
+requires a human to read the submission name, decide which strings name
+the same model, and write the decision down. Seventy-three submissions
+were attributed that way for this part of the book, and the decisions are
+not recorded anywhere else.
+
+\section{What hand-normalising costs}
+
+Normalised by hand, the 134 submissions resolve into 34 scaffolds, 30
+models and 55 occupied cells, five of which hold more than one
+submission.
+
+\begin{center}
+\begin{tabular}{p{2.55in}p{1.45in}}
+\toprule
+\textbf{Quantity} & \textbf{Value} \\
+\midrule
+Verified submissions with per-instance verdicts & 134 \\
+Submissions carrying a single usable model tag & 61 (46\%) \\
+Distinct scaffolds after hand normalisation & 34 \\
+Distinct models after hand normalisation & 30 \\
+Occupied model--scaffold cells & 55 \\
+Cells holding more than one submission & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The grid is sparse, and that is a structural fact about the artefact
+rather than a comment on it: a leaderboard of 134 entries occupies 55
+distinct configurations, so most of the table is empty and a few cells
+carry several entries. The 55 cells are not a rectangle either. Some
+models appear with many scaffolds and some with one; some scaffolds
+appear with many models and some with one. Only a small connected
+sub-grid has every row and column filled, and it is that sub-grid, 20
+cells across 10 scaffolds and 7 models, which any attempt to attribute
+score variation to the scaffold or to the model has to be built on.
+
+The cost of building the grid by hand is not the hours. It is that the
+errors are silent. Join two scaffolds that should have been separate and
+the apparent scaffold range shrinks. Split one that should have been
+joined and the range grows. A tag read as the wrong model moves an entry
+into the wrong cell, and the entry then contributes to a range it does
+not belong to. None of these produces an error message. None of them is
+visible in the artefact. The published record holds the raw strings and
+the resulting grid; the reasoning that connects them exists only in the
+notebook of whoever did the reading.
+
+That grid is what the rest of this part is computed on. The within-model
+scaffold ranges of Chapter~\ref{ch:ranges}, the replication floor of
+Chapter~\ref{ch:moving} and the interaction tests of
+Chapter~\ref{ch:interaction} all read the cells this process produced. If
+the normalisation is wrong, all of it is wrong, and there is no second
+source to check it against.
+
+\begin{seamnote}{The unit of the row}
+A leaderboard entry names a configuration, not a model: a model, a
+scaffold, a harness version and a date. The date and the score are
+recorded. The rest is inferred from a name.
+\end{seamnote}
+
+\section{What a benchmark has to record to license a comparison}
+
+A benchmark cannot license a model comparison when it does not record
+what was compared in machine-readable form. That is not a preference for
+tidier metadata. It is the difference between a number and a claim.
+
+Consider the fields a reader would need in order to say what a row
+means: an identifier for the model, an identifier for the scaffold, the
+version of the harness that graded it, the date it ran, and the
+per-instance verdicts. Four of those five are single fields in a row of
+a table. The fifth is the expensive one, and it is done: the harness
+releases the set of instances each submission resolved and the set it
+did not, so every number in this book could be recomputed from the
+artefact by anyone who cared to do it.
+
+The identification of the system that produced those verdicts is a
+free-text field written by whoever pressed submit, and that is the
+cheap one, and it is not done.
+
+The consequence is narrow and worth stating exactly. From the published
+record, nobody can say that one model is better than another model,
+because the entries are pairs and the pairs are not separated.
+Chapter~\ref{ch:ranges} will show how much the loop alone moves the
+number. Chapter~\ref{ch:moving} will show what happens to a pair when
+the date changes. Chapter~\ref{ch:interaction} will show that the
+ordering of the loops themselves changes with the model. And
+Chapter~\ref{ch:correction} will show that the missing fields are the
+reason no correction can rescue the comparison afterwards.
+
+\begin{commonmyths}
+\item[
+\item[\textbf{``The leaderboard ranks models.''}]
+ It ranks
+configurations. Only 61 of the 134 Verified submissions carry a usable
+model tag, and the rest have to be attributed by a human before anything
+can be said about models at all.
+
+\item[\textbf{``The model tag identifies the model.''}] It is free text.
+\code{claude-sonnet-4} and \code{claude-4-sonnet} name the same model,
+some rows carry a date suffix and one carries a URL where an identifier
+belongs.
+
+\item[\textbf{``The scaffold is packaging.''}] In August 2024 the best
+open-source scaffold, Agentless, doubled its previous 16 per cent on
+SWE-bench, and the leaderboard printed one number for it. The loop is
+the difference between a number and the thing standing behind it.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item A leaderboard entry is a pair: a model, an agent scaffold, a
+harness version and a date. The score is a property of that
+configuration.
+\item Only 61 of 134 Verified submissions (46 per cent) carry a single
+usable model tag, and the rest are attributed to a model by hand.
+\item Hand normalisation yields 34 scaffolds, 30 models and 55 occupied
+cells, five of which hold more than one submission.
+\item A wrong cell join or split in that grid is silent, and every range
+computed in this part rests on it.
+\item A benchmark cannot license a model comparison that it does not
+record in machine-readable form.
+\end{keytakeaways}

@@ -1,9 +1,9 @@
 % =====================================================================
-%  Front cover — The Quantum Ledger
+%  Front cover — The Denominator
 %  Typeset standalone at the 6 x 9 in trim, full bleed.
 %  Vertical positions are measured in inches from the foot of the page.
-%  The plate beneath is a linocut-style engraving on cream paper, so the
-%  typography is ink on paper rather than light on ground.
+%  The plate beneath is a neon-on-black schematic; the typography is set
+%  over it in the same palette.
 % =====================================================================
 \documentclass{article}
 \usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
@@ -27,10 +27,11 @@
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   Ligatures={TeX}]{DejaVu Sans Mono}
 
-\definecolor{ink}{HTML}{17130F}
-\definecolor{verm}{HTML}{B23A26}
-\definecolor{papertint}{HTML}{EFE6D3}
-\definecolor{inkdim}{HTML}{6E6459}
+\definecolor{ground}{HTML}{05070C}
+\definecolor{accent}{HTML}{00E5FF}
+\definecolor{accenttwo}{HTML}{FF2E88}
+\definecolor{txt}{HTML}{E8F6FF}
+\definecolor{dim}{HTML}{7A8AA3}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -41,47 +42,44 @@
   \node[anchor=south west,inner sep=0] at (current page.south west)
     {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.png}};
 
-  % ---- title block --------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=8.42in]current page.south west)
+  % ---- title block ---------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=8.44in]current page.south west)
     {\fontsize{7.4}{8.8}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=20}THE COST OF FAULT TOLERANCE};
+     \addfontfeatures{LetterSpace=22}AN AUDIT OF THE BENCHMARKS WE JUDGE MODELS BY};
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.86in]current page.south west)
-    {\fontsize{34}{38}\selectfont\sffamily\bfseries THE QUANTUM};
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.62in,yshift=7.72in]current page.south west)
+    {\fontsize{31}{35}\selectfont\sffamily\bfseries THE DENOMINATOR};
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.26in]current page.south west)
-    {\fontsize{34}{38}\selectfont\sffamily\bfseries LEDGER};
+  \fill[accenttwo] ([xshift=0.62in,yshift=7.34in]current page.south west)
+         rectangle ([xshift=5.42in,yshift=7.37in]current page.south west);
 
-  \fill[verm] ([xshift=0.62in,yshift=6.94in]current page.south west)
-         rectangle ([xshift=5.42in,yshift=6.97in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=7.06in]current page.south west)
+    {\fontsize{13.0}{15.5}\selectfont\sffamily What a leaderboard licenses you to conclude};
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=6.58in]current page.south west)
-    {\fontsize{12.6}{15}\selectfont\sffamily What Fault Tolerance Actually Costs};
-
-  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=6.06in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.62in,yshift=6.52in]current page.south west)
     {\fontsize{9.6}{13.2}\selectfont\sffamily\itshape
-     The 2026 logical-qubit records, and the overhead\\
-     arithmetic that nobody printed};
+     On SWE-bench Verified, and the one hundred and sixty-four\\
+     instances that carry the ordering};
 
   % ---- credits -------------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=2.14in]current page.south west)
-    {\fontsize{8.8}{10.4}\selectfont\sffamily On the arithmetic behind two records};
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=2.08in]current page.south west)
+    {\fontsize{8.8}{10.4}\selectfont\sffamily Recomputed from the leaderboard of 30 July 2026};
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.86in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.62in,yshift=1.82in]current page.south west)
     {\fontsize{13.0}{15}\selectfont\sffamily\bfseries GERALD ENRIQUE};
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.56in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.62in,yshift=1.54in]current page.south west)
     {\fontsize{13.0}{15}\selectfont\sffamily\bfseries NELSON MC KENZIE};
 
-  \fill[verm] ([xshift=0.62in,yshift=1.40in]current page.south west)
-         rectangle ([xshift=1.20in,yshift=1.42in]current page.south west);
+  \fill[accenttwo] ([xshift=0.62in,yshift=1.36in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=1.38in]current page.south west);
 
-  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=0.62in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.62in,yshift=0.58in]current page.south west)
     {\fontsize{8.6}{11.8}\selectfont\sffamily
      Tico Internet LLC\\
      2026 First Edition\\
      Licensed under the Apache License 2.0\\
-     DOI 10.5281/zenodo.24659436};
+     DOI 10.5281/zenodo.PENDING};
 \end{tikzpicture}
 \null
 \end{document}

@@ -1,0 +1,27 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Preface}{xi}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xiii}{chapter*.2}%
+\contentsline {part}{I\hspace {1em}The Artefact}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}The Number That Was Never a Number}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}What a leaderboard cell actually contains}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Why this is auditable, and why that matters}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}What the book does, and what it refuses to do}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}How to read the numbers in this book}{4}{section.1.4}%
+\contentsline {chapter}{\numberline {2}How a GitHub Issue Becomes a Task}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Twelve repositories and a pull request}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The gold patch}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}What the benchmark is for}{8}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The three problems OpenAI found in the original}{8}{section.2.4}%
+\contentsline {section}{\numberline {2.5}The harness, and what it publishes}{9}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Ninety-Three Developers, Sixteen Hundred and Ninety-Nine Samples, Five Hundred Kept}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}The problem in one sentence}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Ninety-three developers and a rubric}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Three labels, and the worst one wins}{12}{section.3.3}%
+\contentsline {section}{\numberline {3.4}What the annotation found}{12}{section.3.4}%
+\contentsline {section}{\numberline {3.5}How the five hundred were chosen}{13}{section.3.5}%
+\contentsline {section}{\numberline {3.6}What the first models did with it}{14}{section.3.6}%
+\contentsline {section}{\numberline {3.7}And then it stopped working}{14}{section.3.7}%
+\contentsline {chapter}{\numberline {4}The Score as a Fraction}{16}{chapter.4}%
+\contentsline {section}{\numberline {4.1}The quantum of resolution}{16}{section.4.1}%
+\contentsline {section}{\numberline {4.2}What the number is supposed to mean}{17}{section.4.2}%
+\contentsline {section}{\numberline {4.3}What a score cannot tell you}{17}{section.4.3}%

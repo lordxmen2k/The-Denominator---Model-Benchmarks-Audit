@@ -1,0 +1,249 @@
+% =====================================================================
+%  Chapter 26 — What to do instead
+% =====================================================================
+
+\chapter{What to Do Instead}
+\label{ch:instead}
+
+\thispagestyle{opener}
+
+An audit that ends with a complaint is not much use. This one ends with a
+list, and the list is not long. Every item on it is cheap, because every
+item on it is either a change to what a leaderboard prints or a change
+to what a benchmark builder maintains. None of them requires new
+science, and none of them requires a new institution. They require
+someone to do arithmetic before publishing a number, which is the one
+thing the field has consistently declined to do.
+
+The list is ordered by cost, from the cheapest to the most expensive.
+
+\section{Print the denominator with the score}
+
+The single most consequential change is free. Any leaderboard that
+reports a score for a comparison set can also report the effective size
+of that comparison set --- the fraction of its instances that can
+distinguish the systems in it --- and can report the nesting coefficient
+of the leading pair against the null implied by their scores. Both are
+computable from data the leaderboard already holds.
+
+What they would have shown on 30 July 2026 is the whole argument of this
+book. The effective fraction over all 134 Verified submissions is 0.94,
+over the top 50 it is 0.64, over the top 20 it is 0.42, over the top 10
+it is 0.33, over the top 5 it is 0.21, and over the top 2 it is 0.07. A
+reader given that column alongside the score column would have known,
+before any statistical test was run, that the ordering of the top thirty
+rests on 164 instances and the ordering of the top two on 36.
+
+The nesting coefficient is the cheaper half of the same report. For a
+pair with $|A| \ge |B|$ it is $|A \cap B| / |A|$: the fraction of the
+better system's solved instances that the worse system also solved. In
+the frontier band of 16 systems scoring 370 or more resolved instances,
+the measured value is 0.935 against a score-implied baseline of 0.774,
+an excess of 0.161. In the strong band it is 0.913 against 0.708, in the
+middle band 0.828 against 0.530, and in the weak band 0.712 against
+0.370. These are the numbers a leaderboard would need in order to show
+that it is still measuring a difference rather than a shared subset.
+
+\section{Run the protocol, and publish the five outputs}
+
+The audit in Part~II was not a single statistic. It was a procedure, and
+the procedure generalises to any leaderboard that publishes per-instance
+verdicts.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[
+\item[\textbf{Profile.}]
+Compute the effective size over nested comparison sets. Where the
+profile collapses, the ranks stop being readable, and the collapse is
+the finding.
+
+\item[\textbf{Explain.}]
+Compute the nesting coefficient of each leading pair against the
+baseline implied by the scores alone, and report the excess. This
+separates a shared ceiling from a shared weakness.
+
+\item[\textbf{Test.}]
+Test every pair with an exact paired McNemar test, reporting raw and
+Holm-adjusted p-values over a declared comparison family. Declare the
+family before looking, or the adjustment is meaningless.
+
+\item[\textbf{Partition.}]
+Partition the sorted ranking into tiers, comparing each entry to the
+current tier leader, and report how the grouping changes if every
+current member is additionally required to be non-significant against
+every other.
+
+\item[\textbf{Estimate.}]
+Estimate the instance budget required for the resolution being claimed.
+\end{description}
+
+That last step is the one most often skipped, and on this leaderboard it
+would have ended the argument in a sentence. Detecting a 0.2 percentage
+point gap --- one instance in 500 --- at a 75 per cent baseline with 80
+per cent power requires about 734,000 instances per system.
+
+One part of the protocol requires discipline rather than arithmetic. The
+comparison family must be declared before the tests are run: the set of
+pairs to be tested, and the correction to be applied to that set. A
+family declared afterwards is a family chosen after seeing which pairs
+came out significant, and the p-values it reports will mean whatever the
+reader wants them to mean. Declaring the family costs one sentence and
+is the only part of the procedure that cannot be done retrospectively.
+
+\section{Size the task set for the comparison you intend}
+
+The budget number looks absurd until it is read against the alternative,
+which is to say what the benchmark can actually resolve. The right
+question is not how many instances a benchmark has but how large a gap
+it can separate at a given baseline.
+
+The 2,294-instance Test split of the same benchmark family answers that
+question by demonstration. Its top 24 submissions range from 0.2 per
+cent to 52.6 per cent resolved, the systems are far apart rather than
+bunched, and the same exact paired test separates 14 of 23 adjacent
+pairs at a median gap of 42 instances. Irresolvability is a property of a
+converged comparison set, not of the benchmark family. A benchmark whose
+leading systems are far apart can be small; a benchmark whose leading
+systems are one instance apart cannot be small enough, and the required
+size is a number nobody wants to print.
+
+Which is the argument for publishing the gap, not only the score.
+
+\section{Keep the benchmark live}
+
+A static test set has a shelf life of six to twelve months. The design
+response is not a bigger static set; it is a stream.
+
+A live benchmark replaces a fixed item pool with a continuous one: new
+items are added on a schedule, items are retired on a schedule, and the
+score attached to any one system is computed over the items that were
+live when it ran. The comparison sets stay fresh because the items
+behind them keep turning over. The cost is continuous curation rather
+than a single curation pass, and the benefit is that the denominator does
+not decay to nothing while the item pool ages.
+
+The difficulty in a live design is comparability across time, and it is
+solved by keeping a common anchor: a fixed core of items, retired on a
+longer schedule than the rest, against which any two runs can be
+compared. Without it, a rising score means only that the items changed.
+With it, the leaderboard can report both the score over the live items
+and the movement over the core, and the second of those is the number
+that carries a trend.
+
+The benchleaking work on public base models points at the second
+requirement of a live design: each model must arrive with a
+decontamination report, computed by marking every leaked example wrong
+and re-scoring. The paper's Anti-Hack score is that instrument, and it
+is not a formality. In one base model, 96 per cent of HumanEval problems
+leak with their reference implementations and 85 per cent of OpenBookQA
+questions leak with their answers; in another the figures are 9 per cent
+and none. The Anti-Hack score costs the first model 16.6 points, and
+others 5.0, 1.5 and 1.3. A live benchmark that refreshes its items still
+needs to know which items the model has already seen.
+
+\section{Record the pair, and give the score an expiry date}
+
+Two fields are missing from nearly every leaderboard row, and both are
+cheap to add, because the information already exists in the submission
+artefact.
+
+The first is the pair (Chapter~\ref{ch:pair}). A row should carry a
+model identifier, a scaffold identifier, the harness version, the date,
+and the per-instance verdicts. At present only 61 of 134 Verified
+submissions carry a usable model tag, and the consequences are severe:
+holding the model fixed, the scaffold range reaches 29.8 percentage
+points across nine scaffolds,
+against a total top-thirty spread of 8.8 points, and the ordering of
+scaffolds reverses when the model changes, so no fixed correction
+recovers a model ranking.
+
+The second is an expiry date, together with the scope and formality of
+the result. Six to twelve months is the estimate for how long a static
+test set's scores stay meaningful, and a date is the cheapest possible
+way to stop a stale score from being read as a current one.
+
+Collected, this is the reporting practice the evidence supports. Every
+row of it is a field that already exists somewhere in the submission
+artefact and is currently thrown away.
+
+\begin{center}
+\begin{tabular}{@{}p{1.20in}p{1.45in}p{1.25in}@{}}
+\toprule
+\textbf{Report} & \textbf{What it is} & \textbf{Why it is needed} \\
+\midrule
+Effective size &
+Fraction of items on which the comparison set's members disagree &
+Shows what the ordering rests on \\
+Nesting coefficient &
+Overlap of the leading pair against the null their scores imply &
+Separates a shared ceiling from a shared weakness \\
+Model--scaffold pair &
+Model identifier, scaffold identifier, harness version, date &
+Records what was actually compared \\
+Per-instance verdicts &
+The list of items solved and not solved &
+Makes the score auditable at all \\
+Decontamination report &
+Score recomputed with leaked examples marked wrong &
+Measures recall rather than capability \\
+Expiry, scope, formality &
+When the result stops applying, to what, on what evidence &
+Stops a stale score reading as a current one \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Print tiers, not a ranking}
+
+Where separation fails, the honest output is a partition rather than an
+order (Chapter~\ref{ch:tiers}). On the leaderboard audited here, the
+uncorrected comparison at $\alpha = 0.05$ gives three descriptive tiers:
+the first covering 382 to 396 resolved instances, or 76.4 to 79.2 per
+cent, with 8 systems; the second 362 to 378, or 72.4 to 75.6 per cent,
+with 12 systems; the third 352 to 359, or 70.4 to 71.8 per cent, with 10
+systems. Under Holm-adjusted p-values the two grouping rules give 19
+groups and 11 groups instead, which is itself worth publishing.
+
+A tier says what the instrument can support: these systems, as far as it
+can tell, are in the same place. It does not say they are equal.
+Membership in a tier is not a claim of equivalence, and non-significance
+is not transitive --- three systems can each fail to separate from the
+others while separating from one another. The tier is the smallest
+claim the data license, which is the most a leaderboard should ever
+have claimed.
+
+\begin{commonmyths}
+\item[\textbf{``The fix is a bigger benchmark.''}] Size is one input.
+The 2,294-instance split separates 14 of 23 adjacent pairs where the
+500-instance split separates none, but the gap that a benchmark must
+resolve depends on how far apart its leading systems are, and no size
+fixes a comparison set that has converged to one instance of difference.
+The number to publish is the budget, not the benchmark.
+
+\item[\textbf{``Reporting the effective size would have changed what the leaderboard means.''}] It would have changed what a reader could
+conclude from it. The scores would be identical; the licence to read an
+ordering into them would not.
+
+\item[\textbf{``Tiers are a way of saying the models are equal.''}] Tiers
+say the instrument cannot separate the members. Equality is a much
+stronger claim, it is not what the tests establish, and non-significance
+is not transitive in any case.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Report the effective size and the nesting coefficient alongside
+every score. Both are computable from data the leaderboard already
+holds, and together they show what the ordering rests on.
+\item Run the five-step protocol --- profile, explain, test, partition,
+estimate --- and publish its outputs, including the instance budget the
+claimed resolution requires.
+\item Keep the item pool alive, with a schedule for adding and retiring
+items, and require a decontamination report for every model.
+\item Record the pair: model identifier, scaffold identifier, harness
+version, date and per-instance verdicts. Attach an expiry date, a scope
+and a formality tier to every score.
+\item Where separation fails, print tiers rather than a ranking, and say
+plainly that membership in a tier is not a claim of equivalence.
+\end{keytakeaways}

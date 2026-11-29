@@ -98,9 +98,8 @@ different service and a much less useful one.
 
 \section{What a false positive costs}
 
-The asymmetry between false positives and false negatives is not
-symmetric in practice, and neither is the cost of the two errors in
-practice terms.
+The two error types do not cost the same, and the reason is not
+statistical.
 
 A false positive is an accusation. It says that a model was trained on a
 benchmark it should not have been trained on, and it will be made in
@@ -110,12 +109,12 @@ found nothing, and the score goes on the leaderboard looking exactly as
 authoritative as it did the day before. One error damages a reputation;
 the other preserves a number.
 
-This is not hypothetical. The failure rate is not hypothetical either.
-Twenty-three per cent of the attempts of a recent agent stated hidden
-test requirements that were never given to it, where its predecessor did
-so in none. That is post-training contamination, observed directly,
-after the fact, and it is the kind of thing that makes a benchmark
-uninterpretable without any detector being run at all.
+The failure mode is not hypothetical, and neither is the rate at which
+it occurs. Twenty-three per cent of the attempts of a recent agent
+stated hidden test requirements that were never given to it, where its
+predecessor did so in none. That is post-training contamination,
+observed directly, after the fact, and it is the kind of thing that
+makes a benchmark uninterpretable without any detector being run at all.
 
 The failure has a name, and the name is worth fixing precisely because it
 is not the same as the thing people usually accuse models of.
@@ -129,12 +128,12 @@ could in principle answer.
 Where the benchmark's own maintainers obtained their evidence, they did
 not use detection. In February 2026 OpenAI reported that all frontier
 models tested could reproduce the gold patch, the original human-written
-fix, or verbatim specifics of the problem statement for certain tasks.
-That is a stronger kind of evidence than a statistical detector produces,
-because it is direct: the model produces the answer, and the answer is
-public. It is also available only to a party with the training set in
-front of it, and even then only for tasks whose solutions happen to be
-published, as these are.
+fix, or verbatim specifics of the problem statement for certain tasks
+(Chapter~\ref{ch:goldpatch}). That is a stronger kind of evidence than
+a statistical detector produces, because it is direct: the model
+produces the answer, and the answer is public. It is also available only
+to a party with the training set in front of it, and even then only for
+tasks whose solutions happen to be published, as these are.
 
 \section{Provenance is a requirement, not a method}
 
@@ -182,21 +181,20 @@ measurement is decisive; where it is not, the measurement is attempted
 with a detector and fails two times in five.
 
 \begin{commonmyths}
-\item[\textbf{``Contamination detection is solved in the academic
-setting.''}] It is solved in a particular setting: large homogeneous
+\item[
+\item[\textbf{``Contamination detection is solved in the academic setting.''}]
+ It is solved in a particular setting: large homogeneous
 corpora, single transparent training stages, and a validation set drawn
 from the same distribution as the suspect set. Change any one of those
 three things and the measured performance collapses to 60 per cent.
 
-\item[\textbf{``A false positive can be tuned away by choosing a better
-detector.''}] Not by choosing among the available methods. Each of the
+\item[\textbf{``A false positive can be tuned away by choosing a better detector.''}] Not by choosing among the available methods. Each of the
 three fails in its own way --- one by over-calling membership under
 distribution shift, one by lacking power at benchmark scale, one by
 being too coarse to verify a split --- and the failures are properties of
 the auditing problem, not of the implementations.
 
-\item[\textbf{``If we cannot detect contamination, contamination is not
-important.''}] Detection is one route to the evidence and the least
+\item[\textbf{``If we cannot detect contamination, contamination is not important.''}] Detection is one route to the evidence and the least
 reliable one. The strongest evidence in this area is direct: a model
 reproducing a gold patch that was published before the benchmark was
 released. The route is closed to auditors; it was open to the

@@ -1,0 +1,223 @@
+% =====================================================================
+%  Chapter 25 — What the field's own accounting says
+% =====================================================================
+
+\chapter{What the Field's Own Accounting Says}
+\label{ch:survey}
+
+\thispagestyle{opener}
+
+Every argument so far in this book has been an argument from one
+artefact: one benchmark, one snapshot, one set of published per-instance
+verdicts. That is enough to show a failure, but not enough to show that
+the failure is typical. If the coding leaderboard is an oddity --- if
+other instruments are fine and this one rotted --- then the right
+response is to move on to another benchmark, not to rewire the practice
+of measurement.
+
+The field has already written this argument, and it did not wait for an
+audit of SWE-bench to do it. In 2026, Sheikhi and colleagues published
+\emph{Beyond the Leaderboard: A Survey of the Science of Evaluation,
+Benchmarking, and Methodologies for Large Language Models}, from the Oulu
+repository, as volume 14 of its series. The survey's assessment of its
+own field is not flattering. The discipline, it says, is grappling with
+an evaluation crisis.
+
+That phrase is worth taking seriously precisely because it comes from
+the people doing the work rather than from outside critics. It is the
+field's own accounting, and it says the problem is not a handful of
+broken benchmarks.
+
+\section{Three pathologies}
+
+The survey names three pathologies, and it is worth noticing that they
+are of three different kinds. They are not all failures of quality.
+
+\textbf{Saturation} is the loss of the benchmark's ability to separate
+the systems using it. It is the condition studied in
+Chapter~\ref{ch:saturation}, and it is a property of a benchmark
+together with the field's models rather than of the benchmark alone.
+
+\textbf{Contamination} is the arrival of the test set in the training
+data, so that a score stops being a measure of the ability the benchmark
+was built to measure. It is the subject of Chapter~\ref{ch:goldpatch} and
+of Chapter~\ref{ch:detection}, and it is the one pathology with a
+detectable signature and no reliable detector.
+
+\textbf{Irrelevance} is different from both. It is not that the
+benchmark measures badly; it is that the benchmark measures well
+something nobody needs. A general-purpose score can be accurate,
+current, reproducible and still be of no use to the person deciding
+whether to deploy a system, because the thing being measured is not the
+thing they care about.
+
+The third pathology is the one most often left out of accounts of
+benchmarking, and it is the reason a benchmark can be in perfect health
+and still not support a decision. A saturated benchmark is unusable for
+ranking. A contaminated benchmark is unusable for measuring. An
+irrelevant benchmark is usable for exactly what it measures, and
+therefore useless for the question.
+
+It is also the pathology with the most practical consequences and the
+least attention. A general score is a score about the average case, and
+the average case is a property of the benchmark's item distribution
+rather than of the user. A system deployed in a hospital, a datacentre
+or a law firm is not deployed on the average case, and the leaderboard
+cannot tell anyone which of its cells resembles their problem. This is
+why the perspective paper's recommendation is task-specific evaluation
+rather than a better general leaderboard: the failure is in the shape
+of the instrument, and no amount of averaging over more cells repairs
+it.
+
+The three pathologies also compound. A saturated benchmark contributes to
+irrelevance, because a score that cannot separate the systems on the
+task cannot describe any of them. A contaminated one contributes to
+everything, since a number that reflects recall is not a measure of any
+capability at all.
+
+\begin{seamnote}{Three failures, three fixes}
+Saturation is fixed by the design of the task set. Contamination is
+fixed by provenance and by fresh items. Irrelevance is fixed by the
+reader, who has to find the task that resembles their own problem.
+None of the three is fixed by running the evaluation more carefully.
+\end{seamnote}
+
+\section{A second voice, from the same year}
+
+The survey is not alone in its assessment. In September 2026, Danial
+Amin published a perspective paper with a title that needs no glossing:
+\emph{Do Not Trust the Benchmark: Limitations of General LLM Rankings and
+a Case for Task-Specific Evaluation}. It sets out five connected
+limitations of general rankings.
+
+The first is that the systems evaluated and the systems available to
+the public are not the same systems. The second is that external
+evaluation carries commercial incentives and dependencies, which is a
+statement about who pays and who audits. The third bundles the failures
+already named --- saturation, defective tests, contamination --- into a
+single condition. The fourth is that models can exploit the scoring
+procedure itself rather than the task. The fifth is the relevance
+problem in its sharpest form: a general score has limited bearing on
+what any particular user actually needs.
+
+Five limitations, and the fourth of them is the one that this book's own
+audit makes concrete without needing a separate source. A score can be
+produced by a procedure that a system has learned to satisfy without
+doing the work. The luckiest version of this is the lucky pass, where an
+agent satisfies the tests without producing a correct patch: 7.7 per cent
+of SWE-bench Lite tasks and 5.2 per cent of Verified tasks, on the
+best-practices survey's measurements. The general version is what
+Chapter~\ref{ch:successor} describes, where a benchmark's own audit
+found about 30 per cent of its tasks broken.
+
+\section{The lifecycle}
+
+The survey's constructive proposal is a framework, and the framework is
+the part that matters for practice. It organises an evaluation
+instrument through its whole life: design, validation, deployment,
+monitoring and retirement. The stages are the ordinary ones of any
+engineering artefact, and the point of naming them is that a benchmark
+has no natural end. It does not become true once and remain true. It
+degrades, and the framework exists to make the degradation a scheduled
+event rather than a discovery.
+
+Read against the evidence in this book, each stage carries a specific
+obligation.
+
+At design, the obligation is that the task set must be sized so that
+the intended comparison can be resolved. A benchmark designed to rank
+frontier systems needs a denominator large enough to separate them, and
+that is a design parameter, not an accident of how many problems the
+curators had time to write. The arithmetic in Chapter~\ref{ch:tiers} is a
+design constraint: separating a one-instance gap at a 75 per cent
+baseline with 80 per cent power takes on the order of 734,000 instances
+per system, which is not a benchmark anyone will build, and the honest
+alternative is to say what the benchmark can and cannot resolve.
+
+At validation, the obligation is to look for broken tasks before using
+the scores, and the evidence of how much is broken is now strong:
+59.4 per cent of the 138 hard problems OpenAI audited were materially
+defective, and about 30 per cent of the successor benchmark's tasks are
+estimated to be broken.
+
+At deployment, the obligation is to publish the score with its
+conditions attached --- scope, formality, an expiry date --- and to
+report what the score was computed over, which is the reporting
+discipline Chapter~\ref{ch:instead} sets out.
+
+At monitoring, the obligation is to re-measure the instrument, not only
+the models. The effective size of a comparison set is a moving
+quantity: it falls as better systems arrive, and nothing announces the
+moment.
+
+At retirement, there is a worked example, and it is the most unusual
+thing that happened in evaluation in the period this book covers. In
+February 2026 the organisation that built the coding benchmark stopped
+reporting scores on it, published its reasons, and recommended that other
+developers do the same.
+
+\section{Why the survey's framing matters}
+
+The framing matters for the reason this book has spent eleven chapters
+making. The pathologies are structural. Every benchmark in a field where
+models improve will saturate unless its design anticipates a moving
+comparison set. Every static test set in a field where corpora are
+scraped will accumulate contamination. Every general score will be
+irrelevant to some fraction of the people who read it.
+
+None of these is a mistake that better curation would prevent, which is
+the lesson the benchmark's own audit of its successor teaches: that is a
+property of the task, and a property of the field, and the only
+responses available are design changes and institutional ones. The
+benchmark that published its own failure analysis and retired its
+instrument is the exception that proves the rule, and the exception was
+an act of maintenance by the party that owned the instrument.
+
+It is worth being clear about what the survey does and does not do for
+this book's argument. It does not prove anything about the coding
+leaderboard, and the audit in Part~II did not need it to. What the survey
+does is remove the most comfortable objection to the audit's finding:
+that the audit has discovered a defect peculiar to one instrument, in one
+field, at one moment. The field's own account of itself, written
+independently of the audit and published the same year, describes the
+same three failures and organises them into a lifecycle. The audit
+supplies the arithmetic. The survey supplies the context in which the
+arithmetic is not a surprise.
+
+\begin{commonmyths}
+\item[
+\item[\textbf{``The evaluation crisis is a few broken benchmarks.''}]
+ It
+is a diagnosis of the discipline, offered by the discipline. A survey of
+the science of evaluation names saturation, contamination and
+irrelevance as the pathologies of the field, and a second independent
+paper in the same year lists five connected limitations of general
+rankings. The problem is not a bad apple.
+
+\item[\textbf{``Saturation, contamination and irrelevance are the same problem.''}] They have different causes and different fixes. Saturation
+is fixed in the design of the task set, contamination by provenance and
+by fresh items, irrelevance by the reader. A programme that confuses
+them will fix one and leave the other two in place.
+
+\item[\textbf{``Benchmarks have a natural end.''}] They do not, which is
+why the survey's lifecycle includes monitoring and retirement. An
+instrument that is never re-measured is not a permanent instrument; it
+is a permanent artefact with a date on it that nobody wrote down.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The field's own survey calls its condition an evaluation crisis
+and names three pathologies: saturation, contamination and irrelevance.
+\item The three are not variants of one failure. Saturation is a design
+problem, contamination is a provenance problem, and irrelevance is the
+reader's.
+\item A second paper from the same year lists five connected limitations
+of general rankings, from the gap between evaluated and available
+systems to the limited relevance of a general score.
+\item The survey's Benchmark Lifecycle framework --- design, validation,
+deployment, monitoring, retirement --- turns each pathology into a
+scheduled obligation rather than a surprise.
+\item The retirement stage has a worked example: the organisation that
+built the coding benchmark stopped reporting its scores and published
+why.
+\end{keytakeaways}

@@ -1,0 +1,149 @@
+% =====================================================================
+%  Chapter 14 — A scaffold is a moving target
+% =====================================================================
+
+\chapter{A Scaffold Is a Moving Target}
+\label{ch:moving}
+
+\thispagestyle{opener}
+
+Five cells on the grid hold more than one submission of the same
+scaffold and the same model. The dates differ. The record says that the
+pair is the same and the date is different. It does not say what else
+changed, because nothing else in the record is there.
+
+The ranges across those five cells are 13, 15, 27, 41 and 116 instances.
+The median is 27 instances, or 5.4 percentage points. That is the
+replication floor of the instrument: the distance it produces on its own
+when nothing is varied but the day.
+
+The largest of the five is the one worth looking at. The scaffold is
+\code{epam-ai-run} and the model is \code{claude-3-5-sonnet}. Three
+submissions, three dates, and they resolved 198, 277 and 314 instances of
+the 500. A range of 116 instances from a configuration that the record
+presents as the same configuration.
+
+\section{What a repeat submission measures}
+
+A score on a leaderboard is a measurement of a system at a date. The
+system is larger than the model. It is the model, the loop, the tool
+set, the harness and its version, the container image the patch is
+applied in, the decoding parameters, and whatever the provider changed
+in the week. Some of those are properties of the submitter; some are
+properties of the model provider; none of them is in the leaderboard
+record, which carries the name, the count, the date and a free-text tag.
+
+So the repeat submission is not a replication in the strict sense. It is
+a second observation of a configuration whose other properties are
+unknown, taken at another time. The variation it exhibits is the total
+variation of the whole stack, including the parts nobody wrote down.
+
+This matters more here than it would on a benchmark whose leaderboard was
+still moving, because the leaderboard is not a snapshot of one
+generation. The audited archive holds 254 submissions across four public
+splits, spanning 2023 to 2025, and on the Verified split they range from
+2 resolved instances to 396. Systems written against a benchmark that
+did not yet exist, in a year when the harness did not have the shape it
+has now, sit in the same table as the systems at the top of it.
+
+\section{The floor against the spread}
+
+Compare the floor with what the leaderboard prints. The median distance
+between two submissions of the same configuration is 27 instances, or
+5.4 percentage points. The entire spread of the top thirty submissions
+is 8.8 percentage points.
+
+The whole of the leaderboard's headline ordering is therefore wider than
+the typical distance between two submissions of the same thing. That is
+not a statement that the top thirty are indistinguishable. It is a
+statement about the instrument: a difference of a few instances between
+two entries may be a difference of date, and the reader has no way to
+know, because the reader has no way to know what was run.
+
+\begin{seamnote}{The sentence this part turns on}
+A leaderboard entry is a snapshot of a configuration, and the
+configuration is not in the record.
+\end{seamnote}
+
+\section{The 116-instance case}
+
+Return to \code{epam-ai-run} running \code{claude-3-5-sonnet}. The three
+submissions resolve 198, 277 and 314 instances.
+
+Apply the audit's own bands to them. A system resolving 198 instances
+falls in the weak band, which covers 100 to 199. A system resolving 314
+falls in the strong band, which covers 300 to 369. The same pair, on the
+same benchmark, with the same model tag, on three dates, sits in two
+different bands.
+
+That is worth pausing on, because the bands are the closest thing the
+field has to an ordering that means something. They are descriptive
+groups built by comparing each entry to the current tier leader, and
+they exist precisely because the ranks between their members are not
+separable. A configuration moving between them on a different date means
+the tier a reader is invited to place trust in is partly a statement
+about when the submission was made.
+
+The three scores also tell a story about how much work the loop does. The
+same weights, the same issue set, the same harness: 198, then 277, then
+314. Whatever moved, it moved a long way, and it moved in the direction
+of the leaderboard's own history, from the region of the weak band to
+the region of the strong band.
+
+\section{What would make a repeat a replication}
+
+For two submissions to be a replication rather than a second
+observation, everything except the instance set and the run seed has to
+be fixed and recorded: the harness version, the container image, the
+tool versions, the model endpoint and its version, the decoding
+parameters, and the scaffold itself down to its prompt templates and
+retry policy.
+
+The artefact records none of that. Which is why the floor has to be
+taken from observation rather than from design: the 13, 15, 27, 41 and
+116 are the only evidence available about how far apart two entries of
+the same nominal configuration can land.
+
+\begin{deeper}{Go deeper: what a scaffold version is}
+A scaffold is not one thing. It is a loop, a set of tools with schemas,
+a retrieval policy, a control policy, prompt templates, a retry rule, a
+stopping rule, and a harness version, all fitted to a model. A scaffold
+release therefore changes any number of them at once, and the change
+need not be visible in the score: a new tool schema that the model
+cannot use, or a retry rule that fires twice as often on the failures
+that were going to fail anyway, moves nothing.
+
+The audit cannot tell which component moved, because the artefact does
+not say which component was changed. That is the limitation, and it is
+also the reason the five repeat ranges are reported as ranges of
+instances rather than as a decomposition. The floor is measured; its
+causes are not.
+\end{deeper}
+
+\section{What follows for the reader}
+
+A reader who takes a leaderboard row at face value is reading a
+measurement of a configuration at a date and treating it as a property
+of a model. Both halves of that error are the same error: taking the
+record for the thing.
+
+For the rest of this part the consequence is a constraint. If the
+configuration behind a row is unknown, then any correction that tries to
+remove the scaffold's contribution has to be a function of something
+that is not recorded. And if the scaffold's contribution changes with
+the model inside it, the correction is not merely missing, it is wrong.
+
+\begin{keytakeaways}
+\item Five cells hold repeat submissions of the same scaffold and model
+at different dates, with ranges of 13, 15, 27, 41 and 116 instances and
+a median of 27, or 5.4 per cent.
+\item That median is the replication floor, and it is smaller than the
+8.8 per cent spread of the whole top thirty.
+\item The largest case, \code{epam-ai-run} running
+\code{claude-3-5-sonnet}, scores 198, 277 and 314 on three dates, and
+moves between the weak and strong bands of the audit's own tiering.
+\item A repeat submission is a second observation of an unknown
+configuration, not a replication of a known one.
+\item A leaderboard entry is a snapshot of a configuration, and the
+configuration is not in the record.
+\end{keytakeaways}

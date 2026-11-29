@@ -1,0 +1,266 @@
+% =====================================================================
+%  Chapter 18 — Four ways to break a task
+% =====================================================================
+
+\chapter{Four Ways to Break a Task}
+\label{ch:fourways}
+
+\thispagestyle{opener}
+
+In July 2026 OpenAI published an audit of SWE-bench Pro, the benchmark it
+had recommended as the replacement for Verified five months earlier. The
+audit produced a taxonomy, and the taxonomy is the most useful thing in
+the post: four ways in which a task can be broken.
+
+They are **overly strict tests**, which enforce implementation details
+that the prompt never specified; **underspecified prompts**, which omit
+requirements that the hidden tests enforce; **low-coverage tests**, which
+under-check the requested feature so that incomplete fixes pass; and
+**misleading prompts**, which point the model the wrong way.
+
+Two of the four were already on the record before SWE-bench Pro existed.
+The curation of August 2024 annotated 1,699 random samples and found
+**38.3 per cent** flagged for underspecified problem statements and **61.1
+per cent** flagged for unit tests that may unfairly mark valid solutions
+as incorrect. Overall, **68.3 per cent** of SWE-bench samples were
+filtered out. The two criteria on the annotators' scoring sheet were
+underspecified descriptions and tests that filter out valid solutions.
+Those are the first and second of the four categories, and they were the
+most common faults in the instrument before the instrument was ever
+published.
+
+The rate is not the finding. The finding is that a defect in a task does
+not push a score in one direction. Three of the four categories make a
+capable model look worse than it is; one makes it look better. And an
+independent audit of 168 benchmarks finds critical issues in over **25.7
+per cent** of evaluated tasks, with the consequences that filtering those
+tasks out shifts model rankings.
+
+\begin{seamnote}{The direction of the error}
+Three of the four categories understate capability; only low-coverage
+tests inflate it. The popular account of a broken benchmark assumes they
+all flatter the leader.
+\end{seamnote}
+
+\section{Two of the four were found in 2024}
+
+The 2024 curation is worth re-reading as a document, because it is the
+earliest admission that these faults were common rather than exotic.
+
+Ninety-three software developers experienced in Python screened samples
+drawn from SWE-bench's test set. Each sample was labelled three times by
+separate annotators and the ensemble took the highest severity of the
+three, so that one worried annotator was enough to condemn a sample. Two
+criteria were scored on an ordinal scale from 0 to 3 in increasing
+severity, with 0 and 1 minor and 2 and 3 severe: whether the issue
+description is underspecified, and whether the FAIL\_TO\_PASS tests filter
+out valid solutions. Annotators also estimated difficulty as the time a
+developer would need, and could flag other major issues, such as easily
+gamed tests.
+
+That last detail matters here. The curators of 2024 were not looking for
+defective tasks only; they were looking for a task suite that resists
+gaming. And the categories of 2026 are the categories that a benchmark
+built out of real software and hidden tests drifts into when nobody is
+watching: the specification is incomplete, the tests are written for one
+implementation rather than for the behaviour, the tests do not check
+everything the prompt asked for, or the prompt tells the model to build
+something other than what the tests want.
+
+What changed between 2024 and 2026 was not the fault. It was the size of
+the job, and whether anyone was doing it.\section{Overly strict tests}
+
+The benchmark's predicate is strict by construction. A model passes an
+instance only if every test passes, and each test is a veto. That is the
+right design for a bug fix, where the danger is a patch that breaks
+something else. It becomes a defect when the test asserts something the
+issue text never asked for: a particular internal name, a particular loop
+structure, a particular error type.
+
+A test like that rejects a functionally correct fix. The score falls. The
+model is not penalised for failing; it is penalised for being different
+from the reference implementation in a way the task never disclosed.
+
+This is the most common fault in the record: **61.1 per cent** of the
+2024 annotations were flagged for unit tests that may unfairly mark valid
+solutions as incorrect, and in February 2026 the audit of the 138 hardest
+Verified problems found **35.5 per cent** with strict test cases enforcing
+specific implementation details --- which, in OpenAI's words, rendered
+them extremely difficult or impossible even for the most capable model or
+human to solve.
+
+\section{Underspecified prompts}
+
+The second category is the mirror image, and it is the one this book
+returns to most often, because it is where the denominator and the
+contamination meet.
+
+An underspecified prompt omits a requirement that the hidden tests
+enforce. The model reads the issue, writes a reasonable patch, and fails.
+The benchmark's own description of the situation, from 2024, is that the
+task statements were underspecified so several valid interpretations
+existed while the tests covered only one. The model is not wrong. It is
+differently right, and it is marked wrong.
+
+**38.3 per cent** of the 1,699 annotated samples carried this flag. In
+February 2026, the material issues that made the audited tasks materially
+defective were in test design and/or problem description --- the first
+category and this one, in combination.
+
+There is a consequence that is easy to miss. An underspecified task is
+not merely unfair; it is fair to a model that has seen the answer. The
+missing requirement exists in the gold patch, and the gold patch is
+public, and it is in the training corpus.
+Chapter~\ref{ch:goldpatch} takes that up.
+
+\section{Low-coverage tests}
+
+The third category is the only one that flatters the model, and it is
+therefore the one that a leaderboard rewards most.
+
+A low-coverage test does not check everything the prompt asked for. It
+under-tests the requested feature, so an incomplete fix passes. The agent
+patches three of the five behaviours the issue mentions, the harness runs
+the two behaviours it has tests for, and the instance is recorded as
+solved. The score is too high: it reports a capability the system does not
+have.
+
+The 2024 curation had no criterion for this, and that is not an
+accident. Both of its criteria were about false negatives --- tests that
+reject valid solutions and descriptions that admit several readings. A
+benchmark looking for the ways in which it unfairly punishes models has
+no natural way to find the ways in which it unfairly rewards them: the
+harness reports a pass, and a pass looks like a success.
+
+The July 2026 audit of SWE-bench Pro named the category explicitly, and
+Chapter~\ref{ch:successor} describes the method that found it.
+
+\section{Misleading prompts}
+
+The fourth category is different in kind. A misleading prompt does not
+omit a requirement; it points the model at the wrong one. The issue text
+leads the model towards a solution the hidden tests do not accept, and the
+fix the model produces is wrong for the task as the tests define it.
+
+The effect is the same as an underspecified prompt --- the score is too
+low --- but the diagnosis is different, and so is the repair. An
+underspecified prompt needs a fuller statement; a misleading prompt needs
+a corrected one. Neither is fixed by a better model, and both are
+invisible in the leaderboard, which records only that the instance was
+failed.\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.95in} p{1.55in} p{1.55in}}
+\toprule
+\textbf{Category} & \textbf{What it does to the score} & \textbf{Evidence} \\
+\midrule
+Overly strict tests & Enforces implementation details the prompt never
+stated, so a correct fix is rejected. Score too low. & 61.1\% of the 2024
+annotations flagged unfair tests; 35.5\% of the 138 problems audited in
+February 2026 had strict test cases. \\
+Underspecified prompts & Omits requirements the hidden tests enforce, so a
+valid interpretation is rejected. Score too low. & 38.3\% of the 2024
+annotations flagged underspecified statements. \\
+Low-coverage tests & Under-checks the requested feature, so an incomplete
+fix passes. Score too high. & Named in the July 2026 audit of SWE-bench
+Pro. No rate in the 2024 curation, which had no criterion for it. \\
+Misleading prompts & Points the model at the wrong problem, so the fix is
+wrong for the task the tests define. Score too low. & Named in the July
+2026 audit of SWE-bench Pro. No rate in the 2024 curation. \\
+\bottomrule
+\end{tabular}
+\caption{The four categories of defective task, what each one does to a
+score, and where the evidence for it comes from. Three of the four
+understate capability; only low-coverage tests inflate it.}
+\label{tab:fourways}
+\end{table}
+
+\section{What each one does to a score}
+
+\tabref{tab:fourways} is the chapter's compact form, and it is worth
+reading the last column before the first.
+
+The rates come from two different campaigns, on two different task sets,
+with two different denominators, and they are not combined here. The 2024
+figures are rates over annotated samples, before filtering; the 2026
+figures are rates over an audited subset selected by failure. Putting a
+percentage next to a percentage from a different denominator is exactly the
+error this book is about.
+
+The direction column is the part that generalises, because it follows
+from the mechanics of the predicate rather than from any particular
+dataset. Every test is a veto, so a test that demands something the task
+never specified can only reject; a task whose statement omits a
+requirement the tests enforce can only reject; a prompt that misdirects
+the model can only reject. A test suite that checks less than the task
+asks for can only admit. Three categories reject, one admits.
+
+That asymmetry has a consequence for anybody who wants to compare two
+scores. If a benchmark's defects were all of the inflating kind, then the
+errors would tend to move every system up, and a ranking would survive
+them reasonably well. Because three of the four categories are
+deflationary, and because they fall on tasks unevenly, the errors do not
+cancel: they accumulate on particular systems, and the ordering they
+produce is not the ordering of capability.
+
+\section{The rate is not the finding; the ranking is}
+
+The independent evidence for that comes from an audit of 168 benchmarks in
+nine domains --- previous NeurIPS publications included --- which found
+critical issues in over **25.7 per cent** of evaluated tasks: ambiguous
+task design, execution environment conflicts, incorrect ground truths.
+Filtering those tasks out shifts model rankings. It raises average
+performance on SWE-bench Verified by **9.9 per cent** and on
+Terminal-Bench 2 by **9.6 per cent**. The tool and all task annotations
+are released.
+
+The two numbers are worth reading carefully. A nine-point rise in average
+performance is not remarkable on its own; a set of scores that all move up
+by nine points has not changed its ordering. The claim is that the
+ordering changes, and that is a stronger claim than a shift in the
+average: it says the defects are not spread evenly over the systems, and
+therefore that the leaderboard's ordering is partly an artefact of which
+tasks happen to be broken.
+
+This is where the part meets the rest of the book. The effective size of
+a comparison --- the number of instances that can distinguish the systems
+in the set at all --- is a property of the pair (benchmark, comparison
+set). Remove the defective tasks and the comparison set changes, so the
+effective size changes with it, and so does the power of every test on
+the new set. A leaderboard that reports a rank, without reporting how many
+instances distinguish the two systems it ranks, gives a reader no way to
+ask whether the ordering survived the filter.
+
+\begin{commonmyths}
+\item \textbf{``A broken task makes the score too low.''} Only some of
+them do. Overly strict tests, underspecified prompts and misleading
+prompts understate capability; low-coverage tests inflate it. The suite of
+defects is not one sign, and a correction that fixes only one of them
+moves the ranking rather than restoring it.
+
+\item \textbf{``The 2024 curation removed the problem.''} It removed 68.3
+per cent of the 1,699 annotated samples, which is evidence that these
+faults were common and not exotic. It did not produce a rate for the other
+two categories, and the successor, built later and audited in July 2026,
+was found to have about 30 per cent of its tasks broken.
+
+\item \textbf{``A defect rate that high is just noise.''} Noise averages
+out across systems. Defects do not: they fall on particular tasks and
+particular models, which is why removing them shifts rankings rather than
+merely raising every score.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item OpenAI's July 2026 audit of SWE-bench Pro named four ways to break a
+task: overly strict tests, underspecified prompts, low-coverage tests and
+misleading prompts.
+\item Two of them were the criteria of the 2024 curation itself: 38.3 per
+cent of annotated samples flagged for underspecified statements and 61.1
+per cent for tests that unfairly reject valid solutions.
+\item Three of the four categories understate capability and one inflates
+it, so a broken benchmark cannot be repaired by a single correction.
+\item An audit of 168 benchmarks in nine domains finds critical issues in
+over 25.7 per cent of tasks, and filtering them shifts model rankings.
+\item Removing defective tasks changes the comparison set, and therefore
+the effective size of every comparison computed on it.
+\end{keytakeaways}

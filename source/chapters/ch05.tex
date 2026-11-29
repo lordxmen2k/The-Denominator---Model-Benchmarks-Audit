@@ -41,7 +41,7 @@ registering: the leaderboard does not merely fail to record some things,
 it records them in incompatible formats.
 
 Note also the relationship between the splits. Verified and Lite share
-only **93 instances**, which is **31\% of Lite**. Lite is not a subset of
+only \textbf{93 instances}, which is \textbf{31\% of Lite}. Lite is not a subset of
 Verified. It is a substantially different set of tasks, drawn from the
 same repositories but not the same problems, and that turns out to be
 extremely useful, because it means the analysis in Chapter~\ref{ch:ladder}
@@ -50,13 +50,12 @@ can be repeated on a set that shares almost nothing with the first.
 \section{The leaderboard as it was on 30 July 2026}
 
 Everything computed in this book is computed from one snapshot, and the
-date is part of the data. The leaderboard was retrieved on **30 July
-2026**, the analysis manifest frozen in the supplementary package of the
+date is part of the data. The leaderboard was retrieved on \textbf{30 July 2026}, the analysis manifest frozen in the supplementary package of the
 anchor paper, and every figure derived from it.
 
 That matters more in this field than it might in another, because
-leaderboards move. Submissions span **2023 to 2025** and range from
-**2 to 396** resolved instances on Verified. A snapshot is a photograph of
+leaderboards move. Submissions span \textbf{2023 to 2025} and range from
+\textbf{2 to 396} resolved instances on Verified. A snapshot is a photograph of
 a moving thing, and the photograph is the only reason any of the
 arithmetic in this book is checkable.
 
@@ -85,7 +84,7 @@ The model tag is a free-text field written by whoever submitted. Here is
 what it looks like in practice, and the audit normalised it by hand.
 
 \begin{center}
-\begin{tabular}{lrl}
+\begin{tabularx}{\textwidth}{@{}p{1.70in} p{1.30in} X@{}}
 \toprule
 Tag as submitted & Normalised to & Problem \\
 \midrule
@@ -94,15 +93,14 @@ Tag as submitted & Normalised to & Problem \\
 \code{https://huggingface.co/...} & unresolvable & a URL where an identifier belongs \\
 \code{claude-4-sonnet} & \code{claude-4-sonnet} & correct, which makes the others look correct \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The result of the normalisation is the number that matters:
 
 \begin{seamnote}{The provenance record, in one line}
-Of the **134** Verified submissions, **61 --- 46 per cent** --- carry a
-single usable model tag. Hand-normalising the rest yields **34
-scaffolds**, **30 models** and **55 occupied cells**, five of which hold
+Of the \textbf{134} Verified submissions, \textbf{61 --- 46 per cent} --- carry a
+single usable model tag. Hand-normalising the rest yields 34 scaffolds, 30 models and 55 occupied cells, five of which hold
 more than one submission.
 \end{seamnote}
 
@@ -144,11 +142,11 @@ through~\ref{ch:tiers} work through what that does to the ordering, and
 Part~III takes up the scaffold factor that the metadata cannot separate.
 
 \begin{commonmyths}
-\item[\textbf{``Missing metadata is a data-cleaning problem.''}] It is
+\item \textbf{``Missing metadata is a data-cleaning problem.''} It is
 an instrument-design problem. A cleaning pass fixes one snapshot; a
 schema fixes every future snapshot.
 
-\item[\textbf{``The benchmark is the problem, not the leaderboard.''}]
+\item \textbf{``The benchmark is the problem, not the leaderboard.''}
 The benchmark and the leaderboard are different objects with different
 failures, and they are worth separating. The benchmark's problems are
 its tasks --- and Chapter~\ref{ch:fourways} is about those. The

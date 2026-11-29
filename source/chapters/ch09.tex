@@ -29,9 +29,9 @@ systems will agree on far more than chance, because they are both good
 at the easy ones.
 
 This is exactly what the anchor paper measures when it reports the
-median discordance: **61 instances** where the systems disagree on
+median discordance: \textbf{61 instances} where the systems disagree on
 Verified, and 57 on Lite, for adjacent pairs in the top thirty. The
-median gap between those same pairs is **one instance**.
+median gap between those same pairs is \textbf{one instance}.
 
 So the situation at the top of this leaderboard is a two-instance
 difference in totals, set against sixty-one instances of genuine
@@ -41,10 +41,17 @@ where the systems are alike.
 
 \begin{seamnote}{The whole problem in two numbers}
 Adjacent systems in the top thirty of SWE-bench Verified differ, in
-total, by a median of **one instance out of five hundred** --- and they
-disagree on a median of **sixty-one instances**. The leaderboard
+total, by a median of \textbf{one instance out of five hundred} --- and they
+disagree on a median of \textbf{sixty-one instances}. The leaderboard
 reports the first number. The second is what the first one is made of.
 \end{seamnote}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_discordance.pdf}
+\caption{The whole problem in three numbers. Adjacent systems differ, in total, by one instance out of five hundred; they disagree on a median of sixty-one instances; and separating a one-instance gap would take about 734,000 instances per system.}
+\label{fig:fig_discordance}
+\end{figure}
 
 \section{What a paired test does}
 
@@ -52,7 +59,7 @@ The fix is to stop summarising and start comparing. Both systems were
 graded on the same instances by the same harness, so you can put the
 paired verdicts side by side and look at where they differ.
 
-The standard tool is the **McNemar test**. For a pair of systems, each
+The standard tool is the \textbf{McNemar test}. For a pair of systems, each
 instance falls into one of four categories: both resolve it, neither
 resolves it, only the first resolves it, only the second. The test asks
 whether the two discordant counts --- the instances only the first solved
@@ -93,10 +100,39 @@ adjacent ones. The result is instructive, and Chapter~\ref{ch:tests}
 takes it up.
 \end{deeper}
 
-\section{What the test asks, and what it does not The test asks whether a difference in the discordant counts is larger than chance would produce. It does not establish that the two systems are equal. That is the single most important caveat in this book, and the anchor paper states it in three separate places: non-rejection does not establish equivalence or non-inferiority; no practical equivalence margin was specified; and non-significance is not transitive. A test that fails to reject is a test that did not find a difference. It is not a test that found the absence of one. If you want to claim two systems are equivalent, you need a different design: you need to say in advance what size of difference you would consider practically irrelevant, and then design an experiment capable of detecting a difference that large. The anchor paper notes that detecting a 0.2 percentage-point gap --- one instance in five hundred --- at a 75\% baseline with 80\% power requires about **734,000 instances** per system. That figure is Chapter~\ref{ch:tiers}. \begin{commonmyths} \item[\textbf{``If the test cannot tell them apart, they are the same.''}] No. The test says the instrument cannot resolve them at this sample size. The two systems may differ substantially on the 164 instances they do disagree about; the test simply cannot show you by how much. \item[\textbf{``Unpaired would be fine here.''}] It would be worse, and much worse. Discarding the pairing discards the shared structure of the benchmark and throws away most of the power. \item[\textbf{``Exact versus approximate hardly matters.''}} With
-discordant counts in the tens it matters a great deal, and the exact
-test is cheap.
-\end{commonmyths}
+\section{What the test asks, and what it does not}
+
+The test asks whether a difference in the discordant counts is larger
+than chance would produce.
+
+It does not establish that the two systems are equal. That is the
+single most important caveat in this book, and the anchor paper states it
+in three separate places: non-rejection does not establish equivalence
+or non-inferiority; no practical equivalence margin was specified; and
+non-significance is not transitive.
+
+A test that fails to reject is a test that did not find a difference.
+It is not a test that found the absence of one. If you want to claim two
+systems are equivalent, you need a different design: you need to say in
+advance what size of difference you would consider practically
+irrelevant, and then design an experiment capable of detecting a
+difference that large. The anchor paper notes that detecting a 0.2
+percentage-point gap --- one instance in five hundred --- at a 75\%
+baseline with 80\% power requires about \textbf{734,000 instances} per system.
+That figure is Chapter~\ref{ch:tiers}.
+
+\begin{commonmyths}
+\item \textbf{``If the test cannot tell them apart, they are the
+same.''} No. The test says the instrument cannot resolve them at this
+sample size. The two systems may differ substantially on the 164
+instances they do disagree about; the test simply cannot show you by
+how much.
+
+\item \textbf{``Unpaired would be fine here.''} It would be worse, and
+much worse. Discarding the pairing discards the shared structure of the
+benchmark and throws away most of the power.
+
+\item \textbf{``Exact versus approximate hardly matters.''} With discordant counts in the tens it matters a great deal, and the exact test is cheap.\end{commonmyths}
 
 \begin{keytakeaways}
 \item Adjacent systems differ, in total, by a median of one instance out

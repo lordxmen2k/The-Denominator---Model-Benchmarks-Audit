@@ -181,19 +181,20 @@ measurement is decisive; where it is not, the measurement is attempted
 with a detector and fails two times in five.
 
 \begin{commonmyths}
-\item[\item[ \item[ \item[\textbf{``Contamination detection is solved in the academic setting.''}]
+
+\item \textbf{``Contamination detection is solved in the academic setting.''}]
  It is solved in a particular setting: large homogeneous
 corpora, single transparent training stages, and a validation set drawn
 from the same distribution as the suspect set. Change any one of those
 three things and the measured performance collapses to 60 per cent.
 
-\item[\textbf{``A false positive can be tuned away by choosing a better detector.''}] Not by choosing among the available methods. Each of the
+\item \textbf{``A false positive can be tuned away by choosing a better detector.''}] Not by choosing among the available methods. Each of the
 three fails in its own way --- one by over-calling membership under
 distribution shift, one by lacking power at benchmark scale, one by
 being too coarse to verify a split --- and the failures are properties of
 the auditing problem, not of the implementations.
 
-\item[\textbf{``If we cannot detect contamination, contamination is not important.''}] Detection is one route to the evidence and the least
+\item \textbf{``If we cannot detect contamination, contamination is not important.''}] Detection is one route to the evidence and the least
 reliable one. The strongest evidence in this area is direct: a model
 reproducing a gold patch that was published before the benchmark was
 released. The route is closed to auditors; it was open to the

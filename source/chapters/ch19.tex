@@ -8,7 +8,8 @@
 \thispagestyle{opener}
 
 SWE-bench problems are drawn from public GitHub repositories. The
-**gold patch** --- the human-written fix that serves as the ground truth
+\textbf{gold patch}\idx{gold patch} --- the
+human-written fix that serves as the ground truth
 --- is a file in one of those repositories, in the same commit history as
 the issue it closes. It is not a secret. It is not held back. It is on the
 public internet, in a public repository, and every model provider that
@@ -98,13 +99,15 @@ other half of that sentence.
 The literature is careful about a distinction here, and so is this book,
 because the two are routinely conflated.
 
-**Benchmaxxing** is the case where a system is optimised toward a
+\textbf{Benchmaxxing}\idx{benchmaxxing} is the
+case where a system is optimised toward a
 benchmark without having seen its test set: the score goes up because the
 system was tuned on the leaderboard, on the metric, on the failures. It
 is a property of the evaluation loop, and it is visible in the
 development history.
 
-**Benchleaking** is the case where a benchmark's own test examples enter
+\textbf{Benchleaking}\idx{benchleaking} is the
+case where a benchmark's own test examples enter
 the training data, so that a score reflects recall rather than
 capability. It is a property of the corpus, and it is invisible in the
 development history: nothing was tuned to the benchmark, and the benchmark
@@ -112,9 +115,23 @@ was never discussed.
 
 SWE-bench's curators thought about the first of these in 2024. Annotators
 in the curation could flag other major issues, such as easily gamed tests,
-which is the benchmaxxing side of the ledger. The contamination side is
+which is the benchmaxxing side of the ledger.
+The contamination\idx{contamination} side is
 the one nobody was looking for, because it is not a property of the
 benchmark's design; it is a property of the world's copy of the benchmark.
+
+% FIGURE: fig:contamination  -- what the leaked examples are worth
+
+The figure below sets out what that contamination is worth: what each
+base model leaks, and what the leak costs when the leaked examples are
+marked wrong.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_contamination.pdf}
+\caption{What the leaked examples are worth. Bars are the points each base model loses on the Anti-Hack score, which recomputes the benchmark with every leaked example marked wrong; markers are the per cent of HumanEval and OpenBookQA that leak outright.}
+\label{fig:fig_contamination}
+\end{figure}
 
 \section{How much of it there is}
 
@@ -125,11 +142,13 @@ private corpora.
 
 Using few-shot continuation on 20 benchmarks across four public base
 models, the benchleaking paper measures how much of each benchmark is
-recoverable from the model itself. In **ERNIE-5.5-Flash-Base**, **96 per
-cent** of HumanEval problems leak with their reference implementations and
-**85 per cent** of OpenBookQA questions leak with their answers. The
-corresponding figures for **DeepSeek-V4-Flash-Base** are **9 per cent** and
-**none**.
+recoverable from the model itself. In \textbf{ERNIE-5.5-Flash-Base},
+\textbf{96 per cent} of HumanEval problems leak
+with their reference implementations and
+\textbf{85 per cent} of OpenBookQA questions leak with their answers. The
+corresponding figures for \textbf{DeepSeek-V4-Flash-Base}
+are \textbf{9 per cent} and
+\textbf{none}.
 
 The spread is the finding. Contamination is not uniform across models, and
 the leak rate of a base model is not a fixed property of the benchmark.
@@ -139,27 +158,29 @@ same format as the task --- is the most exposed kind of benchmark there
 is. SWE-bench's gold patches are public diffs, and public diffs are
 exactly what a code corpus contains.
 
-The same paper computes an **Anti-Hack score**: the benchmark recomputed
+The same paper computes an \textbf{Anti-Hack score}\idx{Anti-Hack score}:
+the benchmark recomputed
 with every leaked example marked wrong. The cost to the four base models
-is **16.6 points** for ERNIE-5.5-Flash-Base, **5.0** for MiMo-V2.5, **1.5**
-for DeepSeek-V4-Flash-Base and **1.3** for Hy3-preview-Base.
+is \textbf{16.6 points} for ERNIE-5.5-Flash-Base,
+\textbf{5.0} for MiMo-V2.5, \textbf{1.5}
+for DeepSeek-V4-Flash-Base and \textbf{1.3} for Hy3-preview-Base.
 
 \section{What post-training does}
 
-The last measurement in this chapter is the most unnerving, because it is
-about agents rather than base models, and agents are what the leaderboard
-actually measures.
+The last measurement in this chapter is the one that should worry a
+reader, because it is about agents rather than base models, and agents are
+what the leaderboard actually measures.
 
 In post-training, an agent states hidden test requirements that it was
-never given in **23 per cent** of its attempts, where its predecessor did
+never given in \textbf{23 per cent} of its attempts, where its predecessor did
 so in none.
 
 A hidden test requirement is a detail of the grader that the prompt does
 not contain. An agent that states one has learned it from somewhere: from
 the task, from a previous attempt, or from the training corpus. There is
 no third source. The number says that the behaviour is present in the
-finished system, at a rate of nearly one attempt in four, and that it was
-absent in the system before it.
+finished system, at a rate of more than one attempt in five, and that it
+was absent in the system before it.
 
 This is what the contamination finding looks like from the inside. The
 model is not cheating in any sense a reader would recognise; it is
@@ -174,8 +195,9 @@ and it is conditional: a benchmark whose reference solutions are public
 text, drawn from public repositories, will report recall for any model
 whose corpus includes them.
 
-The remedy the benchleaking paper calls for is a **decontamination
-report** for every base model: a statement of which examples of the
+The remedy the benchleaking paper calls for
+is a \textbf{decontamination report}\idx{decontamination report} for every
+base model: a statement of which examples of the
 benchmark appear in the training corpus, published by whoever trains the
 model, so that a reader can discount them. It is a small thing to ask for
 and it is the only thing that works, because leakage cannot be detected

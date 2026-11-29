@@ -44,7 +44,7 @@ And then the important step, which is the one that makes this a finding
 rather than an observation. A score of $a$ for one system and $b$ for
 another \emph{implies} a certain amount of overlap, if the two systems
 were solving problems at random from the same pool. The nesting
-coefficient has a **score-implied baseline**, and the question is
+coefficient has a \textbf{score-implied baseline}, and the question is
 whether the observed overlap exceeds it.
 
 If the observed nesting is what the scores alone would predict, then
@@ -53,23 +53,30 @@ their totals. If the observed nesting is much higher, the systems are
 far more similar than their scores suggest --- and the scores are, in
 effect, describing the same capability twice.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_nesting.pdf}
+\caption{Observed nesting against the baseline the scores alone imply. The excess is largest for the weakest systems and smallest for the strongest, which is the opposite of what specialisation would produce.}
+\label{fig:fig_nesting}
+\end{figure}
+
 \section{What the numbers say}
 
 \begin{center}
-\begin{tabular}{lrrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.55in} X X X X@{}}
 \toprule
 Band (resolved instances) & systems & median $c$ & baseline & excess \\
 \midrule
-frontier ($\ge 370$) & 16 & **0.935** & 0.774 & $+0.161$ \\
+frontier ($\ge 370$) & 16 & \textbf{0.935} & 0.774 & $+0.161$ \\
 strong (300--369) & 38 & 0.913 & 0.708 & $+0.205$ \\
 mid (200--299) & 48 & 0.828 & 0.530 & $+0.298$ \\
 weak (100--199) & 23 & 0.712 & 0.370 & $+0.342$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-The frontier systems overlap **93.5\%** of the time. The baseline the
-scores alone would predict is 77.4\%. The excess is **+0.161**, and it
+The frontier systems overlap \textbf{93.5\%} of the time. The baseline the
+scores alone would predict is 77.4\%. The excess is \textbf{+0.161}, and it
 is not a rounding artefact.
 
 Look at the shape of the last column. The excess is \emph{largest} for
@@ -96,21 +103,21 @@ asks how consistent the pattern of which instances each system solves is,
 across systems.
 
 \begin{center}
-\begin{tabular}{lrr}
+\begin{tabularx}{\textwidth}{@{}p{1.80in} X X@{}}
 \toprule
 Comparison set & KR-20 & conventional threshold \\
 \midrule
 All 134 Verified submissions & 0.994 & \\
 Top fifty & 0.940 & $\approx 0.90$ for individual decisions \\
 Top twenty & 0.722 & $\approx 0.70$ for group-level research \\
-Top ten & **0.475** & \\
+Top ten & \textbf{0.475} & \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 Read it downwards. At the level of the whole pool, the instrument is
 extremely reliable. At the level of the top ten, its reliability has
-fallen to **0.475**, which is below anything the conventional
+fallen to \textbf{0.475}, which is below anything the conventional
 psychometric thresholds would accept for either individual decisions or
 group research.
 
@@ -120,20 +127,20 @@ unmistakable and it is the same shape as the ladder: the instrument
 degrades exactly where the comparison gets interesting.
 
 \begin{commonmyths}
-\item[\textbf{``A high overlap just means the benchmark is easy.''}]
+\item \textbf{``A high overlap just means the benchmark is easy.''}
 The frontier band overlap of 0.935 against a baseline of 0.774 is a
 statement about the systems, not about the tasks. A benchmark full of
 easy problems would produce a high effective fraction at the top, not a
 low one, because the systems would be spread out rather than converged.
 
-\item[\textbf{``KR-20 of 0.475 still supports group-level research.''}}
+\item \textbf{``KR-20 of 0.475 still supports group-level research.''}
 The conventional threshold for group-level research is roughly 0.70.
 The instrument is below it at the top ten. That is not a reason to
 discard the benchmark; it is a reason to say what it can and cannot
 support.
 
-\item[\textbf{``The nesting result is the same as the degeneracy
-result.''}} No, and the difference is the interesting part. Degeneracy
+\item \textbf{``The nesting result is the same as the degeneracy
+result.''} No, and the difference is the interesting part. Degeneracy
 says the instances are not discriminating. Nesting says the systems are
 not specialising. The first is about resolution; the second is about
 what the surviving differences mean.

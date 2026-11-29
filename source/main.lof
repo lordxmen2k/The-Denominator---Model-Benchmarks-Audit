@@ -3,3 +3,34 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces The effective fraction of the benchmark that still discriminates, as the comparison set narrows. Over the whole pool of 134 Verified submissions the benchmark is in good health; at the top two it has almost nothing left to say about them. Computed from the leaderboard snapshot retrieved on 30 July 2026.\relax }}{31}{figure.caption.3}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces The five hundred instances of SWE-bench Verified divided three ways. At the top ten, 285 instances are solved by all of them and 51 by none, leaving 164 that carry the ordering. At the top two, 36.\relax }}{32}{figure.caption.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Observed nesting against the baseline the scores alone imply. The excess is largest for the weakest systems and smallest for the strongest, which is the opposite of what specialisation would produce.\relax }}{36}{figure.caption.5}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces The whole problem in three numbers. Adjacent systems differ, in total, by one instance out of five hundred; they disagree on a median of sixty-one instances; and separating a one-instance gap would take about 734,000 instances per system.\relax }}{41}{figure.caption.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces The same test on all four splits. Where the leading submissions still span a wide range of ability, the pairs separate; where they have converged, none do.\relax }}{46}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces The instance budget needed to detect a given difference, against the five hundred the benchmark has. The curve reproduces the published figure of about 734,000 instances for a one-instance gap.\relax }}{51}{figure.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {19.1}{\ignorespaces What the leaked examples are worth. Bars are the points each base model loses on the Anti-Hack score, which recomputes the benchmark with every leaked example marked wrong; markers are the per cent of HumanEval and OpenBookQA that leak outright.\relax }}{105}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {20.1}{\ignorespaces From the curation to the audit. The benchmark was built by removing two thirds of what it annotated; two years later, an audit of the hard tail found most of the remainder defective.\relax }}{112}{figure.caption.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

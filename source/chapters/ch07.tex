@@ -22,21 +22,21 @@ sets on SWE-bench Verified: all 134 submissions, then the top 50, 20, 10,
 \toprule
 Comparison set & solved by all & solved by none & $n_{\mathrm{eff}}/n$ \\
 \midrule
-All 134 submissions & --- & --- & **0.94** \\
+All 134 submissions & --- & --- & \textbf{0.94} \\
 Top 50 & 146 & 35 & 0.64 \\
 Top 20 & 250 & 41 & 0.42 \\
-Top 10 & 285 & 51 & **0.33** \\
+Top 10 & 285 & 51 & \textbf{0.33} \\
 Top 5 & 334 & 60 & 0.21 \\
-Top 2 & 378 & 86 & **0.07** \\
+Top 2 & 378 & 86 & \textbf{0.07} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Read the first row and the last row together. Over the whole pool of 134
-submissions, the benchmark is in fine health: **94\%** of it is
+submissions, the benchmark is in fine health: \textbf{94\%} of it is
 discriminating, and the number of instances that separate nobody is
-small. Over the top two submissions, **93\%** of it is inert, and the
-whole ordering rests on **36 instances**.
+small. Over the top two submissions, \textbf{93\%} of it is inert, and the
+whole ordering rests on \textbf{36 instances}.
 
 \begin{seamnote}{The health of the instrument is a function of where you
 look}
@@ -53,9 +53,72 @@ percentage --- is so misleading. There is no single percentage. There is
 a ladder, and which rung you are standing on determines what the
 percentage means.
 
-\section{The decomposition, instance by instance At the top ten, the five hundred instances divide into three blocks, and the sizes are worth holding in the mind as concrete numbers. **285 instances** are solved by all ten of the leading submissions. These are the tasks the frontier has collectively conquered, and they are contributing 57\% of every one of those ten scores while distinguishing nothing. **51 instances** are solved by none of them. They contribute the same 10.2\% to every score and distinguish nothing. **164 instances** remain, and these are the ones that carry the ordering. At the top two, the picture is sharper: 378 solved by both, 86 by neither, and 36 that separate them. The union of instances solved by the top two is 414, against the 396 that the better of them actually solved --- which is a reminder that the two leaders are not merely close but largely solving the same set of problems. \section{The other splits say the same thing The pattern is not peculiar to Verified, and that is the finding that makes it a diagnosis rather than a complaint about one leaderboard. On **Lite**, which shares only 93 instances with Verified and so is close to an independent replication: the effective fraction is 0.89 across all 84 submissions, 0.54 at the top ten and 0.72 at the top twenty. On the 2,294-instance **Test** split, which is where ability still spans a wide range, the effective fraction at the top ten is 0.52 --- twice Verified's 0.33, and the sign of a benchmark that is still doing work. On **Multimodal**, with twelve analysable submissions on 301 instances, the top-ten effective fraction is 0.44. Three splits, four different comparison sets, the same shape: the instrument is healthy for comparisons that span ability and degenerate for comparisons among the leaders. \begin{commonmyths} \item[\textbf{``0.33 means two thirds of the benchmark is broken.''}] No. It means two thirds of the benchmark cannot distinguish the ten best systems from each other. Those instances may be perfectly good; they are simply not contested. \item[\textbf{``Lite has a higher effective fraction, so Lite is a better benchmark.''}} Lite is less saturated, so its frontier comparison set spans more ability. That is exactly what the effective fraction is designed to reveal, and it is why the counter-test on the Test split in Chapter~\ref{ch:tests} works. \item[\textbf{``The 285 shared successes are the benchmark's achievement.''}} They are also the reason the benchmark stopped
-resolving anything. The same block is the achievement and the failure.
-\end{commonmyths}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_ladder.pdf}
+\caption{The effective fraction of the benchmark that still discriminates, as the comparison set narrows. Over the whole pool of 134 Verified submissions the benchmark is in good health; at the top two it has almost nothing left to say about them. Computed from the leaderboard snapshot retrieved on 30 July 2026.}
+\label{fig:fig_ladder}
+\end{figure}
+
+\section{The decomposition, instance by instance}
+
+At the top ten, the five hundred instances divide into three blocks, and
+the sizes are worth holding in the mind as concrete numbers.
+
+\textbf{285 instances} are solved by all ten of the leading submissions. These
+are the tasks the frontier has collectively conquered, and they are
+contributing 57\% of every one of those ten scores while distinguishing
+nothing.
+
+\textbf{51 instances} are solved by none of them. They contribute the same
+10.2\% to every score and distinguish nothing.
+
+\textbf{164 instances} remain, and these are the ones that carry the ordering.
+
+At the top two, the picture is sharper: 378 solved by both, 86 by
+neither, and 36 that separate them. The union of instances solved by the
+top two is 414, against the 396 that the better of them actually solved
+--- which is a reminder that the two leaders are not merely close but
+largely solving the same set of problems.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_decomposition.pdf}
+\caption{The five hundred instances of SWE-bench Verified divided three ways. At the top ten, 285 instances are solved by all of them and 51 by none, leaving 164 that carry the ordering. At the top two, 36.}
+\label{fig:fig_decomposition}
+\end{figure}
+
+\section{The other splits say the same thing}
+
+The pattern is not peculiar to Verified, and that is the finding that
+makes it a diagnosis rather than a complaint about one leaderboard.
+
+On \textbf{Lite}, which shares only 93 instances with Verified and so is close
+to an independent replication: the effective fraction is 0.89 across all
+84 submissions, 0.54 at the top ten and 0.72 at the top twenty.
+
+On the 2,294-instance \textbf{Test} split, which is where ability still spans
+a wide range, the effective fraction at the top ten is 0.52 --- twice
+Verified's 0.33, and the sign of a benchmark that is still doing work.
+
+On \textbf{Multimodal}, with twelve analysable submissions on 301 instances,
+the top-ten effective fraction is 0.44.
+
+Three splits, four different comparison sets, the same shape: the
+instrument is healthy for comparisons that span ability and degenerate
+for comparisons among the leaders.
+
+\begin{commonmyths}
+\item \textbf{``0.33 means two thirds of the benchmark is broken.''}
+No. It means two thirds of the benchmark cannot distinguish the ten best
+systems from each other. Those instances may be perfectly good; they are
+simply not contested.
+
+\item \textbf{``Lite has a higher effective fraction, so Lite is a
+better benchmark.''} Lite is less saturated, so its frontier comparison set spans more ability. That is exactly what the effective fraction is designed to reveal, and it is why the counter-test on the Test split in Chapter~\ref{ch:tests} works.
+
+\item \textbf{``The 285 shared successes are the benchmark's
+achievement.''} They are also the reason the benchmark stopped resolving anything. The same block is the achievement and the failure.\end{commonmyths}
 
 \begin{keytakeaways}
 \item Across all 134 Verified submissions the effective fraction is 0.94;

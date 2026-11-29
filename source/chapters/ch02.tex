@@ -26,8 +26,7 @@ contains everything the grader will require.
 \section{Twelve repositories and a pull request}
 
 The original benchmark, by Jimenez and colleagues at Princeton, draws
-every sample from a resolved GitHub issue in one of **twelve
-open-source Python repositories**. Each issue is paired with the pull
+every sample from a resolved GitHub issue in one of \textbf{twelve open-source Python repositories}. Each issue is paired with the pull
 request that resolved it, and the pull request contributes two things:
 the code that fixes the problem, and the unit tests that verify the
 fix.
@@ -60,7 +59,7 @@ score it as a failure.
 
 \section{The gold patch}
 
-The pull request's own code change is called the **gold patch**: the
+The pull request's own code change is called the \textbf{gold patch}: the
 human-written fix that serves as the ground truth. It is what a
 correct solution is supposed to look like, and it is not used to grade
 anything directly.
@@ -141,18 +140,18 @@ can interrogate.
 Here there is. The leaderboard is not a claim. It is a dataset.
 
 \begin{commonmyths}
-\item[\textbf{``SWE-bench Verified is 500 easy tasks.''}] It is 500
+\item \textbf{``SWE-bench Verified is 500 easy tasks.''} It is 500
 curated tasks, and the curation removed 68.3 per cent of what it
 annotated, with the express intention of making them harder to solve
 without being impossible. Chapter~\ref{ch:curation} tells that story in
 full.
 
-\item[\textbf{``A model passes a task when it fixes the bug.''}] It
+\item \textbf{``A model passes a task when it fixes the bug.''} It
 passes when every FAIL\_TO\_PASS and PASS\_TO\_PASS test passes. Those
 are not the same predicate, and the gap between them is where this book
 lives.
 
-\item[\textbf{``The gold patch is the answer key.''}] It is a reference
+\item \textbf{``The gold patch is the answer key.''} It is a reference
 solution, and it is published on the public internet, in a repository
 that model providers scrape. Chapter~\ref{ch:goldpatch} follows what
 that does to the score.

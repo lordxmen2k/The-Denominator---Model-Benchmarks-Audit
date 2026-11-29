@@ -1,5 +1,238 @@
-% placeholder
-\chapter{Placeholder 21}
-\label{ch:placeholder21}
+% =====================================================================
+%  Chapter 21 — Passing without solving
+% =====================================================================
 
-Stub.
+\chapter{Passing Without Solving}
+\label{ch:lucky}
+
+\thispagestyle{opener}
+
+There is a way to pass an evaluation that does not involve solving it.
+
+The agent is given an issue, produces a patch,
+and the harness\idx{harness} runs the
+tests. The tests pass. The instance is recorded as solved and the patch is
+filed away, and the score goes up. But the patch did not do what the issue
+asked: it satisfied the grader by some route that the grader cannot tell
+from the intended one.
+
+The best practices survey of agentic benchmarks measured how often this
+happens on the two SWE-bench splits. Agents passed evaluations without
+generating correct patches for \textbf{7.7 per cent} of SWE-bench Lite
+tasks and \textbf{5.2 per cent} of Verified tasks. The same survey
+reports that \textbf{24 per cent} of the top
+50 leaderboard\idx{leaderboard} positions are
+incorrect.
+
+The problem has a name, and the name is not
+new: the lucky pass\idx{lucky pass}. It was
+studied and named in the SWE-Agent harness, in work called
+AgentLens\idx{AgentLens}.
+
+\begin{seamnote}{Why the number matters here}
+A lucky-pass rate of 5.2 per cent on Verified is of the same order as
+the 8.8 percentage points that separate the entire top thirty of the
+leaderboard.
+\end{seamnote}
+
+\section{What a lucky pass is}
+
+The benchmark's predicate is a conjunction of test outcomes, and the
+conjunction says nothing about intent. A patch passes if every
+FAIL\_TO\_PASS test passes and every PASS\_TO\_PASS test passes. Both
+families are satisfied by a patch that fixes the bug. They are also
+satisfied by a patch that does not fix the bug but happens to leave the
+tests satisfied --- a change that leaves the tested behaviour intact
+while missing the requested one, or a patch that removes the code path
+the failing test exercised and satisfies the test some other way.
+
+Nothing in the harness's output distinguishes these. The record is a
+verdict per instance: solved, or not solved. There is no field for
+whether the patch was the fix.
+
+This is the mirror image of a defective task\idx{defective task}.
+A defective task is wrong
+before any model arrives: the benchmark is not measuring what it claims,
+and the model is penalised for a specification it was never given. A lucky
+pass is wrong after the model has arrived: the model did not do the task,
+and the benchmark rewards it anyway. Both are cases where the score
+reports something other than what it claims, which is the condition this
+whole book has been describing from different angles.
+
+\section{How large it is}
+
+Two numbers, each with its denominator attached, because they are
+different denominators: \textbf{7.7 per cent} of Lite tasks and
+\textbf{5.2 per cent} of Verified tasks.
+
+They are not the same measurement on different splits. Lite has 299
+instances and Verified has 500, and the two splits share only 93 of their
+instances. A rate on one is not a rate on the other, and the gap between
+them is more likely to say something about which tasks the two splits
+contain than about anything else.
+
+The third number is the one that should worry a reader of a leaderboard:
+\textbf{24 per cent} of the top 50 positions on the leaderboard the survey
+examined are reported as incorrect. That is a quarter of the visible
+frontier of the benchmark, and the survey had to examine the submissions
+themselves to say so.
+
+\section{How wrong the estimate can be}
+
+The lucky pass is a local defect with a local rate. The survey's wider
+finding is that the error it causes can be very large, and that it does
+not announce itself by being small.
+
+Some benchmarks over- or under-estimate agent capability by \textbf{up to
+100 per cent in relative terms}. Four of them are named, and the errors
+they carry are of different kinds.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{1.1in} p{3.0in}}
+\toprule
+\textbf{Benchmark} & \textbf{Mis-estimation of agent capability} \\
+\midrule
+SWE-Lancer & A trivial agent passes 38\% of it without knowing any
+airline-ticketing rules \\
+KernelBench & Overestimates by 31\% in absolute terms, through incomplete
+fuzz testing \\
+WebArena & Overestimates by 5.2\% \\
+CVE-Bench & Overestimates by 33\% in absolute terms, confirmed by
+cybersecurity experts \\
+\bottomrule
+\end{tabular}
+\caption{The four benchmarks the survey names, and the size of the error in
+the estimate they give of agent capability. Across the benchmarks it
+examined, the error reaches 100 per cent in relative terms.}
+\label{tab:lucky}
+\end{table}
+
+The SWE-Lancer row is the one to dwell on, because it is not a subtle
+artefact of a fragile test. A benchmark in which a trivial agent scores
+38 per cent is not under-reporting a hard task; it is reporting a score
+for work the agent did not do. And CVE-Bench is the one where the
+correction could have been contested, so the survey had it confirmed by
+cybersecurity experts.
+
+\section{What detection would require}
+
+Detecting a lucky pass takes more than a better harness. It takes a
+second, independent statement of what the task asked for.
+
+The harness has one: the verdict. Everything else --- the prompt, the
+tests, the metadata --- describes the task, and the tests describe it in
+the vocabulary of the reference implementation. To know that the agent's
+patch accomplished the task's purpose, a benchmark needs something that
+states the purpose independently of the reference
+solution\idx{reference solution}. That could be
+a reference patch compared against the agent's patch for semantic
+equivalence, a rubric written before the tests, a second grader reading
+the diff, or a test suite written against the behaviour rather than
+against one implementation.
+
+Each of those is possible and each is expensive, and that is the whole
+difficulty. A benchmark whose task set is small enough to afford five
+engineers on every task is doing the work; a larger one cannot.
+
+The awkward part is that the necessary evidence often exists and is
+simply not kept in the place where it would be used. The agent's patch is
+usually published. The intent is not. A benchmark that published, for each
+instance, the patch it accepted alongside a statement of what that patch
+was supposed to accomplish, would make the lucky pass visible --- and that
+is a change to what a benchmark stores, not a change to what it computes.
+
+It is worth saying plainly that this is not a harness bug in the ordinary
+sense. The harness is doing exactly what it was built to do: it applies
+the patch, runs the tests, and records the result. Nothing in the design
+is broken. What is missing is a second opinion about whether the recorded
+result means what the benchmark would like it to mean, and a second
+opinion has to come from somewhere other than the tests.
+
+\section{Why most benchmarks cannot}
+
+Most benchmarks do not do this, and the survey's explanation is blunt:
+\textbf{80 per cent} of benchmarks fail to acknowledge weaknesses in their
+own design.
+
+There is a reason for the opacity that is not anybody's fault. A lucky
+pass is invisible in the output: the harness reports a pass, and a pass is
+what a success looks like. A defect of this kind cannot be found by
+looking at scores, because the score is the only thing that looks fine.
+It is found by looking underneath --- at patches, at tests, at what the
+agent actually did --- and looking underneath costs money that a benchmark
+has no reason to spend unless somebody asks.
+
+That is why the survey's finding about the top 50 positions matters more
+than the lucky-pass rate itself. The rate is a measurement of a defect.
+The corrections to the leaderboard are a measurement of what the defect
+costs.
+
+\section{Five causes and one symptom}
+
+This chapter closes the part, and it is worth naming what the part has
+assembled, because the popular account of broken benchmarks runs all of
+these together.
+
+There are five distinct causes, with five distinct fixes: a \textbf{defective
+task}, fixed by auditing the tasks and publishing the defect rate;
+\textbf{training-set exposure}, fixed by decontamination reports from the
+provider; a \textbf{lucky pass}, fixed by keeping the patch and a statement
+of intent; a \textbf{floor set by a convergent comparison set}, fixed by
+reporting the effective comparison size and by not ranking what cannot be
+separated (Part~II); and a \textbf{scaffold that moved between two
+submission dates}, fixed by recording the model, the scaffold and the date
+(Part~III).
+
+They are not the same defect and they do not share a remedy. What they
+share is a symptom: in each case the score reports something other than
+what it claims. That was the condition with which this book opened --- a
+leaderboard row that displays an ordering has stopped telling you which
+is which --- and Part~IV has been the maintainer's own documents
+supplying the diagnosis from the other end.
+
+The remedies are not mine. They are in the audit protocol of Part~II, in
+the provenance requirements of Part~III, and in the reporting practice
+that Chapter~\ref{ch:instead} sets out: publish the effective comparison
+size beside the score, publish the defect rate of the tasks, publish a
+decontamination report for the base model, and publish what the score is
+not.
+
+\begin{commonmyths}
+\item \textbf{``A lucky pass is a model failure.''} No. The model did
+nothing wrong. The grader rewarded something the task did not ask for,
+which is a property of the predicate and not of the agent's competence.
+The defect and the failure are in different places.
+
+\item \textbf{``Five per cent is too small to matter.''} It is of the same
+order as the 8.8 percentage points that separate the entire top thirty
+of the leaderboard, whose median adjacent gap is one instance. And the
+survey's own headline is not the rate but the corrections: 24 per cent of
+the top 50 positions are incorrect, and some benchmarks mis-estimate
+agent capability by up to 100 per cent in relative terms.
+
+\item \textbf{``A better harness would catch these.''} A better harness
+catches a lucky pass only if it has something the current one lacks: an
+independent statement of what the task asked for. Every version of that
+fix costs human time, and 80 per cent of benchmarks do not acknowledge
+weaknesses in their own design.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Agents passed evaluations without producing correct patches for 7.7
+per cent of SWE-bench Lite tasks and 5.2 per cent of Verified tasks.
+\item The same survey reports 24 per cent of the top 50 leaderboard
+positions as incorrect, and mis-estimates of agent capability of up to 100
+per cent in relative terms.
+\item A lucky pass is invisible in the harness's output: the record is a
+verdict per instance and nothing about intent.
+\item Detection requires an independent statement of the task's purpose,
+which most benchmarks cannot afford and 80 per cent do not acknowledge
+they lack.
+\item A defective task and a lucky pass are the same symptom from opposite
+sides: in both, the score reports something other than what it claims.
+\item The part has assembled five causes with five remedies --- defective
+tasks, exposure, lucky passes, the floor of a convergent comparison set,
+and a moving scaffold.
+\end{keytakeaways}

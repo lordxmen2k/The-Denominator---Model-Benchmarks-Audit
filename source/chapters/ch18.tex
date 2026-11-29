@@ -8,21 +8,23 @@
 \thispagestyle{opener}
 
 In July 2026 OpenAI published an audit of SWE-bench Pro, the benchmark it
-had recommended as the replacement for Verified five months earlier. The
+had recommended as the replacement for Verified earlier in the year. The
 audit produced a taxonomy, and the taxonomy is the most useful thing in
 the post: four ways in which a task can be broken.
 
-They are **overly strict tests**, which enforce implementation details
-that the prompt never specified; **underspecified prompts**, which omit
-requirements that the hidden tests enforce; **low-coverage tests**, which
+They are \textbf{overly strict tests}, which enforce implementation details
+that the prompt never specified; \textbf{underspecified prompts}, which omit
+requirements that the hidden tests enforce; \textbf{low-coverage tests}, which
 under-check the requested feature so that incomplete fixes pass; and
-**misleading prompts**, which point the model the wrong way.
+\textbf{misleading prompts}, which point the model the wrong way.
 
 Two of the four were already on the record before SWE-bench Pro existed.
-The curation of August 2024 annotated 1,699 random samples and found
-**38.3 per cent** flagged for underspecified problem statements and **61.1
-per cent** flagged for unit tests that may unfairly mark valid solutions
-as incorrect. Overall, **68.3 per cent** of SWE-bench samples were
+The curation\idx{curation} of August 2024 annotated
+1,699 random samples and found
+\textbf{38.3 per cent} flagged for underspecified
+problem statements and \textbf{61.1 per cent}
+flagged for unit tests that may unfairly mark valid solutions
+as incorrect. Overall, \textbf{68.3 per cent} of SWE-bench samples were
 filtered out. The two criteria on the annotators' scoring sheet were
 underspecified descriptions and tests that filter out valid solutions.
 Those are the first and second of the four categories, and they were the
@@ -32,8 +34,9 @@ published.
 The rate is not the finding. The finding is that a defect in a task does
 not push a score in one direction. Three of the four categories make a
 capable model look worse than it is; one makes it look better. And an
-independent audit of 168 benchmarks finds critical issues in over **25.7
-per cent** of evaluated tasks, with the consequences that filtering those
+independent audit of 168 benchmarks finds critical
+issues in over \textbf{25.7 per cent} of evaluated
+tasks, with the consequences that filtering those
 tasks out shifts model rankings.
 
 \begin{seamnote}{The direction of the error}
@@ -67,7 +70,9 @@ everything the prompt asked for, or the prompt tells the model to build
 something other than what the tests want.
 
 What changed between 2024 and 2026 was not the fault. It was the size of
-the job, and whether anyone was doing it.\section{Overly strict tests}
+the job, and whether anyone was doing it.
+
+\section{Overly strict tests}
 
 The benchmark's predicate is strict by construction. A model passes an
 instance only if every test passes, and each test is a veto. That is the
@@ -80,10 +85,11 @@ A test like that rejects a functionally correct fix. The score falls. The
 model is not penalised for failing; it is penalised for being different
 from the reference implementation in a way the task never disclosed.
 
-This is the most common fault in the record: **61.1 per cent** of the
+This is the most common fault in the record: \textbf{61.1 per cent} of the
 2024 annotations were flagged for unit tests that may unfairly mark valid
 solutions as incorrect, and in February 2026 the audit of the 138 hardest
-Verified problems found **35.5 per cent** with strict test cases enforcing
+Verified problems found \textbf{35.5 per cent}
+with strict test cases enforcing
 specific implementation details --- which, in OpenAI's words, rendered
 them extremely difficult or impossible even for the most capable model or
 human to solve.
@@ -92,7 +98,7 @@ human to solve.
 
 The second category is the mirror image, and it is the one this book
 returns to most often, because it is where the denominator and the
-contamination meet.
+contamination\idx{contamination} meet.
 
 An underspecified prompt omits a requirement that the hidden tests
 enforce. The model reads the issue, writes a reasonable patch, and fails.
@@ -101,21 +107,22 @@ task statements were underspecified so several valid interpretations
 existed while the tests covered only one. The model is not wrong. It is
 differently right, and it is marked wrong.
 
-**38.3 per cent** of the 1,699 annotated samples carried this flag. In
+\textbf{38.3 per cent} of the 1,699 annotated samples carried this flag. In
 February 2026, the material issues that made the audited tasks materially
 defective were in test design and/or problem description --- the first
 category and this one, in combination.
 
 There is a consequence that is easy to miss. An underspecified task is
 not merely unfair; it is fair to a model that has seen the answer. The
-missing requirement exists in the gold patch, and the gold patch is
+missing requirement exists in the gold patch\idx{gold patch},
+and the gold patch is
 public, and it is in the training corpus.
 Chapter~\ref{ch:goldpatch} takes that up.
 
 \section{Low-coverage tests}
 
 The third category is the only one that flatters the model, and it is
-therefore the one that a leaderboard rewards most.
+therefore the one that a leaderboard\idx{leaderboard} rewards most.
 
 A low-coverage test does not check everything the prompt asked for. It
 under-tests the requested feature, so an incomplete fix passes. The agent
@@ -146,7 +153,9 @@ low --- but the diagnosis is different, and so is the repair. An
 underspecified prompt needs a fuller statement; a misleading prompt needs
 a corrected one. Neither is fixed by a better model, and both are
 invisible in the leaderboard, which records only that the instance was
-failed.\begin{table}[htbp]
+failed.
+
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{p{0.95in} p{1.55in} p{1.55in}}
@@ -191,7 +200,8 @@ from the mechanics of the predicate rather than from any particular
 dataset. Every test is a veto, so a test that demands something the task
 never specified can only reject; a task whose statement omits a
 requirement the tests enforce can only reject; a prompt that misdirects
-the model can only reject. A test suite that checks less than the task
+the model can only reject. A test suite\idx{test suite}
+that checks less than the task
 asks for can only admit. Three categories reject, one admits.
 
 That asymmetry has a consequence for anybody who wants to compare two
@@ -206,14 +216,14 @@ produce is not the ordering of capability.
 
 The independent evidence for that comes from an audit of 168 benchmarks in
 nine domains --- previous NeurIPS publications included --- which found
-critical issues in over **25.7 per cent** of evaluated tasks: ambiguous
+critical issues in over \textbf{25.7 per cent} of evaluated tasks: ambiguous
 task design, execution environment conflicts, incorrect ground truths.
 Filtering those tasks out shifts model rankings. It raises average
-performance on SWE-bench Verified by **9.9 per cent** and on
-Terminal-Bench 2 by **9.6 per cent**. The tool and all task annotations
+performance on SWE-bench Verified by \textbf{9.9 per cent} and on
+Terminal-Bench 2 by \textbf{9.6 per cent}. The tool and all task annotations
 are released.
 
-The two numbers are worth reading carefully. A nine-point rise in average
+The two numbers are worth reading carefully. A 9.9-point rise in average
 performance is not remarkable on its own; a set of scores that all move up
 by nine points has not changed its ordering. The claim is that the
 ordering changes, and that is a stronger claim than a shift in the

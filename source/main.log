@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  29 NOV 2026 20:34
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  29 NOV 2026 20:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1769,1500 +1769,754 @@ LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
  [7
 
 
-])
+] [8] [9] [10] [11])
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
- [8] (./main.lof)
+ [12] [13] (./main.lof
+Underfull \hbox (badness 1308) in paragraph at lines 18--18
+ \TU/Outfit(0)/m/n/10.95 ence, against the five hundred the benchmark has. 
+ []
+
+
+Underfull \hbox (badness 1052) in paragraph at lines 18--18
+ \TU/Outfit(0)/m/n/10.95 The curve reproduces the published figure of about 
+ []
+
+[14
+
+
+])
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [9
-
-
-] (./main.lot)
+ [15] (./main.lot)
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
- [10
+ [16
 
+
+] [17
+
+
+] [18]) (./body.tex [19
+
+] [20
 
 ]
-
-LaTeX Warning: Reference `ch:instead' on page xi undefined on input line 204.
-
-[11
-
-
-] [12]
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.250 \item[\textbf{If you want the argument.}]
-                                               
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {If you want the argument.}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.250 \item[\textbf{If you want the argument.}]
-                                               
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-LaTeX Warning: Reference `ch:degenerate' on page xiii undefined on input line 2
-51.
-
-
-LaTeX Warning: Reference `ch:ladder' on page xiii undefined on input line 252.
-
-
-LaTeX Warning: Reference `ch:tests' on page xiii undefined on input line 253.
-
-
-LaTeX Warning: Reference `ch:tiers' on page xiii undefined on input line 275.
-
-
-LaTeX Warning: Reference `ch:open' on page xiii undefined on input line 277.
-
-
-LaTeX Warning: Reference `ch:ladder' on page xiii undefined on input line 280.
-
-
-LaTeX Warning: Reference `ch:tests' on page xiii undefined on input line 280.
-
-
-LaTeX Warning: Reference `ch:open' on page xiii undefined on input line 281.
-
-) (./body.tex [13
-
-] [14
-
-] (./chapters/ch01.tex [1
+(./chapters/ch01.tex [1
 
 ]
 Chapter 1.
 [2
 
-] [3]
-
-LaTeX Warning: Reference `ch:open' on page 4 undefined on input line 105.
-
-[4]) (./chapters/ch02.tex [5]
+] [3] [4]) (./chapters/ch02.tex [5]
 Chapter 2.
 [6
 
 ] [7]
-Underfull \hbox (badness 2080) in paragraph at lines 95--98
+Underfull \hbox (badness 2080) in paragraph at lines 94--97
 \TU/Outfit(0)/m/n/10.95 When OpenAI evaluated SWE-bench for use in its Prepared
 ness
  []
 
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.104 \item[\textbf{Overly specific unit tests.}]
-                                                 
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {Overly specific unit tests.}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.104 \item[\textbf{Overly specific unit tests.}]
-                                                 
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-[8]
-
-Package hyperref Warning: Suppressing empty link on input line 150.
-
-
-Underfull \hbox (badness 3343) in paragraph at lines 153--157
-[]\TU/Outfit(0)/m/n/10 It passes when every FAIL_TO_PASS and PASS_TO_PASS test
- []
-
-
-LaTeX Warning: Reference `ch:goldpatch' on page 9 undefined on input line 160.
-
-[9]) (./chapters/ch03.tex [10]
+[8] [9]) (./chapters/ch03.tex [10]
 Chapter 3.
 [11
 
-] [12] [13]
-
-LaTeX Warning: Reference `ch:retire' on page 14 undefined on input line 148.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.156 ... is what made the benchmark reliable.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``Curation is what made the benchmark reliable.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.156 ... is what made the benchmark reliable.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-LaTeX Warning: Reference `ch:fourways' on page 14 undefined on input line 169.
-
-[14]) (./chapters/ch04.tex [15]
+] [12] [13] [14]) (./chapters/ch04.tex [15]
 Chapter 4.
 [16
 
-]
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.55 ... the system solved 396 of 500 instances.}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {Claim A: the system solved 396 of 500 instances.}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.55 ... the system solved 396 of 500 instances.}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-LaTeX Warning: Reference `ch:pair' on page 17 undefined on input line 77.
-
-
-LaTeX Warning: Reference `ch:goldpatch' on page 17 undefined on input line 83.
-
-
-LaTeX Warning: Reference `ch:lucky' on page 17 undefined on input line 89.
-
-[17]
-
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 92.
-
-
-LaTeX Warning: Reference `ch:retire' on page 18 undefined on input line 93.
-
-Runaway argument?
-\textbf {``0.2 percentage points is noise, so ignore small difference\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.115 
-      
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 1005) in paragraph at lines 124--127
-[]\TU/Outfit(0)/m/n/10 A single score carries four unstated qualifications: the
-
- []
-
-) (./chapters/ch05.tex
+] [17] [18]) (./chapters/ch05.tex [19]
 Chapter 5.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 7.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 5.0pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 10.00107pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 7.00075pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 5.00053pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 9.99893pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 6.99925pt on input line 19.
-LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 4.99947pt on input line 19.
 
-Overfull \hbox (16.5491pt too wide) in paragraph at lines 19--29
+Overfull \hbox (2.12007pt too wide) in paragraph at lines 19--29
  [] 
  []
 
+[20
 
-LaTeX Warning: Reference `ch:ladder' on page 18 undefined on input line 47.
+]
+Underfull \hbox (badness 1024) in paragraph at lines 56--61
+[]\TU/Outfit(0)/m/n/10.95 That matters more in this field than it might in anot
+her, because
+ []
 
-
-Overfull \hbox (184.56996pt too wide) in paragraph at lines 88--98
- [] 
+[21]
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/Outfit(0)/m/n/10.95 the same model,
  []
 
 
-LaTeX Warning: Reference `ch:moving' on page 18 undefined on input line 129.
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/Outfit(0)/m/n/10.95 a date suffix on
+ []
 
 
-LaTeX Warning: Reference `ch:degenerate' on page 18 undefined on input line 138
-.
+Underfull \hbox (badness 6078) in paragraph at lines 96--96
+\TU/Outfit(0)/m/n/10.95 one row and not
+ []
 
 
-LaTeX Warning: Reference `ch:ladder' on page 18 undefined on input line 141.
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/Outfit(0)/m/n/10.95 a URL where an
+ []
 
 
-LaTeX Warning: Reference `ch:nesting' on page 18 undefined on input line 142.
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/Outfit(0)/m/n/10.95 correct, which
+ []
 
 
-LaTeX Warning: Reference `ch:tiers' on page 18 undefined on input line 143.
+Underfull \hbox (badness 5847) in paragraph at lines 96--96
+\TU/Outfit(0)/m/n/10.95 makes the others
+ []
 
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.149 ... metadata is a data-cleaning problem.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``Missing metadata is a data-cleaning problem.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.149 ... metadata is a data-cleaning problem.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
+[22]
+Underfull \hbox (badness 10000) in paragraph at lines 145--148
+[]\TU/Outfit(0)/b/n/10 “Missing metadata is a data-cleaning problem.” \TU/Outfi
+t(0)/m/n/10 It is an
+ []
 
 
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 157.
-
-
-LaTeX Warning: Reference `ch:degenerate' on page 18 undefined on input line 158
-.
-
-
-LaTeX Warning: Reference `ch:tiers' on page 18 undefined on input line 159.
-
-
-Underfull \hbox (badness 1199) in paragraph at lines 164--166
-[]\TU/Outfit(0)/m/n/10 Four splits publish per-instance results; ten Multimodal
+Underfull \hbox (badness 2961) in paragraph at lines 145--148
+\TU/Outfit(0)/m/n/10 instrument-design problem. A cleaning pass fixes one snap-
 
  []
 
 
-Underfull \hbox (badness 2828) in paragraph at lines 164--166
-\TU/Outfit(0)/m/n/10 submissions record counts only and cannot support a
+Underfull \hbox (badness 1776) in paragraph at lines 149--156
+[]\TU/Outfit(0)/b/n/10 “The benchmark is the problem, not the leaderboard.” \TU
+/Outfit(0)/m/n/10 The
  []
 
-) (./chapters/ch06.tex
+[23]) (./chapters/ch06.tex [24] [25
+
+]
 Chapter 6.
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.73 ...textbf{``A benchmark has a resolution.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
 
-Runaway argument?
- \item [\textbf {``A benchmark has a resolution.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.73 ...textbf{``A benchmark has a resolution.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
+Underfull \hbox (badness 3281) in paragraph at lines 42--44
+[]\TU/Outfit(0)/m/n/10.95 The effective size of a comparison is the number of n
+on-
+ []
 
+[26
 
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 97.
-
-
-LaTeX Warning: Reference `ch:saturation' on page 18 undefined on input line 121
-.
-
-) (./chapters/ch07.tex
+] [27] [28]) (./chapters/ch07.tex [29]
 Chapter 7.
+[30
 
-Underfull \hbox (badness 1769) in paragraph at lines 43--49
-\TU/Outfit(1)/m/n/10 hundred instances. They answer different questions. A
- []
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.100 ...wo thirds of the benchmark is broken.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``0.33 means two thirds of the benchmark is broken.'\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.100 ...wo thirds of the benchmark is broken.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.106 better benchmark.''}]}
-                             Lite is less saturated, so its frontier
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-LaTeX Warning: Reference `ch:tests' on page 18 undefined on input line 109.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.112 achievement.''}]}
-                        They are also the reason the benchmark stopped
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-) (./chapters/ch08.tex
+]
+File: ../figures/fig_ladder.pdf Graphic file (type pdf)
+<use ../figures/fig_ladder.pdf>
+ [31]
+File: ../figures/fig_decomposition.pdf Graphic file (type pdf)
+<use ../figures/fig_decomposition.pdf>
+ [32] [33]) (./chapters/ch08.tex [34]
 Chapter 8.
+[35
 
-Overfull \hbox (25.32915pt too wide) in paragraph at lines 59--69
- [] 
+]
+File: ../figures/fig_nesting.pdf Graphic file (type pdf)
+<use ../figures/fig_nesting.pdf>
+
+Underfull \hbox (badness 10000) in paragraph at lines 75--75
+[]|\TU/Outfit(1)/m/n/10.95 Band (resolved in-
  []
 
 
-Overfull \hbox (43.34715pt too wide) in paragraph at lines 99--109
- [] 
+Underfull \hbox (badness 10000) in paragraph at lines 75--75
+[]|\TU/Outfit(1)/m/n/10.95 median
  []
 
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.125 ...lap just means the benchmark is easy.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``A high overlap just means the benchmark is easy.''\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.125 ...lap just means the benchmark is easy.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.131 ...still supports group-level research.''}]}
-                                                  
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-Underfull \hbox (badness 1577) in paragraph at lines 132--136
-[]\TU/Outfit(1)/m/n/10 The conventional threshold for group-level research is
+[36]
+Underfull \hbox (badness 10000) in paragraph at lines 115--115
+[]|\TU/Outfit(1)/m/n/10.95 conventional
  []
 
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.138 result.''}]}
-                   No, and the difference is the interesting part. Degeneracy
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-) (./chapters/ch09.tex
+[37] [38]) (./chapters/ch09.tex [39]
 Chapter 9.
+[40
 
-LaTeX Warning: Reference `ch:tests' on page 18 undefined on input line 92.
-
-
-LaTeX Warning: Reference `ch:tiers' on page 18 undefined on input line 115.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.120 ...t tell them apart, they are the same.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``If the test cannot tell them apart, they are the s\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.120 ...t tell them apart, they are the same.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.130 ...t versus approximate hardly matters.''}]}
-                                                   With
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-Underfull \hbox (badness 2080) in paragraph at lines 144--146
-[]\TU/Outfit(1)/m/n/10 Detecting a one-instance difference would take about
+]
+File: ../figures/fig_discordance.pdf Graphic file (type pdf)
+<use ../figures/fig_discordance.pdf>
+ [41] [42]
+Underfull \hbox (badness 1424) in paragraph at lines 135--135
+[]\TU/Outfit(0)/b/n/10 “Exact versus approximate hardly matters.” \TU/Outfit(0)
+/m/n/10 With discordant
  []
 
-) (./chapters/ch10.tex
+[43]) (./chapters/ch10.tex [44]
 Chapter 10.
+File: ../figures/fig_splits.pdf Graphic file (type pdf)
+<use ../figures/fig_splits.pdf>
+[45
 
-Underfull \hbox (badness 1371) in paragraph at lines 107--113
-[]\TU/Outfit(1)/m/n/10 With Holm-adjusted p-values instead, both grouping rules
- give
- []
-
-
-Underfull \hbox (badness 1189) in paragraph at lines 107--113
-\TU/Outfit(1)/m/n/10 sal upper bound on distinguishable capability levels. Requ
-iring
- []
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.138 ...`The benchmark cannot order anything.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``The benchmark cannot order anything.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.138 ...`The benchmark cannot order anything.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.150 ranks.''}]}
-                  It is a more honest one. A tier says the instrument cannot
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-) (./chapters/ch11.tex
+] [46] [47] [48]) (./chapters/ch11.tex [49]
 Chapter 11.
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.61 ...m[\textbf{Make the comparison set wider.}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
+[50
 
-Runaway argument?
- \item [\textbf {Make the comparison set wider.}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.61 ...m[\textbf{Make the comparison set wider.}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-Runaway argument?
-\textbf {Refresh the instances.] A benchmark whose items are continuo\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.74 
-     
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--82
-\TU/Outfit(1)/m/n/10 The anchor paper’s own recommendation is this: report
+]
+File: ../figures/fig_budget.pdf Graphic file (type pdf)
+<use ../figures/fig_budget.pdf>
+ [51]
+Underfull \hbox (badness 1642) in paragraph at lines 103--105
+\TU/Outfit(1)/m/n/10.95 Compute the nesting coefficient against its score-impli
+ed null, to
  []
 
-
-Underfull \hbox (badness 4072) in paragraph at lines 75--82
-\TU/Outfit(1)/m/n/10 comparison-set-specific resolution, and model–scaffold pro
-ve-
+[52] [53]
+Underfull \hbox (badness 1112) in paragraph at lines 160--162
+[]\TU/Outfit(0)/m/n/10 Resolution cannot be bought by scale alone; the design h
+as to
  []
 
+) (./chapters/ch12.tex [54] [55
 
-Underfull \hbox (badness 5302) in paragraph at lines 75--82
-\TU/Outfit(1)/m/n/10 alongside each score, the number of instances that actuall
-y
- []
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.113 \end{description}
-                       
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.147 ...ol is only for leaderboard operators.''}}
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-\textbf {``The protocol is only for leaderboard operators.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.147 ...ol is only for leaderboard operators.''}}
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-! Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.147 ...ol is only for leaderboard operators.''}}
-                                                  
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-Underfull \hbox (badness 2469) in paragraph at lines 154--157
-[]\TU/Outfit(1)/m/n/10 Detecting a one-instance gap at a 75% baseline with
- []
-
-) (./chapters/ch12.tex
+]
 Chapter 12.
+[56
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
-[]|\TU/Outfit(1)/m/n/10 Verified submissions with per-instance
+] [57]
+Underfull \hbox (badness 1205) in paragraph at lines 117--117
+[]|\TU/Outfit(1)/m/n/10.95 Submissions carrying a single usable
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[]|\TU/Outfit(1)/m/n/10 Submissions carrying a single usable
- []
-
-
-Overfull \hbox (19.9291pt too wide) in paragraph at lines 97--109
- [] 
- []
-
-
-LaTeX Warning: Reference `ch:ranges' on page 18 undefined on input line 132.
-
-
-LaTeX Warning: Reference `ch:moving' on page 18 undefined on input line 133.
-
-
-LaTeX Warning: Reference `ch:interaction' on page 18 undefined on input line 13
-4.
-
-
-LaTeX Warning: Reference `ch:ranges' on page 18 undefined on input line 166.
-
-
-LaTeX Warning: Reference `ch:moving' on page 18 undefined on input line 167.
-
-
-LaTeX Warning: Reference `ch:interaction' on page 18 undefined on input line 16
-8.
-
-
-LaTeX Warning: Reference `ch:correction' on page 18 undefined on input line 170
-.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.176 ...extbf{``The leaderboard ranks models.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``The leaderboard ranks models.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.176 ...extbf{``The leaderboard ranks models.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-) (./chapters/ch13.tex
+[58] [59] [60]) (./chapters/ch13.tex [61]
 Chapter 13.
 
-Underfull \hbox (badness 10000) in paragraph at lines 39--40
-[]|\TU/Outfit(1)/m/n/10 168 to 317 instances
+Underfull \hbox (badness 1163) in paragraph at lines 39--40
+[]|\TU/Outfit(1)/m/n/10.95 168 to 317 instances
  []
 
+[62
 
-Underfull \hbox (badness 2591) in paragraph at lines 42--42
-[]|\TU/Outfit(1)/m/n/10 Median over models with
+] [63] [64]
+Underfull \hbox (badness 1221) in paragraph at lines 132--138
+\TU/Outfit(1)/m/n/10.95 be uninformative about models in general. If the scaffo
+ld effect
  []
 
-
-Overfull \hbox (24.70164pt too wide) in paragraph at lines 35--45
- [] 
+[65]
+Underfull \hbox (badness 1308) in paragraph at lines 192--196
+[]\TU/Outfit(0)/m/n/10 The fit gives a scaffold-effect range of 37.6 percentage
+ points
  []
 
-
-LaTeX Warning: Reference `ch:moving' on page 18 undefined on input line 74.
-
-
-Underfull \hbox (badness 1325) in paragraph at lines 103--113
-\TU/Outfit(1)/m/n/10 ciations on a sparse core, not causal effects and not frac
-tions
- []
-
-
-LaTeX Warning: Reference `ch:interaction' on page 18 undefined on input line 12
-6.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.147 ...{``Scaffolds matter more than models.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``Scaffolds matter more than models.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.147 ...{``Scaffolds matter more than models.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 1975) in paragraph at lines 154--158
-\TU/Outfit(1)/m/n/10 sociations on a sparse core with team effort and co-
- []
-
-) (./chapters/ch14.tex
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 7.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 10.00107pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 7.00075pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 5.00053pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 9.99893pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 6.99925pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 4.99947pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 7.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 5.0pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 10.00107pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 7.00075pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 5.00053pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 9.99893pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 6.99925pt on input line 197.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 4.99947pt on input line 197.
+[66]) (./chapters/ch14.tex [67]
 Chapter 14.
+[68
 
-Underfull \hbox (badness 1975) in paragraph at lines 41--48
-[]\TU/Outfit(1)/m/n/10 This matters more here than it would on a benchmark whos
-e
+] [69] [70]
+Underfull \hbox (badness 1087) in paragraph at lines 153--158
+[]\TU/Outfit(1)/m/n/10.95 The audit cannot tell which component moved, because 
+the
  []
 
-) (./chapters/ch15.tex
+[71]
+Underfull \hbox (badness 1242) in paragraph at lines 167--174
+\TU/Outfit(1)/m/n/10.95 model, which scaffold, which harness, which date, and w
+hich in-
+ []
+
+[72]) (./chapters/ch15.tex [73]
 Chapter 15.
+[74
 
-LaTeX Warning: Reference `ch:ranges' on page 18 undefined on input line 73.
-
-
-LaTeX Warning: Reference `ch:moving' on page 18 undefined on input line 88.
-
-
-Underfull \hbox (badness 1609) in paragraph at lines 136--139
-[]\TU/Outfit(1)/m/n/10 The test is a paired difference-in-differences, $[][][][
-] []
+]
+Underfull \hbox (badness 1389) in paragraph at lines 62--69
+[]\TU/Outfit(1)/m/n/10.95 A difference-in-differences needs two models that bot
+h scaffolds
  []
 
-) (./chapters/ch16.tex
+[75] [76] [77] [78]
+Underfull \hbox (badness 1838) in paragraph at lines 205--207
+[]\TU/Outfit(1)/m/n/10 Six of nine cell-mean interaction tests survive Holm cor
+rection
+ []
+
+) (./chapters/ch16.tex [79]
 Chapter 16.
+[80
 
-LaTeX Warning: Reference `ch:interaction' on page 18 undefined on input line 18
-.
-
-
-Overfull \hbox (23.54282pt too wide) in paragraph at lines 59--76
- [] 
+]
+Underfull \hbox (badness 1895) in paragraph at lines 66--68
+[]|\TU/Outfit(1)/m/n/10.95 Attributing the row to a model, and
  []
 
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.97 ...hat can this comparison set distinguish?}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
 
-Runaway argument?
- \item [\textbf {What can this comparison set distinguish?}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.97 ...hat can this comparison set distinguish?}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
+Underfull \hbox (badness 1303) in paragraph at lines 75--77
+[]|\TU/Outfit(1)/m/n/10.95 Recomputing any of it: the effective
+ []
 
+[81] [82] [83] [84]
+Underfull \hbox (badness 1215) in paragraph at lines 223--226
+\TU/Outfit(1)/m/n/10 fold identifier, harness version, date and per-instance ve
+rdicts.
+ []
 
-LaTeX Warning: Reference `ch:pair' on page 18 undefined on input line 138.
+) (./chapters/ch17.tex [85] [86
 
-) (./chapters/ch17.tex
+]
 Chapter 17.
+[87
 
-Underfull \hbox (badness 5741) in paragraph at lines 49--52
-[]\TU/Outfit(1)/m/n/10 Improvements on SWE-bench Verified no longer reflect
- []
-
-
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 159.
-
-
-Underfull \hbox (badness 2035) in paragraph at lines 166--168
-\TU/Outfit(1)/m/n/10 OpenAI stopped reporting SWE-bench Verified scores, recom-
-
- []
-
-
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 192.
-
-
-LaTeX Warning: Reference `ch:goldpatch' on page 18 undefined on input line 197.
-
-
-
-LaTeX Warning: Reference `ch:successor' on page 18 undefined on input line 202.
-
-
-
-LaTeX Warning: Reference `ch:lucky' on page 18 undefined on input line 206.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 217--221
-[]\TU/Outfit(0)/b/n/10 “OpenAI retired the benchmark because progress
- []
-
-) (./chapters/ch18.tex
+] [88] [89] [90] [91] [92]) (./chapters/ch18.tex [93]
 Chapter 18.
 
-Underfull \hbox (badness 1348) in paragraph at lines 15--20
-\TU/Outfit(1)/m/n/10 which omit requirements that the hidden tests enforce; **l
-ow-
+Underfull \hbox (badness 1590) in paragraph at lines 15--20
+\TU/Outfit(1)/m/n/10.95 that the prompt never specified; \TU/Outfit(0)/b/n/10.9
+5 underspecified prompts\TU/Outfit(1)/m/n/10.95 , which
  []
 
+[94
 
-LaTeX Warning: Reference `ch:goldpatch' on page 18 undefined on input line 113.
-
-
-
-LaTeX Warning: Reference `ch:successor' on page 18 undefined on input line 135.
-
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 156--156
+] [95] [96]
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
 []|\TU/Outfit(1)/m/n/10 Overly strict
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 160--160
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
 []|\TU/Outfit(1)/m/n/10 Underspecified
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 160--161
+Underfull \hbox (badness 5490) in paragraph at lines 169--170
 []|\TU/Outfit(1)/m/n/10 Omits requirements the
  []
 
 
-Underfull \hbox (badness 4378) in paragraph at lines 161--163
+Underfull \hbox (badness 4378) in paragraph at lines 170--172
 []|\TU/Outfit(1)/m/n/10 38.3% of the 2024 an-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 163--163
+Underfull \hbox (badness 10000) in paragraph at lines 172--172
 []|\TU/Outfit(1)/m/n/10 Low-coverage
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 163--164
+Underfull \hbox (badness 10000) in paragraph at lines 172--173
 []|\TU/Outfit(1)/m/n/10 Under-checks the re-
  []
 
 
-Underfull \hbox (badness 6396) in paragraph at lines 163--164
+Underfull \hbox (badness 6396) in paragraph at lines 172--173
 \TU/Outfit(1)/m/n/10 quested feature, so an
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 163--164
+Underfull \hbox (badness 10000) in paragraph at lines 172--173
 \TU/Outfit(1)/m/n/10 incomplete fix passes.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 166--166
+Underfull \hbox (badness 10000) in paragraph at lines 175--175
 []|\TU/Outfit(1)/m/n/10 Misleading
  []
 
 
-Underfull \hbox (badness 1655) in paragraph at lines 166--167
+Underfull \hbox (badness 1655) in paragraph at lines 175--176
 []|\TU/Outfit(1)/m/n/10 Points the model at the
  []
 
 
-Underfull \hbox (badness 1769) in paragraph at lines 166--167
+Underfull \hbox (badness 1769) in paragraph at lines 175--176
 \TU/Outfit(1)/m/n/10 tests define. Score too
  []
 
-
-Overfull \hbox (24.04285pt too wide) in paragraph at lines 152--173
- [][] 
+[97] [98] [99]
+Underfull \hbox (badness 1199) in paragraph at lines 263--266
+[]\TU/Outfit(1)/m/n/10 OpenAI’s July 2026 audit of SWE-bench Pro named four way
+s
  []
 
-
-Overfull \hbox (7.24756pt too wide) in paragraph at lines 173--173
-[] [] 
- []
-
-
-LaTeX Warning: Reference `tab:fourways' on page 18 undefined on input line 179.
-
-
-
-Underfull \hbox (badness 1152) in paragraph at lines 263--265
-[]\TU/Outfit(1)/m/n/10 Removing defective tasks changes the comparison set,
- []
-
-) (./chapters/ch19.tex
+[100]) (./chapters/ch19.tex [101]
 Chapter 19.
 
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 53.
-
-
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 67.
-
-
-LaTeX Warning: Reference `ch:fourways' on page 18 undefined on input line 83.
-
-
-Underfull \hbox (badness 2384) in paragraph at lines 179--182
-[]\TU/Outfit(1)/m/n/10 Benchleaking (a benchmark’s examples in the training
+Underfull \hbox (badness 1127) in paragraph at lines 18--23
+\TU/Outfit(1)/m/n/10.95 built this way. All of the frontier models tested could
+ reproduce
  []
 
-) (./chapters/ch20.tex
+[102
+
+] [103] [104]
+File: ../figures/fig_contamination.pdf Graphic file (type pdf)
+<use ../figures/fig_contamination.pdf>
+ [105] [106]
+Underfull \hbox (badness 3701) in paragraph at lines 233--235
+[]\TU/Outfit(1)/m/n/10 Recomputing with every leaked example marked wrong costs
+
+ []
+
+[107]) (./chapters/ch20.tex [108]
 Chapter 20.
-) (./chapters/ch21.tex
+[109
+
+] [110]
+File: ../figures/fig_funnel.pdf Graphic file (type pdf)
+<use ../figures/fig_funnel.pdf>
+ [111] [112] [113]
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
+[]|\TU/Outfit(1)/m/n/10 Datapoint-analysis
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
+\TU/Outfit(1)/m/n/10 pipeline over model
+ []
+
+
+Underfull \hbox (badness 2065) in paragraph at lines 207--208
+\TU/Outfit(1)/m/n/10 attempts, task metadata
+ []
+
+
+Underfull \hbox (badness 3679) in paragraph at lines 209--210
+[]|\TU/Outfit(1)/m/n/10 Human-supervised agent
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 209--210
+\TU/Outfit(1)/m/n/10 review; Codex-based
+ []
+
+
+Underfull \hbox (badness 2293) in paragraph at lines 209--210
+\TU/Outfit(1)/m/n/10 investigators with repos-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 209--210
+\TU/Outfit(1)/m/n/10 itory and environment
+ []
+
+
+Underfull \hbox (badness 7522) in paragraph at lines 210--212
+[]|\TU/Outfit(1)/m/n/10 200 tasks (27.4%) con-
+ []
+
+
+Underfull \hbox (badness 3219) in paragraph at lines 212--213
+\TU/Outfit(1)/m/n/10 engineers per task, with
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 213--214
+[]|\TU/Outfit(1)/m/n/10 249 tasks (34.1%) identi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 214--214
+[]|\TU/Outfit(1)/m/n/10 OpenAI’s esti-
+ []
+
+[114]) (./chapters/ch21.tex [115]
 Chapter 21.
-) (./chapters/ch22.tex
+[116
+
+] [117]
+Underfull \hbox (badness 1616) in paragraph at lines 102--104
+[]|\TU/Outfit(1)/m/n/10 Overestimates by 33% in absolute terms, con-
+ []
+
+[118] [119] [120]) (./chapters/ch22.tex [121] [122
+
+]
 Chapter 22.
+[123
 
-LaTeX Warning: Reference `ch:ladder' on page 18 undefined on input line 54.
-
-
-Underfull \hbox (badness 7486) in paragraph at lines 97--106
-[]\TU/Outfit(1)/m/n/10 A reliability coefficient computed over the same system-
-by-
+] [124] [125]
+Overfull \hbox (7.04106pt too wide) in paragraph at lines 144--145
+[]|\TU/Outfit(0)/b/n/10.95 Contamination| 
  []
 
-
-Overfull \hbox (31.92906pt too wide) in paragraph at lines 141--149
- [] 
- []
-
-
-LaTeX Warning: Reference `ch:degenerate' on page 18 undefined on input line 168
-.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.189 ...`Saturation means the task is solved.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``Saturation means the task is solved.''}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.189 ...`Saturation means the task is solved.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-) (./chapters/ch23.tex
+[126] [127]) (./chapters/ch23.tex [128]
 Chapter 23.
+[129
 
-Underfull \hbox (badness 2547) in paragraph at lines 65--67
-\TU/Outfit(1)/m/n/10 The paper identifies two failure modes that had been under
--
+] [130] [131] [132]
+Underfull \hbox (badness 1616) in paragraph at lines 172--182
+[]\TU/Outfit(1)/m/n/10.95 That is also why the benchleaking measurements, which
+ are the
  []
 
-
-LaTeX Warning: Reference `ch:goldpatch' on page 18 undefined on input line 132.
-
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.186 ...on is solved in the academic setting.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``Contamination detection is solved in the academic \ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.186 ...on is solved in the academic setting.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 206--209
-[]\TU/Outfit(1)/m/n/10 Detection methods validated in controlled academic
- []
-
-
-Underfull \hbox (badness 3977) in paragraph at lines 206--209
-\TU/Outfit(1)/m/n/10 regimes solve 201 of 335 (60 per cent) of detection
- []
-
-) (./chapters/ch24.tex
+[133]) (./chapters/ch24.tex [134]
 Chapter 24.
 
-LaTeX Warning: Reference `ch:retire' on page 18 undefined on input line 104.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.171 ...s one number, so there is one number.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``The leaderboard reports one number, so there is on\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.171 ...s one number, so there is one number.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 2359) in paragraph at lines 184--189
-[]\TU/Outfit(1)/m/n/10 The dominant cause is contamination and distribution
+Underfull \hbox (badness 1590) in paragraph at lines 32--39
+\TU/Outfit(1)/m/n/10.95 tomated metrics, LLM-as-judge ratings, human assessment
+s and
  []
 
+[135
 
-Underfull \hbox (badness 1019) in paragraph at lines 184--189
-\TU/Outfit(1)/m/n/10 shift, not improvement. A static test set’s scores stop
- []
-
-) (./chapters/ch25.tex
+] [136] [137] [138] [139]) (./chapters/ch25.tex [140]
 Chapter 25.
+[141
 
-LaTeX Warning: Reference `ch:saturation' on page 18 undefined on input line 38.
-
-
-
-LaTeX Warning: Reference `ch:goldpatch' on page 18 undefined on input line 43.
-
-
-LaTeX Warning: Reference `ch:detection' on page 18 undefined on input line 44.
-
-
-LaTeX Warning: Reference `ch:successor' on page 18 undefined on input line 110.
-
-
-
-LaTeX Warning: Reference `ch:tiers' on page 18 undefined on input line 131.
-
-
-LaTeX Warning: Reference `ch:instead' on page 18 undefined on input line 146.
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.190 ...on crisis is a few broken benchmarks.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``The evaluation crisis is a few broken benchmarks.'\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.190 ...on crisis is a few broken benchmarks.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 1226) in paragraph at lines 215--218
-\TU/Outfit(1)/m/n/10 limitations of general rankings, from the gap between
- []
-
-) (./chapters/ch26.tex
+] [142] [143] [144] [145]) (./chapters/ch26.tex [146]
 Chapter 26.
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.58 \item[\textbf{Profile.}]
-                             
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
+[147
 
-Runaway argument?
- \item [\textbf {Profile.}
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.58 \item[\textbf{Profile.}]
-                             
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 1454) in paragraph at lines 80--81
-\TU/Outfit(1)/m/n/10 Estimate the instance budget required for the resolution b
-eing
+]
+Underfull \hbox (badness 1199) in paragraph at lines 63--66
+\TU/Outfit(1)/m/n/10.95 Compute the nesting coefficient of each leading pair ag
+ainst the
  []
 
 
-LaTeX Warning: Reference `ch:pair' on page 18 undefined on input line 153.
+Underfull \hbox (badness 5050) in paragraph at lines 79--80
+\TU/Outfit(1)/m/n/10.95 Estimate the instance budget required for the resolutio
+n being
+ []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 178--178
-[]|\TU/Outfit(1)/m/n/10 Fraction of items on
+[148] [149] [150]
+Underfull \hbox (badness 1466) in paragraph at lines 177--177
+[]|\TU/Outfit(1)/m/n/10.95 Fraction of items on
  []
 
 
-Underfull \hbox (badness 6141) in paragraph at lines 178--178
-\TU/Outfit(1)/m/n/10 which the comparison
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+\TU/Outfit(1)/m/n/10.95 which the compar-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 181--181
-\TU/Outfit(1)/m/n/10 pair against the null
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+\TU/Outfit(1)/m/n/10.95 ison set’s members
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 182--183
-\TU/Outfit(1)/m/n/10 ceiling from a
+Underfull \hbox (badness 10000) in paragraph at lines 178--179
+[]|\TU/Outfit(1)/m/n/10.95 Shows what the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 179--179
+[]|\TU/Outfit(1)/m/n/10.95 Nesting coeffi-
+ []
+
+
+Underfull \hbox (badness 3547) in paragraph at lines 180--180
+\TU/Outfit(1)/m/n/10.95 ing pair against the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
+[]|\TU/Outfit(1)/m/n/10.95 Separates a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
+\TU/Outfit(1)/m/n/10.95 shared ceiling
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
+\TU/Outfit(1)/m/n/10.95 from a shared
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 182--182
+[]|\TU/Outfit(1)/m/n/10.95 Model–scaffold
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 183--183
-[]|\TU/Outfit(1)/m/n/10 Model–scaffold
+[]|\TU/Outfit(1)/m/n/10.95 Model identifier,
  []
 
 
-Underfull \hbox (badness 4316) in paragraph at lines 184--184
-[]|\TU/Outfit(1)/m/n/10 Model identifier, scaf-
- []
-
-
-Underfull \hbox (badness 2119) in paragraph at lines 184--184
-\TU/Outfit(1)/m/n/10 fold identifier, harness
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 185--186
-[]|\TU/Outfit(1)/m/n/10 Records what was
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
+\TU/Outfit(1)/m/n/10.95 scaffold identifier,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 186--186
-[]|\TU/Outfit(1)/m/n/10 Per-instance ver-
+[]|\TU/Outfit(1)/m/n/10.95 The list of items
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
+[]|\TU/Outfit(1)/m/n/10.95 Makes the score
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 188--188
+[]|\TU/Outfit(1)/m/n/10.95 Decontamination
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 189--189
-[]|\TU/Outfit(1)/m/n/10 Decontamination
+[]|\TU/Outfit(1)/m/n/10.95 Score recomputed
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-[]|\TU/Outfit(1)/m/n/10 Score recomputed
+Underfull \hbox (badness 10000) in paragraph at lines 190--191
+[]|\TU/Outfit(1)/m/n/10.95 Measures recall
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/Outfit(1)/m/n/10 with leaked examples
+Underfull \hbox (badness 10000) in paragraph at lines 191--191
+[]|\TU/Outfit(1)/m/n/10.95 Expiry, scope,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 191--192
-[]|\TU/Outfit(1)/m/n/10 Measures recall
+Underfull \hbox (badness 1460) in paragraph at lines 193--194
+\TU/Outfit(1)/m/n/10.95 reading as a cur-
+ []
+
+[151]
+Underfull \hbox (badness 4060) in paragraph at lines 225--228
+[]\TU/Outfit(0)/b/n/10 “Reporting the effective size would have changed what th
+e
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 192--192
-[]|\TU/Outfit(1)/m/n/10 Expiry, scope, for-
+Underfull \hbox (badness 3930) in paragraph at lines 229--233
+\TU/Outfit(1)/m/n/10 the instrument cannot separate the members. Equality is a
  []
 
-
-Underfull \hbox (badness 3098) in paragraph at lines 193--193
-[]|\TU/Outfit(1)/m/n/10 When the result stops
- []
-
-
-Underfull \hbox (badness 3954) in paragraph at lines 193--193
-\TU/Outfit(1)/m/n/10 applying, to what, on
- []
-
-
-Underfull \hbox (badness 1874) in paragraph at lines 194--195
-[]|\TU/Outfit(1)/m/n/10 Stops a stale score
- []
-
-
-Overfull \hbox (12.70164pt too wide) in paragraph at lines 173--197
- [] 
- []
-
-
-LaTeX Warning: Reference `ch:tiers' on page 18 undefined on input line 202.
-
-) (./chapters/ch27.tex
+[152]) (./chapters/ch27.tex [153]
 Chapter 27.
+[154
 
-Underfull \hbox (badness 1303) in paragraph at lines 34--43
-[]\TU/Outfit(1)/m/n/10 On the audited leaderboard, not one of the 29 adjacent p
-airs
+] [155] [156] [157]
+Underfull \hbox (badness 1087) in paragraph at lines 176--183
+[]\TU/Outfit(0)/b/n/10 “The top thirty are statistically indistinguishable, so 
+they are
+ []
+
+[158])) (./backmatter.tex [159]
+Underfull \hbox (badness 1478) in paragraph at lines 16--23
+\TU/Outfit(1)/m/n/10.95 for comparison-set-specific resolution and model–scaffo
+ld prove-
+ []
+
+[160
+
+
+] [161] [162
+
+] [163] [164]
+Underfull \hbox (badness 1331) in paragraph at lines 208--212
+\TU/Outfit(1)/m/n/10 grounds that an average can hide a failing dimension. On H
+ELM, the
+ []
+
+[165]
+Underfull \hbox (badness 6559) in paragraph at lines 239--247
+\TU/Outfit(0)/m/it/10 Coding Agents Have Converged: Why the SWE-bench Leaderboa
+rd
  []
 
 
-LaTeX Warning: Reference `ch:retire' on page 18 undefined on input line 121.
-
-
-LaTeX Warning: Reference `ch:successor' on page 18 undefined on input line 122.
-
-
-! Argument of \@item has an extra }.
-<inserted text> 
-                \par 
-l.177 ...indistinguishable, so they are equal.''}]
-                                                  
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
- \item [\textbf {``The top thirty are statistically indistinguishable\ETC.
-! Paragraph ended before \@item was complete.
-<to be read again> 
-                   \par 
-l.177 ...indistinguishable, so they are equal.''}]
-                                                  
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-
-Underfull \hbox (badness 2626) in paragraph at lines 206--209
-[]\TU/Outfit(1)/m/n/10 Contamination detection solves 201 of 335 challenges
+Underfull \hbox (badness 2503) in paragraph at lines 239--247
+\TU/Outfit(0)/m/it/10 Can No Longer Order Its Top Entries, and What to Measure 
+Instead\TU/Outfit(1)/m/n/10 .
  []
 
-)) (./backmatter.tex
-Underfull \hbox (badness 1852) in paragraph at lines 16--23
-\TU/Outfit(1)/m/n/10 leagues ask for comparison-set-specific resolution and mod
-el–
+[166
+
+
+]
+Underfull \hbox (badness 1975) in paragraph at lines 277--280
+   []\TU/Outfit(0)/b/n/10 Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K
+., Press, O., and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 43--48
-[]\TU/Outfit(0)/b/n/10 Three things worth watching. \TU/Outfit(1)/m/n/10 A codi
-ng-agent
+Underfull \hbox (badness 1009) in paragraph at lines 277--280
+\TU/Outfit(0)/m/it/10 SWE-bench: Can Language Models Resolve Real-World GitHub 
+Issues?\TU/Outfit(1)/m/n/10 .
  []
 
 
-Underfull \hbox (badness 1448) in paragraph at lines 43--48
-\TU/Outfit(1)/m/n/10 leaderboard that publishes its effective comparison
+Underfull \hbox (badness 4013) in paragraph at lines 296--302
+\TU/Outfit(0)/m/it/10 Establishing Best Practices for Building Rigorous Agentic
+ Benchmarks\TU/Outfit(1)/m/n/10 .
  []
 
-
-Underfull \hbox (badness 2573) in paragraph at lines 43--48
-\TU/Outfit(1)/m/n/10 lished with every base model release, rather than
- []
-
-
-Underfull \hbox (badness 1931) in paragraph at lines 43--48
-\TU/Outfit(1)/m/n/10 inferred after the fact. And a benchmark that is
- []
-
-
-Underfull \hbox (badness 3601) in paragraph at lines 317--322
-\TU/Outfit(0)/m/it/10 The Reliability Gap in Benchmark Auditing: Distribution S
-hift
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 317--322
-\TU/Outfit(0)/m/it/10 and Scale as Failure Modes of Contamination Detection\TU/
-Outfit(1)/m/n/10 .
- []
-
-
-Underfull \hbox (badness 1490) in paragraph at lines 317--322
-\TU/Outfit(1)/m/n/10 arXiv:2606.03305v2 [cs.AI], 1 July 2026. NASK, Warsaw Uni-
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 324--328
+[167]
+Underfull \hbox (badness 2065) in paragraph at lines 323--327
 \TU/Outfit(0)/m/it/10 Evaluation Scores Are Perishable Knowledge Claims\TU/Outf
-it(1)/m/n/10 .
+it(1)/m/n/10 . arXiv:2607.26191
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 339--341
-\TU/Outfit(0)/m/it/10 Resolution diagnostics for paired LLM evaluation\TU/Outfi
-t(1)/m/n/10 .
- []
+[168] [169] [170
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 339--341
-\TU/Outfit(1)/m/n/10 arXiv:2605.30315. \TU/Outfit(0)/b/n/10 [read] \TU/Outfit(1
-)/m/n/10 — the paired-resolution method the
- []
-
-(./main.ind)
-Underfull \hbox (badness 1895) in paragraph at lines 492--497
-[]\TU/Outfit(1)/m/n/10 The SWE-bench maintainers, and the team that publishes t
-he
- []
+] [171] (./main.ind [172
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 569--569
-\TU/Outfit(0)/b/n/10 Source repository \TU/DejaVuSansMono(0)/m/n/10 github.com/
-lordxmen2k/The-
- []
+
+]) [173
 
 
-Overfull \hbox (11.49994pt too wide) in paragraph at lines 586--586
-[] 
- []
 
-)
+] [174] [175
 
-! LaTeX Error: \begin{itemize} on input line 97 ended by \end{document}.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.46 \end{document}
-                   
-Your command was ignored.
-Type  I <command> <return>  to replace it with another command,
-or  <return>  to continue without it.
+]) [176
 
-(./main.aux)
+] [177]
+File: ../figures/cover_back.pdf Graphic file (type pdf)
+<use ../figures/cover_back.pdf>
 
-LaTeX Warning: There were undefined references.
+[178
 
+] (./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 8D62DF4E0FDF53C5AB1D557B94313919;6273.
-! You can't use `\end' in internal vertical mode.
-\enddocument ...cument/end}\deadcycles \z@ \@@end 
-                                                  
-l.46 \end{document}
-                   
-Sorry, but I'm not programmed to handle this case;
-I'll just pretend that you didn't ask for it.
-If you're in the wrong mode, you might be able to
-return to the right one by typing `I}' or `I$' or `I\par'.
-
-
-! LaTeX Error: \begin{itemize} on input line 97 ended by \end{document}.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.46 \end{document}
-                   
-Your command was ignored.
-Type  I <command> <return>  to replace it with another command,
-or  <return>  to continue without it.
-
-)
-! Emergency stop.
-<*> main.tex
-            
-*** (job aborted, no legal \end found)
-
- 
+(rerunfilecheck)             Checksum: 2C031552830D84153C7A46CE05A55452;40788.
+ ) 
 Here is how much of TeX's memory you used:
- 47996 strings out of 478760
- 1111774 string characters out of 5849866
- 2606880 words of memory out of 5000000
- 67147 multiletter control sequences out of 15000+600000
- 521421 words of font info for 135 fonts, out of 8000000 for 9000
+ 48139 strings out of 478760
+ 1115256 string characters out of 5849866
+ 1859991 words of memory out of 5000000
+ 67279 multiletter control sequences out of 15000+600000
+ 521437 words of font info for 137 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 93i,13n,117p,1001b,2356s stack positions out of 10000i,1000n,20000p,200000b,200000s
-Output written on main.pdf (32 pages).
+ 93i,12n,117p,1001b,1070s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on main.pdf (199 pages).

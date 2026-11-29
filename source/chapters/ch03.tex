@@ -2,7 +2,8 @@
 %  Chapter 3 — August 2024: 93 developers, 1,699 samples, 500 kept
 % =====================================================================
 
-\chapter{Ninety-Three Developers, Sixteen Hundred and Ninety-Nine Samples, Five Hundred Kept}
+\chapter{Ninety-Three Developers, Sixteen Hundred and Ninety-Nine
+Samples, Five Hundred Kept}
 \label{ch:curation}
 
 \thispagestyle{opener}
@@ -26,8 +27,7 @@ decision in the benchmark's history.
 
 \section{Ninety-three developers and a rubric}
 
-The annotation campaign was run with **93 software developers experienced
-in Python**. They were not necessarily prior experts in the twelve
+The annotation campaign was run with \textbf{93 software developers experienced in Python}. They were not necessarily prior experts in the twelve
 repositories the benchmark draws from, and they were given time to
 familiarise themselves with each codebase they worked on. Fifty samples
 were hand-labelled first, to a high degree of confidence, to serve as
@@ -53,8 +53,8 @@ gamed, an invalid solution could be marked as correct.
 
 \section{Three labels, and the worst one wins}
 
-Each sample was **labelled three times**, by separate annotators. The
-ensemble rule was to take the **highest severity** among the three.
+Each sample was \textbf{labelled three times}, by separate annotators. The
+ensemble rule was to take the \textbf{highest severity} among the three.
 
 That is a deliberately conservative choice, and it is worth being exact
 about what it buys and what it costs. It buys confidence: a sample
@@ -72,11 +72,11 @@ quality for the final dataset.
 
 The results are the numbers that explain everything afterwards.
 
-> **38.3\%** of samples were flagged for underspecified problem
-> statements, and **61.1\%** were flagged for unit tests that may
+> \textbf{38.3\%} of samples were flagged for underspecified problem
+> statements, and \textbf{61.1\%} were flagged for unit tests that may
 > unfairly mark valid solutions as incorrect.
 
-> Overall, our annotation process resulted in **68.3\%** of SWE-bench
+> Overall, our annotation process resulted in \textbf{68.3\%} of SWE-bench
 > samples being filtered out.
 
 Two thirds of the benchmark, removed in one campaign, because a majority
@@ -99,11 +99,11 @@ to do.
 The construction is worth a paragraph, because it shows the trade-off
 that was made. OpenAI included as many samples as possible with
 difficulty in the one-to-four-hour and over-four-hour bands, and then
-sampled the remainder at random, arriving at **500 samples**.
+sampled the remainder at random, arriving at \textbf{500 samples}.
 
 The difficulty stratification is visible in the released subsets: the
-'easy' subset is **196** tasks estimated at under fifteen minutes, and
-the 'hard' subset is **45** tasks estimated at over an hour. The
+'easy' subset is \textbf{196} tasks estimated at under fifteen minutes, and
+the 'hard' subset is \textbf{45} tasks estimated at over an hour. The
 difficulty distribution was estimated from the 1,699 annotated samples,
 compared against 231 random samples of SWE-bench Lite, and it shifted
 markedly: the original benchmark skewed easy, and Lite skewed easier
@@ -124,7 +124,7 @@ test sets. OpenAI also released its human annotations for \emph{all} the
 SWE-bench samples, which is what makes the difficulty stratification and
 the later audits possible.
 
-GPT-4o resolved **33.2\%** of the new set. The best-performing
+GPT-4o resolved \textbf{33.2\%} of the new set. The best-performing
 open-source scaffold, Agentless, doubled its previous score of 16\% on
 the original benchmark. For context, at the start of August 2024 the
 top agents on the leaderboard were scoring 20\% on SWE-bench and 43\%
@@ -150,18 +150,18 @@ into a benchmark that could not separate the systems using it.
 \end{seamnote}
 
 \begin{commonmyths}
-\item[\textbf{``Curation is what made the benchmark reliable.''}] It
+\item \textbf{``Curation is what made the benchmark reliable.''} It
 made the benchmark reliable \emph{about the tasks}. Reliability about
 the tasks and discriminative power between systems are different
 properties, and the second one decayed.
 
-\item[\textbf{``68.3\% filtered out means the benchmark was
-bad.''}] It means the benchmark was three times better after the
+\item \textbf{``68.3\% filtered out means the benchmark was
+bad.''} It means the benchmark was three times better after the
 campaign than before it. The benchmark that was released in August 2024
 was a better instrument than the one it replaced.
 
-\item[\textbf{``Three annotators and the worst label wins is
-conservative but fine.''}] It is conservative in the right direction for
+\item \textbf{``Three annotators and the worst label wins is
+conservative but fine.''} It is conservative in the right direction for
 fairness and in the wrong direction for coverage, and Chapter~\ref{ch:fourways}
 shows which of the two directions turned out to matter more.
 \end{commonmyths}

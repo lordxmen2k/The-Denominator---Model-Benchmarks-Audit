@@ -51,18 +51,18 @@ PLACEMENTS = [
      "The instance budget needed to detect a given difference, against "
      "the five hundred the benchmark has. The curve reproduces the "
      "published figure of about 734,000 instances for a one-instance gap."),
-    ("ch19.tex", "\\section{The gold patch is public}", "fig_contamination",
+    ("ch19.tex", "\\section{How much of it there is}", "fig_contamination",
      "0.95\\textwidth",
      "What the leaked examples are worth. Bars are the points each base "
      "model loses on the Anti-Hack score, which recomputes the benchmark "
      "with every leaked example marked wrong; markers are the per cent "
      "of HumanEval and OpenBookQA that leak outright."),
-    ("ch20.tex", "\\section{The successor has the same problem}",
+    ("ch20.tex", "\\section{What the audit found}",
      "fig_funnel", "0.95\\textwidth",
      "From the curation to the audit. The benchmark was built by removing "
      "two thirds of what it annotated; two years later, an audit of the "
      "hard tail found most of the remainder defective."),
-    ("ch13.tex", "\\section{The ranges}", "fig_ranges", "0.95\\textwidth",
+    ("ch13.tex", "\\section{The ranges in full}", "fig_ranges", "0.95\\textwidth",
      "What moves a score on this leaderboard. The within-model scaffold "
      "range is larger than the entire spread of the top thirty, and the "
      "spread is larger than the replication floor for a single pair "

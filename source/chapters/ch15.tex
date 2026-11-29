@@ -18,7 +18,7 @@ correction over the family of nine tests with an adjusted $p = 0.0035$.
 
 The sharper cases are the ones where the sign changes.
 \code{agentless} against \code{epam-ai-run} reverses sign between
-\code{claude-3-5-sonet} and \code{gpt-4o}: the interaction is $-75.5$
+\code{claude-3-5-sonnet} and \code{gpt-4o}: the interaction is $-75.5$
 instances, or $-15.1$ percentage points, with an adjusted $p < 0.001$.
 \code{autocoderover} against \code{epam-ai-run} reverses as well, by
 $-83$ instances.
@@ -59,6 +59,22 @@ not across each comparison separately, so the reported adjusted
 $p$-values are what survive the whole family rather than one test at a
 time. Six of the nine do.
 
+A difference-in-differences needs two models that both scaffolds were
+submitted with, so the number of tests that can be run at all is set by
+the sparsity of the grid rather than by the number of scaffolds in it.
+That is the constraint behind a family of nine, and it is the same
+constraint that produced the 20-cell connected core of
+Chapter~\ref{ch:ranges}: a grid that is mostly empty can support a few
+strong statements and no more.
+
+Compare that with the obvious alternative, which is to look at the two
+gaps and argue about them. A difference-in-differences does not ask
+whether the 95-instance gap is large, because 95 instances is a
+statement about one model and one scaffold, and the leaderboard is full
+of such gaps. It asks whether the gap is the same gap when the model
+changes, which is the question the leaderboard cannot answer, because
+it never states which model a gap belongs to.
+
 \section{Two kinds of result}
 
 Not all of the nine tests do the same work, and the difference between
@@ -81,6 +97,15 @@ Both kinds exceed the noise of the instrument. The median distance
 between two submissions of the same configuration is 27 instances, and
 all three of the interactions above are larger than that floor. These
 are not differences that a rerun would erase.
+
+It is worth being clear about what the test is silent on. An interaction
+is a statement about the difference between two differences. It says
+nothing about the level of either scaffold: it does not claim that
+\code{epam-ai-run} is good, or that \code{sweagent} is weak, only that
+the gap between them is not the same gap everywhere. A reversal of this
+kind is compatible with both scaffolds being excellent, and with both
+being poor. What it excludes is the operation of treating the two as
+having one standing relative to each other.
 
 \section{What the reversals rule out}
 
@@ -128,6 +153,14 @@ For a team choosing a scaffold, the practical reading is that the choice
 is a choice per model. A published ranking of scaffolds, of the kind
 that exists for models, is a ranking of the model each scaffold happened
 to be paired with.
+
+That is a strange object to publish, and it is not published often
+because it is not obvious what it would be for. The reason it becomes
+obvious here is that the artefact already computes it, cell by cell,
+without ever having to decide which of the two effects a row represents:
+the grid says which scaffold was paired with which model and how many
+instances each pair resolved, and every row in it is already a
+model--scaffold pair that somebody has to read as a pair.
 
 % FIGURE: fig:interaction-reversals  -- the scaffold ordering reverses with the model
 

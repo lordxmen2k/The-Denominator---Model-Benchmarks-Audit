@@ -10,7 +10,7 @@
 A percentage on a leaderboard is a fraction with the denominator
 forgotten. The denominator on SWE-bench Verified is 500, and every score
 in the field is $k/500$ for some integer $k$ --- which is to say, every
-score in the field is a multiple of **0.2 percentage points**.
+score in the field is a multiple of \textbf{0.2 percentage points}.
 
 It is worth sitting with that for a moment, because it sets a hard floor
 on what any comparison can mean.
@@ -21,7 +21,7 @@ A system that resolves 373 instances and a system that resolves 374
 instances differ by one instance out of five hundred. A system that
 resolves 396 and one that resolves 394 differ by two. The largest gap
 between the first and second entries on the top of the leaderboard is
-zero instances: the two leading entries each resolve **396 of 500**.
+zero instances: the two leading entries each resolve \textbf{396 of 500}.
 
 \begin{seamnote}{The arithmetic of a discrete score}
 Because the score is $k/500$, the smallest non-zero difference between
@@ -92,23 +92,19 @@ reports that the benchmark's own maintainer found 59.4 per cent of the
 hard tail materially defective.
 
 \begin{commonmyths}
-\item[\textbf{``A score is a number with an error bar.''}] It is a
+\item \textbf{``A score is a number with an error bar.''} It is a
 number with an error bar that has not been computed. The error comes
 from three places at once --- which instances were informative, whether
 the tasks were sound, and whether the system had seen the answer --- and
 a leaderboard reports none of them.
 
-\item[\textbf{``Higher is better, so the ordering is the ranking.''}]
+\item \textbf{``Higher is better, so the ordering is the ranking.''}
 Only if the ordering is supported by the instrument. On this benchmark
 the ordering of the top thirty is supported by 164 instances, and the
 paper that computes it says so.
 
-\item[\textbf{``0.2 percentage points is noise, so ignore small
-differences.'']} Correct, and that is exactly the problem: most of the
-ordering at the top of the leaderboard consists of differences smaller
-than the instrument can justify, which is why the leaderboard shows
-three tiers rather than thirty ranks.
-\end{commonmyths}
+\item \textbf{``0.2 percentage points is noise, so ignore small
+differences.'']} Correct, and that is exactly the problem: most of the ordering at the top of the leaderboard consists of differences smaller than the instrument can justify, which is why the leaderboard shows three tiers rather than thirty ranks.\end{commonmyths}
 
 \begin{keytakeaways}
 \item Every score on SWE-bench Verified is a multiple of 0.2 percentage

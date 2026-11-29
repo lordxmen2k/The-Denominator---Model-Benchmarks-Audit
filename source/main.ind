@@ -1,0 +1,64 @@
+\begin{theindex}
+
+  \item agent review, \hyperpage{110}
+  \item AgentLens, \hyperpage{116}
+  \item annotator, \hyperpage{90}
+  \item Anti-Hack score, \hyperpage{106}
+
+  \indexspace
+
+  \item benchleaking, \hyperpage{104}
+  \item benchmaxxing, \hyperpage{104}
+
+  \indexspace
+
+  \item contamination, \hyperpage{96}, \hyperpage{105}
+  \item curation, \hyperpage{90}, \hyperpage{94}, \hyperpage{111}
+
+  \indexspace
+
+  \item decontamination report, \hyperpage{107}
+  \item defective task, \hyperpage{117}
+  \item distribution shift, \hyperpage{130}
+
+  \indexspace
+
+  \item escalation, \hyperpage{111}
+
+  \indexspace
+
+  \item failure trace, \hyperpage{110}
+
+  \indexspace
+
+  \item gold patch, \hyperpage{88}, \hyperpage{96}, \hyperpage{102}
+
+  \indexspace
+
+  \item harness, \hyperpage{110}, \hyperpage{116}
+
+  \indexspace
+
+  \item leaderboard, \hyperpage{97}, \hyperpage{116}
+  \item lucky pass, \hyperpage{116}
+
+  \indexspace
+
+  \item reference solution, \hyperpage{119}
+
+  \indexspace
+
+  \item SWE-bench Pro, \hyperpage{109}
+  \item SWE-bench Verified, \hyperpage{87}
+
+  \indexspace
+
+  \item test case, \hyperpage{87}
+  \item test suite, \hyperpage{99}
+  \item trust inflation, \hyperpage{135}
+
+  \indexspace
+
+  \item weakest-link, \hyperpage{136}
+
+\end{theindex}

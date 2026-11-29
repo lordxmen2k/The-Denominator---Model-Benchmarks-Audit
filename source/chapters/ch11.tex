@@ -17,9 +17,9 @@ size but what it implies about the design of benchmarks.
 \section{The arithmetic}
 
 The anchor paper computes the sample size required to detect a gap of
-**0.2 percentage points** --- one instance in five hundred --- at a
-**75\%** baseline, with **80\% power**. The requirement comes out at
-about **734,000 instances per system**.
+\textbf{0.2 percentage points} --- one instance in five hundred --- at a
+\textbf{75\%} baseline, with \textbf{80\% power}. The requirement comes out at
+about \textbf{734,000 instances per system}.
 
 Two features of that number deserve comment.
 
@@ -30,7 +30,7 @@ cost is not in the grading; it is in the maintenance.
 
 And it is a minimum for a gap of one instance. The median gap between
 adjacent ranks is already one instance, so the benchmark would have to
-grow by a factor of roughly **1,470** to resolve the ordering it
+grow by a factor of roughly \textbf{1,470} to resolve the ordering it
 currently displays.
 
 \begin{seamnote}{The scale of the ask}
@@ -41,6 +41,13 @@ absorbing the published items. The number is not a target. It is a
 measure of how far the current design is from the one the comparison
 would require.
 \end{seamnote}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_budget.pdf}
+\caption{The instance budget needed to detect a given difference, against the five hundred the benchmark has. The curve reproduces the published figure of about 734,000 instances for a one-instance gap.}
+\label{fig:fig_budget}
+\end{figure}
 
 \section{Which is why the design has to change}
 
@@ -56,23 +63,21 @@ field is trying all three.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{Make the comparison set wider.} The resolution problem
-arises because the leading systems have converged. A benchmark whose
-target population spans a wider ability range --- which is what the
-Test split does --- stays resolvable. The cost is that it then measures
-large differences rather than fine ones.
+\item[\textbf{Make the comparison set wider.}]
+The resolution problem arises because the leading systems have converged.
+A benchmark whose target population spans a wider ability range --- which
+is what the Test split does --- stays resolvable. The cost is that it
+then measures large differences rather than fine ones.
 
-\item[\textbf{Refresh the instances.] A benchmark whose items are
-continuously replaced has no fixed denominator to shrink, because the
-comparison set is redrawn as the field moves. This is the live-benchmark
-proposal that Chapter~\ref{ch:instead} takes up, and it addresses the
-contamination and shelf-life problems in Chapter~\ref{ch:perishable} at
-the same time.
+\item[\textbf{Refresh the instances.}]
+A benchmark whose items are continuously replaced has no fixed
+denominator to shrink, because the comparison set is redrawn as the field
+moves. This is the live-benchmark proposal that Chapter~\ref{ch:instead}
+takes up, and it addresses the contamination and shelf-life problems in
+Chapter~\ref{ch:perishable} at the same time.
 
-\item[
-
-\item[\textbf{Report the resolution rather than the rank.} The
-anchor paper's own recommendation is this: report
+\item[\textbf{Report the resolution rather than the rank.}]
+The anchor paper's own recommendation is this: report
 comparison-set-specific resolution, and model--scaffold provenance,
 instead of interpreting small aggregate gaps as established rank
 differences. Nothing stops a leaderboard from publishing, alongside each
@@ -89,51 +94,63 @@ holding a leaderboard.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=5pt]
 
-\item[\textbf{1. Profile.} Compute the effective size over nested
-comparison sets. Where the profile collapses, ranks stop being readable,
-and that is the point at which to stop reporting ranks.
+\item[\textbf{1. Profile.}]
+Compute the effective size over nested comparison sets. Where the profile
+collapses, ranks stop being readable, and that is the point at which to
+stop reporting ranks.
 
-\item[\textbf{2. Explain.} Compute the nesting coefficient against its
-score-implied null, to quantify how much of the overlap the scores
-alone account for.
+\item[\textbf{2. Explain.}]
+Compute the nesting coefficient against its score-implied null, to
+quantify how much of the overlap the scores alone account for.
 
-\item[\textbf{3. Test.} Apply an exact paired McNemar test to every
-pair in a declared comparison family. Report raw and Holm-adjusted
-p-values.
+\item[\textbf{3. Test.}]
+Apply an exact paired McNemar test to every pair in a declared
+comparison family. Report raw and Holm-adjusted p-values.
 
-\item{\textbf{4. Partition.}]
-\item[\textbf{1. Profile.} Compute the effective size over nested
-comparison sets. Where the profile collapses, ranks stop being readable,
-and that is the point at which to stop reporting ranks.
+\item[\textbf{4. Partition.}]
+Walk the sorted ranking, comparing each entry to the current tier
+leader, and start a new tier at $p < 0.05$. State whether raw or
+adjusted p-values are used, and report the sensitivity of the grouping
+to requiring all current members to be non-significant.
 
-\item[\textbf{2. Explain.} Compute the nesting coefficient against its
-score-implied null, to quantify how much of the overlap the scores
-alone account for.
+\item[\textbf{5. Estimate.}]
+Compute the instance budget needed for resolution.
+\end{description}
 
-\item[\textbf{3. Test.} Apply an exact paired McNemar test to every
-pair in a declared comparison family. Report raw and Holm-adjusted
-p-values.
+Every step is arithmetic over data that the leaderboard already
+publishes. None of it requires access to a model.
 
-\item{\textbf{4. Partition.} Walk the sorted ranking, comparing each
-entry to the current tier leader, and start a new tier at $p < 0.05$.
-State whether raw or adjusted p-values are used, and report the
-sensitivity of the grouping to requiring all current members to be
-non-significant.
+\section{What the protocol is for}
 
-\item[\textbf{5. Estimate.} Compute the instance budget needed for resolution. \end{description} Every step is arithmetic over data that the leaderboard already publishes. None of it requires access to a model. \section{What the protocol is for} It is for the reader who has to make a decision. Someone choosing a model for a deployment, or reading a model card, or writing a paper that cites a benchmark score, wants to know one thing: does this number mean what it is being used to mean? The protocol answers it in five steps and produces a better answer than a rank: here is the effective size of this comparison, here is how much of the overlap the scores account for, here is which pairs are separable, here is the grouping the instrument supports, and here is how many instances it would take to do better. None of that is a claim about the models. All of it is a claim about the instrument, and the instrument is the thing that has quietly stopped working. \begin{commonmyths} \item[\textbf{``734,000 instances is an argument for smaller benchmarks.''}] It is an argument for benchmarks that are \emph{built}
+It is for the reader who has to make a decision. Someone choosing a
+model for a deployment, or reading a model card, or writing a paper that
+cites a benchmark score, wants to know one thing: does this number mean
+what it is being used to mean?
+
+The protocol answers it in five steps and produces a better answer than a
+rank: here is the effective size of this comparison, here is how much of
+the overlap the scores account for, here is which pairs are separable,
+here is the grouping the instrument supports, and here is how many
+instances it would take to do better.
+
+None of that is a claim about the models. All of it is a claim about the
+instrument, and the instrument is the thing that has quietly stopped
+working.
+
+\begin{commonmyths}
+\item \textbf{``734,000 instances is an argument for smaller
+benchmarks.''}] It is an argument for benchmarks that are \emph{built}
 for the comparison they are asked to make, which is a different design
 problem from choosing a size.
 
-\item[\textbf{``Reporting resolution instead of rank would be
+\item \textbf{``Reporting resolution instead of rank would be
 confusing.''}] It would be less confusing than a rank that the data
 does not support. A reader who is told that the top eight are not
 distinguishable has learned something; a reader who is told they are in
 an order has learned something false.
 
-\item[\textbf{``The protocol is only for leaderboard operators.''}}
-It is for anybody holding a leaderboard, a model card, an internal
-evaluation, or a procurement comparison. All of them make the same
-mistake in the same way.
+\item \textbf{``The protocol is only for leaderboard operators.''}]
+It is for anybody holding a leaderboard, a model card, an internal evaluation, or a procurement comparison. All of them make the same mistake in the same way.
 \end{commonmyths}
 
 \begin{keytakeaways}

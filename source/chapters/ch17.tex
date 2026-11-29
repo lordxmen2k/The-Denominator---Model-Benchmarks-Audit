@@ -15,7 +15,8 @@ The post said that OpenAI would stop reporting scores on SWE-bench
 Verified, asked other developers to stop reporting them too, and
 recommended SWE-bench Pro in the meantime.
 
-SWE-bench Verified was OpenAI's own construction. The original SWE-bench
+SWE-bench Verified\idx{SWE-bench Verified} was
+OpenAI's own construction. The original SWE-bench
 came from Princeton; Verified was built in August 2024 by OpenAI, by
 annotating 1,699 randomly sampled problems, filtering out 68.3 per cent of
 them, and keeping 500. It became the instrument the industry used to
@@ -33,13 +34,16 @@ What came back was a measurement of the benchmark. OpenAI audited the 138
 Verified problems that o3 did not consistently solve across 64 independent
 runs. Each case was independently reviewed by at least six experienced
 software engineers, and any case an expert flagged was re-verified by an
-additional team. **59.4 per cent** of the 138 contained material issues in
+additional team. \textbf{59.4 per cent} of the
+138 contained material issues in
 test design and/or problem description, rendering them extremely difficult
-or impossible even for the most capable model or human to solve. **35.5
-per cent** had strict test cases enforcing specific implementation details.
+or impossible even for the most capable model
+or human to solve. \textbf{35.5 per cent} had
+strict test cases\idx{test case} enforcing specific implementation details.
 
 There was a second finding, and the rest of this part follows it. All of
-the frontier models tested could reproduce the **gold patch** --- the
+the frontier models tested could reproduce the
+\textbf{gold patch}\idx{gold patch} --- the
 human-written fix that serves as ground truth --- or verbatim
 problem-statement specifics, for certain tasks. Models that had seen the
 problems were more likely to succeed, because they had the extra
@@ -106,12 +110,13 @@ answer it.
 There is a third consequence, which is the book's own subject. The audited
 subset sits in the region of the benchmark where the leaderboard's
 comparisons carry least information --- the instances that no top system
-resolves. The overlap between the two sets is not the same set, and no
-published analysis measures it; that is a gap, stated here as a gap. But
-the direction of the coincidence is the point of the part: the region of
-the benchmark where the instrument is least able to tell one frontier
-system from another is the region where its tasks are most likely to be
-broken.
+resolves. The two sets are not the same set: the audited problems are the
+ones o3 failed consistently, not the ones every top system failed, and no
+published analysis measures the overlap. That is a gap, stated here as a
+gap. But the direction of the coincidence is the point of the part: the
+region of the benchmark where the instrument is least able to tell one
+frontier system from another is the region where its tasks are most likely
+to be broken.
 
 \section{Six engineers, and a second team}
 
@@ -127,10 +132,12 @@ is a confirmation stage and not a re-audit. Its function is to stop a
 single mistaken flag from surviving, not to find defects that the first
 pass missed.
 
-Compare that with the curation of August 2024, which is the same instinct
+Compare that with the curation\idx{curation}
+of August 2024, which is the same instinct
 at a different scale. There, 93 software developers experienced in Python
 screened 1,699 random samples, each sample was labelled three times by
-separate annotators, and the ensemble took the highest severity of the
+separate annotators\idx{annotator}, and the
+ensemble took the highest severity of the
 three. Annotators had to pass onboarding tests against 50 hand-labelled
 samples first. Both designs use the same resource --- people who write
 this kind of code for a living --- and both put the burden of severity on
@@ -138,11 +145,11 @@ the aggregate, so that one worried reviewer is enough to condemn a task.
 
 \section{What the audit found}
 
-Two figures carry the February post. The first: **59.4 per cent** of the
+Two figures carry the February post. The first: \textbf{59.4 per cent} of the
 138 audited problems contained material issues in test design and/or
 problem description, and were therefore, in OpenAI's words, extremely
 difficult or impossible even for the most capable model or human to solve.
-The second: **35.5 per cent** had strict test cases enforcing specific
+The second: \textbf{35.5 per cent} had strict test cases enforcing specific
 implementation details.
 
 The direction of this error is worth pausing on, because the popular

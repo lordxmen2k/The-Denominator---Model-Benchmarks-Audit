@@ -6,8 +6,8 @@
 %  a single edit.
 %
 %  The source repository for this book is published at
-%  github.com/lordxmen2k/The-Denominator, supplied by the owner for
-%  this title.
+%  github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit,
+%  supplied by the owner for this title.
 %  Typeset with XeLaTeX.
 % =====================================================================
 
@@ -67,8 +67,13 @@
 \setmonofont{DejaVu Sans Mono}[
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   ItalicFont={DejaVu Sans Mono}, BoldItalicFont={DejaVu Sans Mono Bold},
-  ItalicFeatures={FakeSlant=0.20}, BoldItalicFeatures={FakeSlant=0.20},
-  Ligatures={TeX}]
+  ItalicFeatures={FakeSlant=0.20}, BoldItalicFeatures={FakeSlant=0.20}]
+%  No Ligatures={TeX} on the typewriter face. With it, three consecutive
+%  hyphens are set as an em-dash, and the repository name ends in
+%  "The-Denominator---Model-Benchmarks-Audit". The printed URL would then
+%  not be the URL, and it would not resolve. Nothing in the book's
+%  monospaced text uses a TeX ligature; the em-dashes in the prose are
+%  set in the roman face, which keeps its own.
 % Fira Math ships a single weight in this TeX Live installation. The book
 % uses no bold mathematics, so bold maps to the regular face; if bold maths
 % is ever added, install FiraMath-Bold and point BoldFont at it.

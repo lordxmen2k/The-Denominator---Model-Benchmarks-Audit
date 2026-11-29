@@ -4,8 +4,8 @@
 **Publisher:** Tico Internet LLC
 **Edition:** 2026 First Edition
 **Licence:** Apache License 2.0
-**DOI:** 10.5281/zenodo.23874214 *(house provisional number — see §7)*
-**Repository:** `github.com/lordxmen2k/The-Denominator` *(not yet created — see §7)*
+**DOI:** 10.5281/zenodo.24664265
+**Repository:** `github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit`
 **Currency date of the facts:** 29 November 2026, 13:55 UTC
 
 ---
@@ -198,22 +198,21 @@ margin.
 
 **For the owner:**
 
-1. **The DOI must be replaced.** The number in this build,
-   `10.5281/zenodo.23874214`, is the house's provisional one. It is
-   shared with other titles in progress and must not be published as
-   this book's DOI. It lives in `source/identity.tex`, so the swap is
-   one edit and one rebuild. A per-book Zenodo DOI must then be minted
-   and the record published, or the cover, the copyright page and the
-   colophon will all resolve to nothing.
-2. **The repository must be created.** `github.com/lordxmen2k/The-Denominator`
-   does not exist yet; the work is committed locally but cannot be
-   pushed until the repository is created. The remote is already
-   configured to that URL.
-3. **The title and subtitle are still the proposal.** *The Denominator:
-   An Audit of the Benchmarks We Judge Models By* was proposed in
-   `research/book_plan.md` §7 and has not been confirmed by the owner,
-   against *Nobody Has Checked*, *Two Motions of One Electron* and
-   *The Quantum Ledger*.
+1. **The Zenodo record must be published.** The DOI in this build,
+   `10.5281/zenodo.24664265`, was reserved but the record was not yet
+   published when it was checked on 29 November 2026 — `doi.org`
+   returned 404, against a known-good control. The number is the one
+   printed on the cover, the copyright page and the colophon, so the
+   record must exist before the book does. The submission data is in
+   `ZENODO_METADATA.md`. The number is held in `source/identity.tex`, so
+   a swap is one edit and one rebuild.
+2. **The repository is created and the work is pushed.**
+   `github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit` is
+   public and the history is on `main`.
+3. **The title and subtitle are the owner's.** *The Denominator: An
+   Audit of the Benchmarks We Judge Models By* was proposed in
+   `research/book_plan.md` §7; the repository name the owner supplied
+   corroborates it, and it is what the book carries.
 4. **The ISBN is a placeholder** — `978-1-0000-0000-0` — and is to be
    assigned on publication.
 5. **The two companion DOIs still do not resolve.**
@@ -249,6 +248,7 @@ margin.
 
 ## 9. Repository
 
-`https://github.com/lordxmen2k/The-Denominator`, branch `main`. The work
-is committed in semantic commits. Every commit is either research, a
-chapter, a figure or a build fix, and each is revertible on its own.
+`https://github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit`,
+branch `main`. The work is committed in semantic commits and pushed.
+Every commit is either research, a chapter, a figure or a build fix, and
+each is revertible on its own.

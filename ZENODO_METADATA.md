@@ -93,19 +93,17 @@ reported in Part IV — OpenAI's three posts of 13 August 2024, 23
 February 2026 and 8 July 2026 — are cited from the organisation's own
 pages and are dated at the point of use.
 
-DOI status, checked 29 November 2026. 10.5281/zenodo.23874214 is the
-house's provisional number and is the one printed in the book's cover,
-copyright page and colophon; a per-book Zenodo DOI must be minted and
-the record published for the printed number to resolve. The number is
-held in a single variable, source/identity.tex, so the swap is one
-edit. The three companion titles carry 10.5281/zenodo.24635047 (Nobody
-Has Checked), 10.5281/zenodo.24642653 (Two Motions of One Electron) and
-10.5281/zenodo.24659436 (The Quantum Ledger); the first of those is
-already live, the other two were reserved but not yet published when
-they were checked on 29 November 2026.
+DOI status, checked 29 November 2026. 10.5281/zenodo.24664265 is reserved
+for this title but the record was not yet published, so doi.org returned
+404 at the time of checking; the number is the one printed in the book's
+cover, copyright page and colophon, and the record must be published for
+it to resolve. The three companion titles carry
+10.5281/zenodo.24635047 (Nobody Has Checked), 10.5281/zenodo.24642653
+(Two Motions of One Electron) and 10.5281/zenodo.24659436 (The Quantum
+Ledger); the first of those is already live.
 
 Source code, the research ledger and the build notes are published at
-github.com/lordxmen2k/The-Denominator.
+github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit.
 
 This book is published under the Apache License, Version 2.0. The complete
 licence text is available at apache.org/licenses/LICENSE-2.0.

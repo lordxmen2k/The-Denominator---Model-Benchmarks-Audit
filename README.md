@@ -3,7 +3,7 @@
 **An Audit of the Benchmarks We Judge Models By**
 
 Gerald Enrique Nelson Mc Kenzie — Tico Internet LLC
-2026 First Edition · Apache License 2.0 · DOI 10.5281/zenodo.23874214
+2026 First Edition · Apache License 2.0 · DOI 10.5281/zenodo.24664265
 
 ---
 
@@ -147,20 +147,22 @@ text block, no overlapping pair of words, and no stray markup.
 
 ## DOI
 
-`10.5281/zenodo.23874214` is the house's provisional number and is the
-one printed on the cover, the copyright page and the colophon. **A
-per-book Zenodo DOI must be minted and the record published for the
-printed number to resolve.** It is held in `source/identity.tex`, so the
-swap is one edit. The three companion titles carry
-`10.5281/zenodo.24635047` (*Nobody Has Checked*),
-`10.5281/zenodo.24642653` (*Two Motions of One Electron*) and
+`10.5281/zenodo.24664265` is the number printed on the cover, the
+copyright page and the colophon. It is reserved, and **the record still
+has to be published for it to resolve** — `doi.org` returned 404 when it
+was checked on 29 November 2026. The submission data is in
+`ZENODO_METADATA.md`. The number is held in `source/identity.tex`, so a
+per-book swap is one edit.
+
+The three companion titles carry `10.5281/zenodo.24635047` (*Nobody Has
+Checked*), `10.5281/zenodo.24642653` (*Two Motions of One Electron*) and
 `10.5281/zenodo.24659436` (*The Quantum Ledger*); the first of those is
 already live.
 
 ## Repository
 
-`github.com/lordxmen2k/The-Denominator`, branch `main`. The repository
-must be created before the first push.
+`github.com/lordxmen2k/The-Denominator---Model-Benchmarks-Audit`, branch
+`main`. The work is committed in semantic commits and pushed.
 
 ---
 

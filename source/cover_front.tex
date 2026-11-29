@@ -1,0 +1,87 @@
+% =====================================================================
+%  Front cover — The Quantum Ledger
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+%  The plate beneath is a linocut-style engraving on cream paper, so the
+%  typography is ink on paper rather than light on ground.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ink}{HTML}{17130F}
+\definecolor{verm}{HTML}{B23A26}
+\definecolor{papertint}{HTML}{EFE6D3}
+\definecolor{inkdim}{HTML}{6E6459}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.png}};
+
+  % ---- title block --------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=8.42in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=20}THE COST OF FAULT TOLERANCE};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.86in]current page.south west)
+    {\fontsize{34}{38}\selectfont\sffamily\bfseries THE QUANTUM};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.26in]current page.south west)
+    {\fontsize{34}{38}\selectfont\sffamily\bfseries LEDGER};
+
+  \fill[verm] ([xshift=0.62in,yshift=6.94in]current page.south west)
+         rectangle ([xshift=5.42in,yshift=6.97in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=6.58in]current page.south west)
+    {\fontsize{12.6}{15}\selectfont\sffamily What Fault Tolerance Actually Costs};
+
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=6.06in]current page.south west)
+    {\fontsize{9.6}{13.2}\selectfont\sffamily\itshape
+     The 2026 logical-qubit records, and the overhead\\
+     arithmetic that nobody printed};
+
+  % ---- credits -------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=2.14in]current page.south west)
+    {\fontsize{8.8}{10.4}\selectfont\sffamily On the arithmetic behind two records};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.86in]current page.south west)
+    {\fontsize{13.0}{15}\selectfont\sffamily\bfseries GERALD ENRIQUE};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.56in]current page.south west)
+    {\fontsize{13.0}{15}\selectfont\sffamily\bfseries NELSON MC KENZIE};
+
+  \fill[verm] ([xshift=0.62in,yshift=1.40in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=1.42in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=0.62in]current page.south west)
+    {\fontsize{8.6}{11.8}\selectfont\sffamily
+     Tico Internet LLC\\
+     2026 First Edition\\
+     Licensed under the Apache License 2.0\\
+     DOI 10.5281/zenodo.24659436};
+\end{tikzpicture}
+\null
+\end{document}

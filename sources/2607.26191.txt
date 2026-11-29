@@ -1,0 +1,447 @@
+                                                   Position: Evaluation Scores Are Perishable Knowledge Claims
+
+
+                                                        Sankalp Gilda                                            Shlok Gilda*
+                                                     DeepThought Solutions                                           Meta
+                                             sankalp@deepthoughtsolutions.xyz                               shlokgilda@meta.com
+
+
+
+
+                                                                 Abstract                              Prompt sensitivity studies show that minor
+                                              Evaluation methodologies for language                    formatting      changes—switching       enumerator
+                                              models increasingly combine multiple signals,            style, reordering answer choices, adjusting
+                                              from automated metrics and LLM-as-judge                  whitespace—can swing model accuracy by ten
+                                              ratings to human assessments and benchmark               percentage points or more (Habba et al., 2025).
+                                              suite results. When these signals are aggre-             Six years of reproducibility studies find that the
+                                              gated via averaging, evaluation confidence               majority of human NLG evaluations fail to repro-
+                                              can then substantially exceed the reliability
+                                                                                                       duce, with original-vs-reproduced system ranking
+arXiv:2607.26191v1 [cs.AI] 28 Jul 2026
+
+
+
+
+                                              of the weakest signal: a phenomenon we
+                                              call trust inflation in evaluation. We argue
+                                                                                                       correlations frequently below ρ = 0.8 (Belz et al.,
+                                              that evaluation scores should be treated                 2023). Benchmark contamination gives static test
+                                              as epistemic claims with three properties:               sets a shelf life of six to twelve months before
+                                              formality (human evaluation provides stronger            training-data overlap renders scores meaningless
+                                              evidence than an automated metric), scope                (White et al., 2024). And the rapidly growing
+                                              (a benchmark result applies to the tested                LLM-as-judge literature, recently surveyed by
+                                              distribution, not universally), and validity             Gu et al. (2024), documents systematic failure
+                                              windows (benchmark results expire as con-
+                                                                                                       modes including style-over-substance bias (Feuer
+                                              tamination accumulates and distributions
+                                              shift). Several converging research traditions           et al., 2025), length and position effects, and
+                                              (chain-of-thought analysis, possibilistic logic,         degradation when judges share a model family
+                                              and algebraic theory) establish weakest-link             with the system being evaluated.
+                                              aggregation as the conservative endpoint of                 These problems are studied in isolation: con-
+                                              a parameterized operator family controlled               tamination detection, annotation quality, metric
+                                              by a single pessimism parameter. Drawing                 robustness, judge calibration. We argue that they
+                                              on those traditions, and on concrete lessons
+                                                                                                       share a common structural cause. Evaluation
+                                              from building an evaluation harness for
+                                              agentic AI, we propose that evaluation results
+                                                                                                       scores are treated as ground truth: fixed quanti-
+                                              carry explicit metadata (formality tier, scope           ties to be measured ever more precisely. They
+                                              declaration, and expiration date) to make their          are not. They are knowledge claims: assertions
+                                              epistemic status transparent. We illustrate the          about system quality that carry implicit assump-
+                                              cost of mean aggregation on the public HELM              tions about formality, scope, and temporal validity.
+                                              leaderboard: across 54 frontier models on ten            When these assumptions are hidden and scores are
+                                              scenarios, the top-five models ranked by mean            aggregated by averaging, the resulting confidence
+                                              score and by weakest-link are completely
+                                                                                                       systematically exceeds the reliability of the weak-
+                                              disjoint.
+                                                                                                       est evaluation signal. We call this failure mode
+                                         1    Introduction                                             trust inflation in evaluation.
+                                                                                                          The term echoes financial trust inflation, where
+                                         The evaluation of language models rests on a
+                                                                                                       structured products repackaged weak assets into
+                                         cracked foundation (Gehrmann et al., 2022).
+                                                                                                       apparently strong ones. Three LLM-as-judge rat-
+                                             * Work done while at the University of Florida.
+
+                                              Published in the Proceedings of the Fifth Workshop       ings from the same model family do not constitute
+                                         on Generation, Evaluation and Metrics (GEM), ACL              independent evaluation evidence, yet standard ag-
+                                         2026, San Diego, California, USA, pages 1029–1035.            gregation treats them as additive (Boubdir et al.,
+                                         Association for Computational Linguistics.      https:
+                                         //aclanthology.org/2026.gem-main.80/                          2023). A benchmark score from 2023 does not
+                                         (doi:10.18653/v1/2026.gem-main.80). Licensed CC BY 4.0.       validate a system in 2026, yet leaderboards print it
+
+                                                                                                   1
+next to fresh results without qualification.                    performance on critical capabilities is diluted
+   We propose treating evaluation results as epis-              by strong performance on common ones.
+temic artifacts with explicit metadata: a formality
+tier for evidence strength (Section 3), a scope dec-         2. Self-referential evaluation: an LLM that gen-
+laration bounding applicability, and a validity win-            erates text and an LLM-as-judge from the
+dow after which the result should be re-evaluated.              same model family that evaluates it share
+We ground these proposals in the weakest-link ag-               training data, biases, and failure modes. The
+gregation principle, supported by several converg-              evaluation is not independent; it is self-
+ing research traditions (Jacovi et al., 2024; Dubois            assessment, shown to be only 25–39% faith-
+and Prade, 2025), and in concrete engineering                   ful to actual model computation (Anthropic,
+lessons from building an evaluation harness for                 2025).
+agentic AI systems (Section 4). Gilda and Gilda
+                                                             3. Temporal staleness: benchmark datasets, an-
+(2026a) formalize these properties as requirements
+                                                                notation guidelines, and leaderboard rank-
+for AI-assisted engineering more broadly; the
+                                                                ings stay in place after contamination, dis-
+present paper extends them to evaluation method-
+                                                                tribution shift, or model updates render them
+ology.
+                                                                obsolete.
+2     Trust inflation in evaluation                           We term the constraint underlying mechanism
+Trust inflation occurs when an evaluation                  2 the Transformer Mandate (Gilda and Gilda,
+pipeline’s aggregate confidence in a system’s              2026a): no system can be the authoritative evalua-
+quality exceeds the reliability of the weakest             tor of its own outputs. In evaluation methodology,
+evaluation signal supporting that assessment. It is        this means LLM-as-judge scores from the same
+a systemic property of how scores are combined,            model family as the evaluated system should be
+not a deficiency of any individual metric.                 classified as self-assessment (F0 ceiling, Table 1),
+                                                           not independent evaluation.
+Worked Example. Consider a model evaluated
+on four dimensions: reasoning (0.92), factuality           Weakest-Link as the Conservative Endpoint.
+(0.41), fluency (0.95), and coherence (0.88). The          The worked example above exposes a general
+arithmetic mean is 0.79, suggesting a competent            principle: when evaluation dimensions are seri-
+system. The minimum is 0.41, and the system’s              ally dependent (factuality must hold before flu-
+factuality, often the most safety-critical dimen-          ency matters), the aggregate reliability cannot
+sion, is masked by strong performance elsewhere.           exceed the minimum of its components. This
+If deployment decisions scale with aggregate con-          is the weakest-link principle (WLNK). Jacovi
+fidence, averaging warrants deployment that con-           et al. (2024) demonstrate empirically that the
+servative aggregation would block.                         lowest-confidence reasoning step predicts chain-
+   This is not hypothetical. Feuer et al. (2025)           of-thought failure better than any average. Dubois
+show that LLM judges assign higher scores to               and Prade (2025) establish weakest-link resolu-
+longer, more polished answers even when they               tion as a fundamental principle of possibilistic
+contain factual errors.     Aggregate evaluation           logic, grounded in four decades of theory. Gilda
+scores are inflated along exactly this dimension.          and Gilda (2026b) derive the same bound alge-
+A complementary illustration comes from imbal-             braically as one of five invariants on structured
+anced multi-class classification: the gap between          reasoning chains: no conclusion can exceed the
+micro and macro F1 (88.76% vs. 67.98% in                   reliability of its least-supported premise. Alge-
+multi-dimensional toxicity classification, Gilda           braically, min is the unique idempotent contin-
+et al., 2021) shows how frequency-weighted                 uous t-norm—the only operator where applying
+aggregation masks weakness on hard dimensions.             the same evidence twice changes nothing—which
+                                                           forces it as the conservative endpoint of any serial-
+Three Mechanisms. Trust inflation in evalua-               aggregation family.
+tion operates through three channels:                         We treat min not as a uniquely correct op-
+                                                           erator but as the conservative endpoint of a pa-
+    1. Signal averaging: when benchmark suites re-         rameterized family. The ordered weighted aver-
+       port aggregate scores across sub-tasks, weak        age (Yager, 1988) on evidence scores {s1 , . . . , sn }
+
+                                                       2
+       Tier   Evidence Type              Ceiling              lected, not universally. MMLU scores do not
+       F0     LLM-as-judge,     crowd     0.70                predict performance on domain-specific tasks.
+              annotation                                      English-language evaluations do not transfer to
+       F1     Structured rubric, auto     0.85
+              metric
+                                                              other languages. Even purpose-built verification
+       F2     Controlled human eval,      0.95                tools have severe coverage limitations: Yang et al.
+              A/B test                                        (2024) find that Google Fact Check retrieves re-
+       F3     Math proof, formal prop-    1.00
+              erty                                            sults for only 15.8% of input claims, and seman-
+                                                              tically equivalent claims phrased differently yield
+Table 1: Formality tiers for evaluation evidence. Ceil-       dissimilar results 81% of the time. Evaluation
+ings cap reliability regardless of sample size.               benchmarks face the same coverage and phrasing-
+                                                              sensitivity problems. Scope matching admits de-
+                                                              grees: evidence from a narrower or broader distri-
+sorted in descending  P order s(1) ≥ · · · ≥ s(n)             bution than the evaluation target should contribute
+is OWA(s;
+   P         w)   =     i wi s(i) for weights wi ≥            with proportionally reduced weight, not be treated
+0,     wi = 1. The pessimism parameter ρ =
+                                                              as either perfectly applicable or entirely irrelevant.
+1 − β(w) ∈ P  [0, 1] inverts Yager’s orness β(w) =
+                                                              Scope should be declared explicitly (task domain,
+(1/(n − 1)) i (n − i) wi , so that ρ = 1 (orness
+                                                              language, model size range, evaluation date) so
+0) recovers min, ρ = 0 (orness 1) recovers max,
+                                                              that consumers know the boundaries of the claim.
+and ρ = 0.5 recovers the arithmetic mean. The
+position is not that aggregation must be min, but             Validity Windows. Benchmark results expire.
+that the operator must be exposed and calibrated              White et al. (2024) demonstrate that static bench-
+rather than fixed by fiat to the arithmetic mean.             marks become contaminated within months. The
+For safety-critical evaluation, min is the appropri-          DOVE study (Habba et al., 2025) shows that the
+ate default; for the routine middle of evaluation             “same” benchmark produces different results un-
+pipelines, intermediate ρ is defensible if the an-            der minor prompt variations: a score’s validity
+alyst chooses to live with the trust-inflation cost.          is conditional on the exact evaluation configura-
+The abuse is the silent default: a hidden ρ ≈ 0.5             tion. We propose that evaluation results carry ex-
+that gets quoted as if no aggregation choice were             plicit validity windows: an F0 crowd annotation
+involved.                                                     might be valid for weeks, an F2 controlled study
+                                                              for months, and an F3 formal property proof in-
+3   Evaluation as epistemic system                            definitely. When evidence expires, its reliability
+If evaluation scores are knowledge claims, they               drops to a floor value representing “uncertain, not
+should carry the metadata that any knowledge                  disproved.” This forces re-evaluation rather than
+claim requires: how strong is the evidence, where             silent reliance on stale results.
+does it apply, and when does it expire?
+                                                              4   Evidence from building an evaluation
+Formality Tiers. Not all evaluation evidence is                   harness
+equally rigorous. We propose four tiers, each with
+a reliability ceiling reflecting the maximum trust            We report lessons from building a 3,700-line
+an evaluation signal of that type can contribute:             evaluation harness for comparing agentic AI ap-
+   These ceilings are not arbitrary: an F0 ceiling of         proaches on ML research tasks, using controlled
+0.70 reflects the empirical finding that LLM self-            A/B methodology with Docker isolation, struc-
+assessment is 25–39% faithful (Anthropic, 2025),              tured error classification, and paired statistical
+and that LLM judges exhibit style-over-substance              analysis.
+bias (Feuer et al., 2025). An F2 ceiling of 0.95
+                                                              Schema Volatility. Our evaluation output
+admits that even controlled human evaluation has
+                                                              schema required 13 revisions across two output
+reproducibility limits (Belz et al., 2023). Un-
+                                                              formats (per-run and cross-run comparison) in
+der WLNK, a benchmark suite combining F0 and
+                                                              five weeks, each triggered by discovering that
+F2 evidence cannot claim overall reliability above
+                                                              post-hoc analysis required fields absent from the
+0.70, since the F0 component caps the aggregate.
+                                                              original design. Without explicit schema ver-
+Scope. A benchmark result applies to the dis-                 sioning, analysis scripts silently compare scores
+tribution and conditions under which it was col-              from incompatible evaluation regimes, a form
+
+                                                          3
+of trust inflation across time, where stale format
+                                                                                                                     20.0
+assumptions inflate confidence in cross-version                              50
+comparisons.                                                                                                         17.5
+
+Cross-Boundary Semantic Bugs. A semantic                                     40                                      15.0
+
+
+
+
+                                                                                                                           Rank displacement
+mismatch between our Python evaluation client
+
+
+
+
+                                                              Rank by WLNK
+                                                                                                                     12.5
+and Go backend caused all script failures to be                              30
+silently recorded as successes. A parameter de-                                                                      10.0
+fault in one language masked the actual verdict                              20                                      7.5
+computed by the other. This class of bug was in-
+visible to unit tests, integration tests, and output                                                                 5.0
+                                                                             10
+inspection; it required forensic database analysis
+                                                                                                                     2.5
+to discover. This is trust inflation at the infrastruc-
+ture level: reported evaluation scores silently ex-                           0
+                                                                                                                     0.0
+ceed actual system performance because the mea-                                   0   10      20    30     40   50
+                                                                                           Rank by mean score
+surement process itself is corrupted.
+
+Score Saturation. A persistent score ceiling at               Figure 1: Mean-aggregate rank vs. weakest-link
+                                                              (WLNK) rank for 54 models on ten HELM Lite sce-
+90.5% of SOTA was suspected to be a harness ar-
+                                                              narios (Stanford CRFM, v1.13.0). Diagonal = no
+tifact but proved to be a deterministic property of           change. Color encodes rank displacement; the five
+the embedding model the LLM consistently se-                  largest movers are labeled. Top-5 by mean and top-5
+lected. Misattributing model limits to infrastruc-            by WLNK are completely disjoint.
+ture limitations (or vice versa) misdirects eval-
+uation effort. The result is inflated confidence
+that the evaluation pipeline is measuring what it             larger HELM Lite v1.13.0 (54 models, 10 scenar-
+claims.                                                       ios: narrative QA, MMLU, GSM, MATH, Legal-
+                                                              Bench, MedQA, and WMT translation), the diver-
+Tiered Evaluation as Formality in Practice.
+                                                              gence sharpens: Spearman ρ = 0.89, max rank
+Our harness implements four evaluation tiers (syn-
+                                                              displacement = 21 positions, and top-5 Jaccard
+tax check, sample-based scoring, full evaluation,
+                                                              = 0.000. The five models that lead by mean and
+and no evaluation) with explicit reliability multi-
+                                                              the five that lead by WLNK are completely dis-
+pliers: a sample-based score carries a 0.7x weight
+                                                              joint (Figure 1). In the spirit of the position: rank-
+relative to a full evaluation. This directly instan-
+                                                              ing by mean rewards models that excel where re-
+tiates the formality tier concept from Section 3:
+                                                              wards are easy; ranking by WLNK rewards mod-
+evaluation speed can be traded for reliability with
+                                                              els that do not collapse where evaluation is hard-
+explicit epistemic accounting, rather than treating
+                                                              est. A reader who silently chooses one over the
+all evaluation signals as equivalent regardless of
+                                                              other has silently picked a pessimism parameter,
+thoroughness.
+                                                              and the resulting leaderboard inherits that choice
+                                                              without disclosing it.
+5   Illustration on a public leaderboard
+                                                                 A note on the formality-tier ceilings of Sec-
+To make the cost of mean aggregation concrete,                tion 3. They do bind on saturated subtasks: in
+we apply both aggregators to two publicly re-                 HELM Lite, top-model scores on OpenBookQA
+leased HELM leaderboards (Stanford CRFM). On                  (0.97), GSM8K (0.96), Math-CoT (0.92), and
+HELM Capabilities v1.0.0 (22 frontier models                  MedQA (0.86) all exceed the F1 ceiling of 0.85.
+on GPQA, IFEval, MMLU-Pro, Omni-MATH,                         In HELM Capabilities, WildBench (0.83 vs. F0
+WildBench; one of the five uses LLM-as-judge                  0.70) and IFEval (0.87 vs. F1 0.85) bind as
+scoring), the mean and WLNK rankings give                     well. They do not, however, alter the WLNK
+Spearman ρ = 0.87, top-5 Jaccard = 0.67,                      aggregate at the leaderboard scale shown here,
+and maximum rank displacement = 8 positions.                  because the weakest-link is consistently a non-
+Claude 3.5 Sonnet drops from rank 5 by mean to                saturated subtask (Omni-MATH at 0.46 in both
+rank 12 by WLNK because its 0.28 Omni-MATH                    substrates; WMT-14 BLEU at 0.26 in Lite). The
+score is masked by strength elsewhere. On the                 rank divergence in Figure 1 is therefore driven by
+
+                                                          4
+multi-dimensional capability variance, not by tier-              premature engineering but necessary hygiene
+clipping; the tier mechanism contributes by cap-                 for any evaluation pipeline still under change.
+ping reported claims on saturated subtasks rather
+than by reshaping aggregate rankings. Validity-               4. Honest reporting infrastructure: evaluation
+window decay is left for future empirical work;                  harnesses should emit machine-readable
+it is exercised qualitatively by the benchmark-                  warnings when sample sizes are insufficient,
+contamination evidence cited in Section 3.                       disclose normalization differences from
+                                                                 reference benchmarks, and document what
+6     Implications and call to action                            randomness seeds do and do not control.
+We propose four concrete changes to evaluation                 These proposals complement, not replace, three
+practice:                                                   layers of existing apparatus: HEDS (Belz and
+    1. Metadata on evaluation results: every bench-         Thomson, 2024), Model Cards (Mitchell et al.,
+       mark score should carry a formality tier (Ta-        2019), and Datasheets (Gebru et al., 2021) doc-
+       ble 1), a scope declaration (task, language,         ument how a score was produced and on what
+       model class, date), and a validity window.           data. Construct-validity work (Liao and Xiao,
+       This makes the epistemic status of evaluation        2023) asks whether a benchmark measures what it
+       claims transparent and auditable.                    claims. We propose the missing fourth layer—how
+                                                            much to trust the score, for how long, and how to
+    2. Expose the aggregation operator: when eval-          combine it with other scores. DOVE (Habba et al.,
+       uation dimensions are aggregated, the opera-         2025) and ReproNLP (Belz et al., 2023) expose
+       tor should be a calibrated choice on the pes-        prompt sensitivity and reproducibility failures re-
+       simism spectrum—weakest-link (min) at the            spectively; the LLM-as-judge survey of Gu et al.
+       conservative endpoint, arithmetic mean in the        (2024) catalogs judge fragility across dozens of re-
+       middle, max at the permissive endpoint—not           cent studies. Trust inflation gives them a unifying
+       a hidden default. Two heuristics distinguish         diagnosis.
+       serial from parallel dependencies in practice.
+       First, dimensions are serial when one di-            Limitations
+       mension’s failure undermines the meaning of
+                                                            This is a position paper without large-scale empir-
+       another: factuality undermines coherence (a
+                                                            ical validation. We anticipate three objections.
+       coherently-stated falsehood is still wrong),
+                                                               First, WLNK is too conservative: a model ex-
+       and safety undermines helpfulness (a helpful
+                                                            celling on 9 of 10 dimensions would be capped
+       suggestion to commit a crime is still unsafe).
+                                                            at its worst score. The position handles this di-
+       Instruction-following undermines the down-
+                                                            rectly via the OWA family of Section 2: min is
+       stream content quality that depends on it.
+                                                            the ρ = 1 endpoint of a continuous spectrum, not
+       Second, dimensions are parallel when they
+                                                            a unique mandate. The actual choice is which ρ
+       probe distinguishable aspects of the same ar-
+                                                            to use in which evaluation context; the position is
+       tifact whose failures are independent: lex-
+                                                            that ρ must be declared, not that ρ = 1 is univer-
+       ical fluency vs. syntactic acceptability; En-
+                                                            sally correct. For safety-critical deployments, we
+       glish performance vs. Spanish performance
+                                                            argue the conservative endpoint is the appropriate
+       on a multilingual benchmark. For paral-
+                                                            default precisely because overestimating evalua-
+       lel dimensions, probabilistic combination ap-
+                                                            tion reliability does more harm than underestimat-
+       propriately credits redundant evidence. The
+                                                            ing it.
+       conservative default for serial dependencies
+                                                               Second, validity windows create perverse in-
+       is WLNK, but the explicit point is that the
+                                                            centives: teams might game freshness by re-
+       choice must be declared; the silent arithmetic
+                                                            running benchmarks without meaningful updates.
+       mean is the abuse, not the participating oper-
+                                                            This risk exists but is mitigated by formality tiers,
+       ator.
+                                                            since refreshing an F0 crowd annotation extends
+    3. Schema versioning for evaluation outputs:            only the F0 ceiling, not overall reliability.
+       evaluation output formats should be ver-                Third, formality tiers calcify into bureaucracy:
+       sioned from day one. Our experience of 13            rigid tier assignments could discourage method-
+       revisions in five weeks suggests this is not         ological innovation. We view the tiers as defaults
+
+                                                        5
+requiring community calibration, not fixed stan-              Timnit Gebru, Jamie Morgenstern, Briana Vecchione,
+dards. Different evaluation contexts may warrant                Jennifer Wortman Vaughan, Hanna Wallach, Hal
+                                                                Daumé III, and Kate Crawford. 2021. Datasheets for
+different ceilings. The harness evidence is drawn
+                                                                datasets. Communications of the ACM, 64(12):86–
+from a single system; validation on other evalua-               92.
+tion pipelines would strengthen the claims.
+                                                              Sebastian Gehrmann, Elizabeth Clark, and Thibault
+Ethics Statement                                                Sellam. 2022. Repairing the cracked foundation: A
+                                                                survey of obstacles in evaluation practices for gener-
+Trust inflation in evaluation can lead to premature             ated text. Journal of Artificial Intelligence Research,
+                                                                73:767–835.
+deployment of systems whose weakest capabili-
+ties are masked by aggregate scores. By propos-               Sankalp Gilda and Shlok Gilda. 2026a. AI-assisted
+ing transparent epistemic metadata on evaluation                engineering should track the epistemic status and
+results, we aim to reduce the risk of deploying sys-            temporal validity of architectural decisions. arXiv
+                                                                preprint arXiv:2601.21116.
+tems that appear competent on average but fail on
+safety-critical dimensions. We do not propose re-             Sankalp Gilda and Shlok Gilda. 2026b.         Struc-
+stricting evaluation methods; we propose making                 tured abductive-deductive-inductive reasoning for
+                                                                LLMs via algebraic invariants. arXiv preprint
+their epistemic status explicit so that deployment              arXiv:2604.15727. Accepted at the ICLR 2026
+decisions are informed by honest assessments.                   Workshop on Logical Reasoning of LLMs.
+                                                              Shlok Gilda, Mirela Silva, Luiz Giovanini, and Daniela
+References                                                      Oliveira. 2021. Predicting different types of subtle
+                                                                toxicity in unhealthy online conversations. In Pro-
+Anthropic. 2025. Reasoning models don’t always                  ceedings of the International Conference on Web In-
+  say what they think. Technical report, Anthropic.             telligence and Intelligent Agent Technology.
+  Measured Claude 3.7 Sonnet at 25% faithfulness,
+  DeepSeek R1 at 39%.                                         Jiawei Gu, Xuhui Jiang, Zhichao Shi, Hexiang Tan,
+                                                                 Xuehao Zhai, Chengjin Xu, Wei Li, Yinghan Shen,
+Anya Belz, Shubham Agarwal, Anastasia Shimorina,                 Shengjie Ma, Honghao Liu, Saizhuo Wang, Kun
+  and Ehud Reiter. 2023. Non-repeatable experiments              Zhang, Yuanzhuo Wang, Wen Gao, Lionel Ni, and
+  and non-reproducible results: The reproducibility              Jian Guo. 2024. A survey on LLM-as-a-judge.
+  crisis in human evaluation in NLP. In Findings of              arXiv preprint arXiv:2411.15594.
+  the Association for Computational Linguistics: ACL
+  2023, pages 3676–3689. Association for Computa-             Eliya Habba, Ofir Arviv, Itay Itzhak, Yotam Perlitz,
+  tional Linguistics.                                            Elron Bandel, Leshem Choshen, Michal Shmueli-
+                                                                 Scheuer, and Gabriel Stanovsky. 2025. DOVE: A
+Anya Belz and Craig Thomson. 2024. HEDS 3.0:                     large-scale multi-dimensional predictions dataset to-
+  The human evaluation data sheet version 3.0. arXiv             wards meaningful LLM evaluation. In Findings of
+  preprint arXiv:2412.07940.                                     the Association for Computational Linguistics: ACL
+                                                                 2025. Association for Computational Linguistics.
+Meriem Boubdir, Edward Kim, Beyza Ermis, Sara
+ Hooker, and Marzieh Fadaee. 2023. Elo uncovered:             Alon Jacovi, Yonatan Bitton, Bernd Bohnet, Jonathan
+ Robustness and best practices in language model                Herzig, Or Honovich, Michael Tseng, Michael
+ evaluation. In Proceedings of the Third Workshop               Collins, Roee Aharoni, and Mor Geva. 2024. A
+ on Natural Language Generation, Evaluation, and                chain-of-thought is as strong as its weakest link: A
+ Metrics (GEM), pages 339–352, Singapore. Associ-               benchmark for verifiers of reasoning chains. In Pro-
+ ation for Computational Linguistics.                           ceedings of the 62nd Annual Meeting of the Asso-
+                                                                ciation for Computational Linguistics (ACL 2024),
+Didier Dubois and Henri Prade. 2025. 40 years of re-            pages 1–20. Association for Computational Linguis-
+  search in possibilistic logic – a survey. In Proceed-         tics. Independently validates WLNK principle: rea-
+  ings of the Thirty-Fourth International Joint Con-            soning chain reliability equals its weakest step.
+  ference on Artificial Intelligence (IJCAI-25), pages
+  10427–10435. Survey Track. Establishes “weakest             Q. Vera Liao and Ziang Xiao. 2023. Rethinking
+  link resolution” as fundamental principle of possi-           model evaluation as narrowing the socio-technical
+  bilistic inference.                                           gap. arXiv preprint arXiv:2306.03100.
+Benjamin Feuer, Micah Goldblum, Teresa Datta, San-            Margaret Mitchell, Simone Wu, Andrew Zaldivar,
+  jana Nambiar, Raz Besaleli, Samuel Dooley, Max               Parker Barnes, Lucy Vasserman, Ben Hutchinson,
+  Cembalest, and John P. Dickerson. 2025. Style out-           Elena Spitzer, Inioluwa Deborah Raji, and Timnit
+  weighs substance: Failure modes of LLM judges                Gebru. 2019. Model cards for model reporting.
+  in alignment benchmarking. In Proceedings of the             In Proceedings of the Conference on Fairness, Ac-
+  13th International Conference on Learning Repre-             countability, and Transparency (FAT*), pages 220–
+  sentations (ICLR).                                           229.
+
+
+                                                          6
+Colin White, Samuel Dooley, Manley Roberts, Arka
+  Pal, Ben Feuer, Siddhartha Jain, Ravid Shwartz-
+  Ziv, Neel Jain, Khalid Saifullah, Siddartha Naidu,
+  Chinmay Hegde, Yann LeCun, Tom Goldstein,
+  Willie Neiswanger, and Micah Goldblum. 2024.
+  LiveBench: A challenging, contamination-free
+  LLM benchmark. arXiv preprint arXiv:2406.19314.
+Ronald R. Yager. 1988. On ordered weighted averag-
+  ing aggregation operators in multicriteria decision
+  making. IEEE Transactions on Systems, Man, and
+  Cybernetics, 18(1):183–190.
+Qiangeng Yang, Tess Christensen, Shlok Gilda, Ju-
+  liana Fernandes, Daniela Oliveira, Ronald Wilson,
+  and Damon Woodard. 2024. Are fact-checking tools
+  helpful? an exploration of the usability of Google
+  fact check. In Proceedings of the ACM on Human-
+  Computer Interaction.
+
+
+
+
+                                                        7
+

@@ -1,0 +1,95 @@
+% =====================================================================
+%  Back cover — The Quantum Ledger
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+%  The plate beneath carries the cost curve in its lower band; the upper
+%  two thirds are clear paper for the blurb.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ink}{HTML}{17130F}
+\definecolor{verm}{HTML}{B23A26}
+\definecolor{inkdim}{HTML}{6E6459}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
+
+  % ---- title --------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=8.36in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=20}THE QUANTUM LEDGER};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.88in]current page.south west)
+    {\fontsize{21}{24}\selectfont\sffamily\bfseries What Fault Tolerance Actually Costs};
+
+  \fill[verm] ([xshift=0.62in,yshift=7.60in]current page.south west)
+         rectangle ([xshift=5.42in,yshift=7.63in]current page.south west);
+
+  % ---- the blurb ----------------------------------------------------------
+  \node[anchor=north west,inner sep=0,text=ink,align=justify,
+        text width=4.80in] at ([xshift=0.62in,yshift=7.36in]current page.south west)
+    {\fontsize{8.9}{11.6}\selectfont\sffamily
+     Two companies announced in 2026 that they had built a quantum computer
+     that corrects its own errors. One produced the number 99.9995\%, and the
+     comparison that followed was wrong --- not because either result was
+     false, but because the two numbers did not measure the same thing.
+
+     A logical qubit is a claim about a collection of physical qubits, and
+     every such claim carries a denominator: how many physical qubits it
+     consumed, at what code distance, with which decoder, measured with
+     which normalisation. This book takes the two 2026 records and the
+     overhead arithmetic, takes both from the papers, and puts them on
+     facing pages.
+
+     From the Quantinuum paper's own fitted law, a $10^{-21}$ per-operation
+     budget requires distance 37 --- and 2,053 physical qubits per logical
+     qubit, against a published record of 73. On Google's surface-code route
+     the same budget requires distance 117 and 27,377 physical qubits.
+
+     The distance-scaling law and what it assumes. The ten measures the field
+     runs together. DARPA's own test, read from DARPA's stage listings. The
+     decoder, the error model, and the assumption nobody has tested at
+     scale.};
+
+  % ---- credits -------------------------------------------------------------
+  \fill[verm] ([xshift=0.62in,yshift=4.56in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=4.58in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=4.72in]current page.south west)
+    {\fontsize{12.0}{13.6}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=3.78in]current page.south west)
+    {\fontsize{8.4}{11.2}\selectfont\sffamily
+     Tico Internet LLC\\
+     2026 First Edition\\
+     Licensed under the Apache License 2.0\\
+     DOI 10.5281/zenodo.24659436};
+\end{tikzpicture}
+\null
+\end{document}

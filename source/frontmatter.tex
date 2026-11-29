@@ -1,0 +1,276 @@
+% =====================================================================
+%  The Quantum Ledger
+%  Front matter: half-title, title page, copyright, dedication, epigraph,
+%  contents, figures, tables, preface, how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.75in}
+{\sffamily\fontsize{26}{30}\selectfont\bfseries\color{txt}\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{accent}On the arithmetic behind the 2026 logical-qubit records\par}
+\vspace{8pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{14pt}
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor.
+All rights reserved.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Subject headings: Quantum error correction; Fault-tolerant quantum computing;
+Logical qubits; Surface codes; Colour codes; Quantum low-density parity-check
+codes; Bosonic codes; Threshold theorem; Code distance; Quantum computing ---
+industrial; Quantum processors; Quantum computing -- United States -- Agencies
+and bureaus.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Licence. This work is published under the Apache
+License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0.
+The book may be copied,
+modified and redistributed, including for commercial
+purposes, provided that this
+notice and the attribution required by the licence are retained.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Source code. The sources of this book, the build
+scripts, the research ledger and
+the figures are published at \texttt{\bookRepository}.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Attribution. The quantum error correction examined in this book is standard
+quantum information theory --- the work of Shor and Steane, Calderbank and
+Shor, Aharonov, Kitaev and Preskill, Knill and Laflamme, Gottesman, Fowler
+and their successors --- together with the 2026 experimental results reported
+by Quantinuum, Google Quantum AI, the neutral-atom groups and others. This
+book reads that literature, does the arithmetic from the papers' own numbers,
+and reports what the arithmetic establishes and what it does not.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Disclaimer. The author of this book is not a quantum computing engineer and
+does not claim to be one. Where an argument depends on a specialist judgement,
+that dependence is named. Nothing here should be read as a claim of new
+physics: the threshold theorem, the stabiliser formalism and the scaling laws
+are standard, the treatment is the contribution, and the 2026 results
+reported in Part~II are cited from the papers that carry them, dated where
+they appear.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Statements
+that are likely to change --- the
+logical-qubit records, the suppression factors, the roadmaps --- are
+date-stamped where they appear. Nothing in this book should be read as a
+statement about events after that date.\par}
+\vspace{8pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+\vspace{8pt}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+For the people who read the footnotes.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.35in}
+{\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
+``Quantum error correction involves a fundamental tradeoff: greater redundancy
+allows more errors to be corrected while simultaneously increasing the
+expected number of errors.''\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+--- \emph{Quantum error correction well below the color code threshold},
+arXiv:2610.24077 (16 October 2026)\par}
+\vspace{30pt}
+{\sffamily\small\color{txtdim}
+That sentence is the ledger. The redundancy is the numerator, the expected
+number of errors is the denominator, and the second one is the part nobody
+prints.\par}
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+In October 2026 two companies announced that they had built a quantum
+computer that corrects its own errors. Both announcements were true. One
+of them produced the number $99.9995\%$, and that number went around the
+world attached to a comparison that was wrong --- a comparison between a
+per-round logical memory error on a trapped-ion processor and a per-cycle
+logical error on a superconducting one, presented as though the hundredfold
+difference between them were a fact about the machines.
+
+It was not a fact about the machines. It was a fact about the two
+numbers.
+
+This book is about what happens when you insist on the denominators. A
+logical qubit is a claim about a collection of physical qubits, and every
+claim about one comes with a bill attached: how many physical qubits it
+consumed, at what code distance, with which decoder, measured with which
+normalisation, over how many shots. The 2026 announcements carry the
+numerators. This book puts the two halves of the account on facing pages
+and does the arithmetic.
+
+\begin{quote}
+\textbf{What this book is.} It is a reading of two papers --- Quantinuum's
+colour-code result of 16 October 2026 and Google's surface-code result of
+9 December 2024, with its April 2026 correction --- taken together with
+the overhead arithmetic, the 2026 decoding literature and the roadmaps. It
+separates the seven or eight measures the field runs together, does the
+extrapolation from the papers' own numbers, states the caveats link by
+link, and then reports what would change its conclusions.
+
+\textbf{What this book is not.} It is not a tutorial in quantum computing.
+It is not a claim that any company's announcement is false. It is not a
+prediction, and it does not give a date.
+\end{quote}
+
+Three things about the method are worth stating at the front, because
+they shape everything that follows.
+
+\textbf{First, every number is taken from a primary source that was read
+in the original.} The Quantinuum paper was read from the arXiv PDF, and
+several of the figures in the early drafts of this book changed when
+that happened --- including the qubit counts, the normalisation of the
+headline figure, and the fact that the paper's headline suppression
+factor is a weighted fit rather than a ratio of two measured points. The
+Google paper was read in the same way. The surface-code thresholds are
+from Fowler and colleagues (2014) and Dennis and colleagues (2002), and
+the roadmap figures are from IBM's own published physical-qubit counts.
+Where a figure came only from a company's own announcement, the book
+says so or does not use it.
+
+\textbf{Second, the arithmetic is stated so that it can be checked.} The
+central calculation of Chapter~15 --- distance 37 and 2,053 physical
+qubits per logical qubit on the colour-code route, distance 117 and
+27,377 on the surface-code route --- is four lines of arithmetic from
+numbers two papers print in their own tables. A reader who disagrees with
+the conclusion can recompute it in a few minutes, and Chapter~17
+enumerates every assumption the calculation makes.
+
+\textbf{Third, the uncertainty is reported rather than smoothed.} The
+paper's four decoders give four different fitted suppression factors,
+and the spread is more informative than the headline one. The
+extrapolation runs five to seventeen times past the measured range, and
+the book says so at every point where the extrapolation appears.
+
+A reader who wants the physics and a reader who wants the arithmetic can
+take the book in different directions. Parts~I and~II are the measures
+and the records. Part~III is the arithmetic, and it is the part that
+changes how you read a headline. Part~IV is the industry and the
+vocabulary. Part~V is what is still open --- the decoder, the error
+model, the assumption nobody has tested at scale, and an honest answer
+to the question everybody asks.
+
+% ---- How to Use This Book ------------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{If you want the concepts.}]
+Part~I. What a logical qubit is, the three-qubit code and the syndrome,
+stabilisers and the meaning of the distance, the threshold theorem with
+its three noise models, and the ten quantities the field runs together.
+
+\item[\textbf{If you want to know what was actually announced.}]
+Part~II. The two 2026 records read from their papers, the figure that was
+mislabelled for sixteen months, the modalities and the codes, and the
+readouts side by side in comparable units.
+
+\item[\textbf{If you want the arithmetic.}]
+Part~III, and in particular Chapter~15. The cost laws, the
+distance-scaling law and what it assumes, the error budget of an
+algorithm, the extrapolation, the spread across the paper's four
+decoders, the caveats, and the roadmaps priced.
+
+\item[\textbf{If you want to read a press release properly.}]
+Part~IV. The industry map, DARPA's own test and what its criteria
+actually are, the vocabulary problem, how to read a milestone clause by
+clause, where the numbers hide in the methods sections, and ten questions
+to ask.
+
+\item[\textbf{If you want to know what is still open.}]
+Part~V.
+
+\item[\textbf{If you are in a hurry.}]
+Chapter~1 for the claim, Chapter~11 for the comparison in comparable
+units, Chapter~15 for the arithmetic, and Chapter~24 for the ten
+questions.
+
+\end{description}

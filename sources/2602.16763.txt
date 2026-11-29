@@ -1,0 +1,1772 @@
+                                         When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation
+
+
+                                                                                     Mubashara Akhtar * 1 2 Anka Reuel * 3
+                                             Prajna Soni ⋄ Sanchit Ahuja ⋄ 4 Pawan Sasanka Ammanamanchi ⋄ 5 Ruchit Rawal ⋄ 6 Vilém Zouhar ⋄ 1
+                                                                    Srishti Yadav ⋄ 7 Chenxi Whitehouse ⋄ 8 Dayeon Ki ⋄ 6
+                                             Jennifer Mickel 9 Leshem Choshen 10 Marek Šuppa 11 Jan Batzner 12 Jenny Chim 13 Jeba Sania 14
+                                             Yanan Long 15 Hossein A. Rahmani 16 Christina Knight 17 Yiyang Nan 18 Jyoutir Raj 5 Yu Fan 1 19
+                                        Shubham Singh 20 Subramanyam Sahoo 21 Eliya Habba 22 Usman Gohar 23 Siddhesh Pawar 7 Robert Scholz 24
+                                                                          Arjun Subramonian 5 Jingwei Ni 1
+                                             Mykel J. Kochenderfer † 3 Sanmi Koyejo † 3 Mrinmaya Sachan † 1 2 Stella Biderman † 9 Zeerak Talat † 25
+                                                                             Avijit Ghosh † 26 Irene Solaiman † 26
+                                                                                     * Lead authors ⋄ Top contributors † Advisors
+                                             This project was completed as part of the Evaluating Evaluations (EvalEval) Coalition:        https://evalevalai.com/
+arXiv:2602.16763v4 [cs.AI] 6 Aug 2026
+
+
+
+
+                                                                   Abstract                                        1. Introduction
+                                             Artificial intelligence benchmarks are an impor-                      Artificial Intelligence (AI) benchmarks play a central role in
+                                             tant mechanism to measure model progress and                          measuring model progress, guiding deployment decisions,
+                                             guide deployment decisions. However, bench-                           and informing policy and regulation (Hardy et al., 2025;
+                                             marks quickly “saturate”, making it difficult to dif-                 2024; Alzahrani et al., 2024; Union, 2024). Their value
+                                             ferentiate models and diminishing their long-term                     depends on their ability to distinguish between models. Yet
+                                             value. In this study, we define benchmark satu-                       many widely used benchmarks (e.g., HumanEval (Chen,
+                                             ration and analyze it across 60 language model                        2021)) have rapidly “saturated” (Maslej et al., 2024), with
+                                             benchmarks using 14 properties that relate to satu-                   top-performing systems achieving near-identical scores.
+                                             ration. We find that nearly half of our benchmarks                    When performance converges within a narrow range, bench-
+                                             exhibit saturation, with rates increasing with age.                   marks lose discriminative power and provide limited guid-
+                                             Further, we find that resilience to saturation is im-                 ance for model comparison or selection (Ott et al., 2022;
+                                             pacted by expert-curation, not by public test data.                   Chen et al., 2025). Similar dynamics have been observed in
+                                             Our results suggest that design choices can extend                    other domains–for example, ImageNet (Deng et al., 2009)
+                                             benchmark longevity and inform more durable                           exhibits near-ceiling performance for most new models.2
+                                             evaluation approaches.1
+                                                                                                                   Despite its importance, benchmark saturation has received
+                                            1
+                                              ETH Zurich 2 ETH AI Center 3 Stanford University                     limited systematic study. Prior work often notes perfor-
+                                        4
+                                          Northeastern University 5 Independent Researcher 6 University of         mance plateaus, increased robustness (Ashury-Tahan et al.,
+                                        Maryland 7 University of Copenhagen 8 University of Cambridge              2026a) or introduces new benchmarks in response (Wang
+                                        9
+                                          Eleuther AI 10 IBM Research, MIT-IBM Watson AI lab, MIT
+                                        11
+                                           Comenius University in Bratislava / Cisco 12 Weizenbaum Insti-          et al., 2024b; Jimenez et al., 2024), but rarely analyzes
+                                        tute, Munich Center for Machine Learning, TUM 13 Queen Mary                the mechanisms driving saturation. It remains unclear why
+                                        University of London 14 Harvard University 15 StickFlux Labs 16 AI         some benchmarks saturate quickly while others retain dis-
+                                        Center, University College London 17 Scale AI Security and Policy          criminative power, and there is no agreed-upon operational
+                                        Research Lab 18 Cohere 19 University of Hong Kong 20 University of         definition–whether saturation reflects near-human perfor-
+                                        Illinois Chicago 21 Berkeley AI Safety Initiative 22 The Hebrew Uni-
+                                        versity of Jerusalem 23 Iowa State University 24 Max Planck School         mance, fixed ceilings, or the loss of statistical separability
+                                        of Cognition 25 University of Edinburgh 26 Hugging Face. Corre-            among state-of-the-art models. We address these gaps by
+                                        spondence to: Mubashara Akhtar <mubashara.akhtar@ai.ethz.ch>,              defining saturation as the loss of reliable discriminative
+                                        Anka Reuel <anka@cs.stanford.edu>.                                         power among top-performing models and operationalizing
+                                        Proceedings of the 43 rd International Conference on Machine                  2
+                                                                                                                        We want to emphasize that saturation of benchmarks is not
+                                        Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026               always negative–if the benchmark was valid (Salaudeen et al.,
+                                        by the author(s).                                                          2025), saturation means that a task can be considered “solved”.
+                                            1
+                                              Data and code are available in the Github repository.
+
+                                                                                                               1
+                                                 When AI Benchmarks Plateau
+
+it through an uncertainty-aware saturation index derived              Human performance ceiling. Unlike definitions based
+from leaderboard data. Using this framework, we analyze               on reaching human-level performance (Gupta et al., 2025),
+60 widely used text-based LLM benchmarks across domains               our definition does not rely on human baselines, which are
+and evaluation settings, annotated along dimensions such as           often impossible to comprehensively obtain, unavailable,
+task design, linguistic scope, data construction, and accessi-        or inconsistently measured (Wei et al., 2025). Moreover,
+bility to study factors associated with saturation.                   human-level performance does not imply saturation, as mod-
+                                                                      els may still be statistically distinguishable even after reach-
+This paper makes the following contributions:
+                                                                      ing human-level scores, allowing the benchmark to retain
+   • We define benchmark saturation as the loss of reliable           discriminative power. Previous analyses describe saturation
+     discriminative power among state-of-the-art models               patterns descriptively (Ott et al., 2022) or emphasize lifecy-
+     and introduce a reproducible, uncertainty-aware satu-            cle management (Hardy et al., 2024), but do not provide a
+     ration index derived from leaderboard data.                      quantitative criterion to determine saturation.
+   • We identify which benchmark properties are systemati-
+                                                                      Saturation vs. stagnation. We therefore formalize satu-
+     cally associated with saturation based on an analysis
+                                                                      ration as a measurable property derived from leaderboard
+     of 60 benchmarks. We find that commonly assumed
+                                                                      uncertainty. We further distinguish stagnation from satu-
+     safeguards, such as private test sets or closed-ended for-
+                                                                      ration: stagnation refers to statistical indistinguishability
+     mats, have limited impact on saturation, while bench-
+                                                                      among top models, whereas saturation additionally requires
+     mark age and scale strongly predict it.
+                                                                      that performance is near the empirical ceiling. In practice,
+   • We derive practical recommendations for benchmark                limited noise estimates blur the distinction between the two.
+     design and lifecycle management, including monitor-
+     ing practices, uncertainty reporting, and criteria for            Definition: Benchmark Saturation
+     benchmark retirement or revision.                                 A benchmark is saturated if the evaluated models cannot be
+                                                                       reliably distinguished by their performance scores and any
+The remaining paper is organized as follows: Section 2 for-            further improvements are not statistically distinguishable
+malizes benchmark saturation and introduces our saturation             under the evaluation protocol.
+index; Section 3 outlines benchmark collection and annota-             Formally, saturation is characterized by:
+                                                                       (1) statistically alike performance among different top-
+tion; Section 4 presents the empirical analyses; Section 5
+                                                                       performing models
+discusses implications and actionable recommendations;                 (2) top-performing models are approaching the benchmark’s
+Section 6 concludes with limitations and future directions.            empirically inferred ceiling.
+
+Conflict of Interest Disclosure This work was conducted               If only condition (1) holds, we refer to the benchmark as
+as part of a research coalition, some of whose members                being stagnated rather than saturated. In this case, observed
+(including coauthors) have contributed to models or reported          indistinguishability may arise from model-level limitations,
+evaluations analyzed in this study. All artifacts were subject        evaluation noise, insufficient benchmark sensitivity, or arti-
+to the same inclusion and annotation procedure, regardless            facts in the benchmark itself (e.g., spurious correlations or
+of author involvement.                                                repetitive patterns) and may be overcome by future architec-
+                                                                      tural, training, or evaluation advances. It is often difficult
+                                                                      to clearly distinguish stagnation from saturation, as reliable
+2. Conceptualizing Benchmark Saturation                               estimates of evaluation noise and benchmark ceilings are
+In this section, we formally define benchmark saturation, in-         rarely available.
+troduce our uncertainty-aware saturation index, and analyze           Our operationalization should satisfy four desiderata:
+its robustness to key parameter choices.
+                                                                        1. Model-relative: Defined with respect to top-
+2.1. Definition and Scope                                                  performing models at a given time.
+
+We define benchmark saturation as the loss of reliable dis-             2. Metric-agnostic: Applicable across common metrics
+criminative power among top-performing models under                        (accuracy, F1, BLEU).
+comparison. A benchmark is saturated when top-performing                3. Data-driven: Avoids reliance on externally curated
+models cannot be statistically distinguished and perfor-                   performance ceilings.
+mance approaches the empirically observed ceiling of the                4. Reproducible: Produces identical decisions given the
+benchmark. This notion corresponds to what prior work                      same leaderboard snapshot.
+informally describes as performance saturation–a plateau
+where inter-model differences become negligible (Justen,              To formalize this notion, we consider the performance of
+2025; Wang et al., 2024b; Ott et al., 2022).                          a set of top-performing models on each benchmark. For
+
+                                                                  2
+                                                 When AI Benchmarks Plateau
+
+a given benchmark, let s1 ≥ · · · ≥ sk denote the scores              expected variability in leaderboard scores introduced by fi-
+of the top k models (default k = 5). We introduce k as                nite test set size and metric estimation noise. We define this
+a general parameter to avoid fixing the number of models              uncertainty through the standard error of model scores and
+considered, and to flexibly define the set of top-performing          their differences, and treat performance differences within
+models used to assess saturation. In our analysis, we fix             this range as statistically indistinguishable.
+k = 5 to ensure comparability across benchmarks. This
+choice reflects a practical trade-off: smaller values of k can        Score compression. To quantify to which degree perfor-
+lead to unstable estimates, while larger values risk mixing           mance scores at the top of the leaderboard are collapsing,
+frontier models with older or less relevant ones, particularly        we compute the normalized score range
+given incomplete leaderboard coverage. Empirically, most
+benchmarks in our dataset report on approximately 5–7                                                   s1 − sk
+                                                                                            Rnorm =             .                    (3)
+recent, highly capable models, making k = 5 a reasonable                                                 SE∆
+and consistent choice.
+                                                                      Rnorm can be interpreted as a signal-to-noise ratio, compar-
+2.2. Uncertainty-Aware Saturation Measurement                         ing observed top-model score spread to expected evaluation
+                                                                      uncertainty. Lower Rnorm indicates greater saturation, with
+Performance-based evaluation. For accuracy-like met-                  top-model differences falling within expected evaluation
+rics that are averages over a fixed test set of size n, we            uncertainty and showing limited discrimination.3
+approximate the standard error of a model score s as
+                           s                                          Empirical approximation of the noise ceiling. Rather
+                              s(1 − s)                                than assuming a fixed or externally defined noise ceiling,
+                   SE(s) ≈             .                (1)
+                                 neff                                 we treat the highest observed model performance (s1 ) as an
+                                                                      empirical proxy for the ceiling. Saturation is therefore as-
+    where neff = nα ,       α ∈ [0, 1], default α = 0.5,              sessed relative to the distribution of observed model scores,
+                                                                      rather than with respect to an absolute performance target
+Note that accuracy-like metrics, metrics computed as av-              such as perfect accuracy (i.e., accuracy of 100%).
+erages over a fixed set of test samples with bounded per-
+sample contributions (e.g., accuracy, F1, BLEU) are broadly           Strong clustering of top models at a low performance level
+used. In such metrics, uncertainty can be approximated                should not be interpreted as the task being solved. Instead,
+from finite-sample variability. For other metric types (e.g.,         such clustering indicates model-level saturation: the bench-
+Pass@k), the same framework is applicable but requires a              mark may no longer effectively distinguish between con-
+benchmark-specific uncertainty estimate, such as bootstrap            temporary state-of-the-art models. However, as observed
+intervals or repeated-evaluation variance.                            in prior benchmarks, this form of saturation reflects stagna-
+                                                                      tion and does not preclude the benchmark from regaining
+The effective test set size neff = nα down weights the nomi-          discriminative power following paradigm shifts (e.g., in-
+nal test set size n to avoid an overly strong dependence of the       troduction of reasoning-centric or tool-augmented models)
+saturation calculation on test set size. In our dataset, bench-       (Cobbe et al., 2021; Lewkowycz et al., 2022).
+mark sizes vary substantially, ranging from a few dozen to
+several hundred thousand test samples, with a highly skewed           Saturation index. To capture saturation as a graded phe-
+distribution due to a small number of very large benchmarks.          nomenon, we combine the above signals into a continuous
+Using the raw test set size n would therefore cause the un-           saturation index Sindex ∈ [0, 1], which increases as top mod-
+certainty term to be dominated by these outliers, leading to          els become statistically indistinguishable. Benchmarks with
+disproportionately small standard errors and artificially low         higher values of Sindex show stronger saturation evidence.
+saturation estimates for large benchmarks.                            We define the saturation index as
+Thus, the standard error of the difference between the top                                              2
+model and k-th model is then                                                             Sindex = exp(−Rnorm ),                      (4)
+                  s
+                     s1 (1 − s1 ) sk (1 − sk )                        which assigns high values when the performance differences
+          SE∆ ≈                   +            .        (2)           are small relative to the evaluation uncertainty. High values
+                         neff           neff
+                                                                      of Sindex indicate benchmarks where top-performing mod-
+Let ∆ = s1 − sk . We consider the top models to be sta-               els are tightly clustered within evaluation noise, reflecting
+tistically similar in performance if ∆ ≤ z · SE∆ , where              reduced discriminative power.
+z is a standard normal quantile (e.g., z = 1.96 for a 95%                3
+                                                                          In rare cases with near-zero uncertainty (e.g., deterministic
+confidence level). This criterion considers both dataset size         near-perfect scores), we add a small ϵ-stabilization in the denomi-
+and evaluation noise. Evaluation uncertainty refers to the            nator to avoid numerical instability.
+
+                                                                  3
+                                                    When AI Benchmarks Plateau
+
+Setting comparison       Spearman correlation Same bin (%)                Evaluation reports from major model developers. We ex-
+(k = 3) vs (k = 5)                 0.92                 48.3              tracted benchmarks appearing in evaluation sections of of-
+(α = 0.5) vs (α = 0)               0.88                 23.3              ficial reports (such as model cards or technical reports) re-
+(α = 0.5) vs (α = 1)               0.92                 18.3              leased between Jan 2022 and Nov 2025 by major developers,
+                                                                          including OpenAI, Anthropic, Google, Meta, and Alibaba,
+Table 1. Sensitivity analysis of saturation index with respect to k       to reflect real-world evaluation practices and downstream
+and α. We report Spearman rank correlation and the percentage of
+benchmarks assigned to the same saturation bin.                           adoption. In total, we reviewed 61 documents and identified
+                                                                          190 benchmarks used in at least one report. 2. Highly-cited
+                                                                          benchmark papers. We additionally collected widely cited
+For interpretability, we bucket benchmarks into five bins:
+                                                                          benchmarks via the Semantic Scholar API using keyword-
+very low (< 0.01), low ([0.01, 0.3)), moderate ([0.3, 0.7)),
+                                                                          based search (details in Appendix C).
+high ([0.7, 0.9)), and very high saturation (≥ 0.9). Notably,
+high saturation may also occur at lower absolute perfor-
+mance levels, reflecting model-level saturation rather than               (2) Criteria-based filtering. We filtered benchmarks to
+task-level completion. These bins are interpretable, empir-               ensure suitability for analysis using the following criteria:
+ically motivated ranges over a continuous score, intended                 1. Public documentation: Benchmark documentation (e.g.,
+to summarize broad saturation regimes rather than define                  paper, technical report, or website) must be publicly avail-
+strict thresholds. They reflect the spread of Sindex observed             able. 2. Sustained usage: Benchmarks extracted from
+across benchmarks while preserving the index’s continuity.                developer reports must appear in at least five distinct reports
+                                                                          to ensure broader relevance. 3. Clear evaluation protocol:
+2.3. Sensitivity to Parameter Selection                                   Benchmarks with ambiguous scoring, inconsistent splits, or
+                                                                          unclear evaluation procedures were excluded. 4. Text-only
+We conduct a sensitivity analysis with varying k ∈ 3, 5 and               scope: We restricted our analysis to text-based benchmarks,
+α ∈ 0, 0.5, 1 values. Across these settings, the resulting sat-           excluding multimodal datasets to isolate language-related
+uration indices remain highly correlated, indicating that the             saturation effects. 5. Available leaderboard data: We in-
+relative ranking of benchmarks is preserved. Table 1 gives                cluded only benchmarks with sufficiently up-to-date leader-
+an overview of correlation and the fraction of benchmarks                 board data and multiple evaluated models, otherwise they
+that remain in the same bins. While we observe variation in               were excluded (e.g., BIG-Bench (Srivastava et al., 2023)).
+bin assignments, most changes occur between neighbouring
+bins rather than large shifts, which suggests that the under-             (3) Hypothesis-driven refinement. We initially develop
+lying signal is stable even when scores vary. We further                  a set of hypotheses for potential causes of benchmark sat-
+observe that a smaller k-value (e.g., k = 3) increases vari-              uration (see Section 3 and Section B). To ensure adequate
+ance due to limited model coverage, while larger k risks                  sample sizes across hypotheses, we supplemented the fil-
+mixing frontier and non-frontier models given incomplete,                 tered set with benchmarks filling gaps along key dimen-
+static leaderboard data. Similarly, α = 1 leads to strong                 sions (e.g., multilingual, templated, open-ended). We con-
+dependence on test set size, whereas α = 0 ignores evalua-                ducted targeted Google Scholar searches using terms such as
+tion uncertainty. The choice α = 0.5 is a balanced trade-off,             AI benchmark, leaderboard, evaluation, and
+moderating dataset size effects while preserving uncertainty              dataset, combined with hypothesis-specific keywords
+awareness. Overall, absolute saturation values may shift                  (e.g., multilingual, open-ended generation).
+slightly, but benchmark ordering remains stable.
+                                                                          After filtering and refinement, the final dataset consists of
+                                                                          60 benchmarks. See Table 3 for the full list.
+3. Methodology
+To study benchmark saturation, we combine structured                      (4) Annotation protocol. To test the hypotheses in Sec-
+benchmark annotations with leaderboard-based analysis.                    tion 3, we annotated benchmarks according to the schema in
+                                                                          Table 4. Annotations capture: (i) temporality (e.g., release
+3.1. Benchmark Collection and Annotation                                  date), (ii) saturation metrics (e.g., top-5 model scores), (iii)
+                                                                          data quality indicators, (iv) task structure (e.g., input/output
+(1) Initial benchmark selection. We used a three-stage,
+                                                                          format), and (v) dataset properties (e.g., curation strategy).
+criteria-driven process to construct a representative bench-
+                                                                          Annotations were collected through a structured protocol
+mark set, focusing on benchmarks that (i) are actively used
+                                                                          involving 23 researchers with expertise in dataset curation
+in contemporary LLM evaluation, (ii) provide sufficient lon-
+                                                                          and evaluation. Each benchmark was independently anno-
+gitudinal data, and (iii) vary along dimensions relevant to
+                                                                          tated and secondarily reviewed using a predefined schema,
+our hypotheses.
+                                                                          followed by a final cross-benchmark consistency audit to
+We compiled candidate benchmarks from two sources: 1.                     resolve remaining ambiguities.
+
+                                                                      4
+                                                  When AI Benchmarks Plateau
+
+        Hypothesis    Statement
+        H1            Public benchmarks saturate faster than private benchmarks with held-out test sets.
+        H2            English-only benchmarks saturate faster than multilingual or mixed-language benchmarks.
+        H3            Human-authored benchmarks are more resistant to performance saturation than synthetic or hybrid ones.
+        H4            Benchmarks that use a closed-ended response format (e.g., multiple-choice, true/false) tend to saturate
+                      faster than those requiring open-ended generation.
+        H5            Benchmarks that are older and more widely adopted saturate faster than newer or less-used benchmarks.
+        H6            Non-templated benchmarks are more resistant to performance saturation than templated benchmarks.
+                                   Table 2. Hypotheses on factors driving benchmark saturation.
+
+
+
+
+              Figure 1. Overview of saturation scores across all studied benchmarks, ranked by their saturation levels.
+
+Final benchmark set. Our benchmark selection spans                   saturation and differs across several benchmark categories,
+a broad range of evaluation settings, including knowledge            age is an important confounding factor in cross-benchmark
+and reasoning tasks, multilingual, coding, long-context and          comparisons. We therefore distinguish age-balanced com-
+factuality benchmarks, and recent agentic tasks. The bench-          parisons (H1 , H5 , H6 ), where groups have similar maturity,
+marks vary substantially in age (between 1 and 114 months),          from age-confounded comparisons (H2 –H4 ) (Figure 2).
+scale (from a few to hundreds of thousands of test samples),
+accessibility, output format, and construction style. Overall,       Overall saturation patterns. Saturation is widespread.
+the set includes 56 public and 4 private benchmarks, 44              Of the 60 benchmarks analyzed, 29 exhibit high or very
+English-only and 16 multilingual benchmarks, 28 closed-              high saturation (Sindex ≥ 0.7), out of which 14 fall into the
+ended and 31 open-ended benchmarks, and 14 templated                 very high category (Sindex ≥ 0.9). These benchmarks show
+versus 46 non-templated benchmarks (Figure 1).                       strong compression among top-performing models, indi-
+                                                                     cating limited discriminative power at the frontier. Across
+4. Empirical Analysis of Benchmark                                   benchmarks, larger test sets are associated with lower satu-
+                                                                     ration indices. Benchmarks with more test items show less
+   Saturation
+                                                                     score compression among top models, consistent with lower
+We analyze saturation patterns across 60 text-based LLM              evaluation uncertainty and higher resolution. This relation-
+benchmarks spanning domains, task formats, and evaluation            ship persists in joint regression (Section 4.2), suggesting
+settings. Using our saturation index (Section 2), we examine         that measurement scale impacts discriminative power.
+(i) saturation prevalence, (ii) temporal and exposure effects,
+and (iii) differences across benchmark properties.                   Temporal and exposure effects. Figure 3 shows that the
+                                                                     average saturation index increases with benchmark age. The
+4.1. Hypotheses-specific Analysis                                    proportion of saturated benchmarks rises from 42.9% for
+                                                                     benchmarks released within the past 24 months to 54.5%
+We evaluate five hypotheses regarding potential drivers of           for those older than 60 months, with corresponding mean
+saturation, grouped by accessibility (H1 ), linguistic scope         Sindex values of 0.51, 0.52, and 0.60 across age bins. While
+(H2 ), data construction and quality (H3 ), task design (H4 ),       the trend is modest and not statistically significant at con-
+popularity (H5 ), and template (H6 ); see App. B for details.        ventional thresholds, it is directionally consistent: older
+Since benchmark age is itself positively associated with             benchmarks exhibit greater top-score compression. We eval-
+
+                                                                 5
+                                                                                         When AI Benchmarks Plateau
+
+                                              Group A: Age-Balanced Distributions                                                                        Group B: Temporal Dynamics
+                                               (Box Plots show index distribution)                                                                  (Scatter Plots show Age vs Saturation)
+                                       H1: Test Set Access                H1 Saturation Distribution                                         H2: Language Coverage                                    H2 Saturation vs. Benchmark Age
+                           0.7                                     1.0                                                       0.7                                                            1.0
+
+                           0.6                                     0.8                                                       0.6                                                            0.8
+                           0.5                                                                                               0.5
+         Saturation Rate
+
+
+
+
+                                                                                                           Saturation Rate
+                                                                   0.6                                                                                                                      0.6
+                           0.4                                                                                               0.4
+                           0.3                                     0.4                                                       0.3                                                            0.4
+                           0.2                                                                                               0.2
+                                                                   0.2                                                                                                                      0.2
+                           0.1                                                                                               0.1
+                                                                   0.0                                                                                                                      0.0
+                           0.0                                                                                               0.0
+                                     Public             Private              Public             Private                                   English-Only                Multilingual                0       20    40         60       80   100
+                                    (N=56)              (N=4)               (N=56)              (N=4)                                       (N=44)                     (N=16)                                        Age (Months)
+
+
+                                        H5: Output Format                 H5 Saturation Distribution                                        H3: Synthetic vs. Human                                   H3 Saturation vs. Benchmark Age
+                           0.7                                     1.0                                                       0.7                                                            1.0
+
+                           0.6                                     0.8                                                       0.6                                                            0.8
+                           0.5                                                                                               0.5
+         Saturation Rate
+
+
+
+
+                                                                                                           Saturation Rate
+                                                                   0.6                                                                                                                      0.6
+                           0.4                                                                                               0.4
+                           0.3                                     0.4                                                       0.3                                                            0.4
+                           0.2                                                                                               0.2
+                                                                   0.2                                                                                                                      0.2
+                           0.1                                                                                               0.1
+                                                                   0.0                                                                                                                      0.0
+                           0.0                                                                                               0.0
+                                 Closed-Ended         Open-Ended         Closed-Ended         Open-Ended                                      man      Auto                n          tic         0       20    40         60       80   100
+                                    (N=28)              (N=31)              (N=28)              (N=31)                                  rt Hu     an +13)              Huma y Synth)e                                Age (Months)
+                                                                                                                                   Expe(N=24) Hum(N               rced
+                                                                                                                                                    =         dsou 18) Full (N=5
+                                                                                                                                                          Crow (N=
+
+                                     H6: Template Diversity               H6 Saturation Distribution                                              H4: Data Quality                                    H4 Saturation vs. Benchmark Age
+                           0.7                                     1.0                                                       0.7                                                            1.0
+
+                           0.6                                     0.8                                                       0.6                                                            0.8
+                           0.5                                                                                               0.5
+         Saturation Rate
+
+
+
+
+                                                                                                           Saturation Rate
+
+                                                                   0.6                                                                                                                      0.6
+                           0.4                                                                                               0.4
+                           0.3                                     0.4                                                       0.3                                                            0.4
+                           0.2                                                                                               0.2
+                                                                   0.2                                                                                                                      0.2
+                           0.1                                                                                               0.1
+                                                                   0.0                                                                                                                      0.0
+                           0.0                                                                                               0.0
+                                 Non-Templated        Templated          Non-Templated        Templated                                 No Known Issues            Documented Issues              0       20    40         60       80   100
+                                    (N=46)              (N=14)              (N=46)              (N=14)                                      (N=20)                      (N=40)                                       Age (Months)
+
+
+Figure 2. Analysis of benchmark saturation (N = 60). The figure is organized into two groups: Group A (Left) focuses on
+age-balanced categories (H1 , H5 , H6 ), while Group B (Right) examines temporal dynamics (H2 , H3 , H4 ), revealing that performance
+gaps in these categories are often driven by benchmark maturity. For each hypothesis, the first column of the group displays raw saturation
+rates. In the scatter plots, point colors correspond to the categories defined in the adjacent bar plots (legends omitted for brevity); ×
+denotes saturated and ◦ denotes non-saturated benchmarks.
+
+
+uate benchmark adoption using citation counts and inclusion                                                                   Benchmark composition and construction. English-
+in industry model release reports. Raw correlations show                                                                      only benchmarks (N = 44) show higher raw saturation
+that benchmarks with higher citation counts tend to have                                                                      rates than multilingual ones (N = 16). However, bench-
+higher mean saturation indices (Figure 4). However, after                                                                     mark age is a clear cofounding factor for H2 : multilingual
+controlling for benchmark age, citation counts are not sig-                                                                   benchmarks in our dataset are substantially younger on aver-
+nificantly associated with saturation (ρ = 0.22, p = 0.12).                                                                   age (32.9 vs. 48.9 months). This indicates that the apparent
+Citation growth rates (ρ = 0.13, p = 0.37) and frequency                                                                      robustness of multilingual benchmarks is largely explained
+of appearance in technical reports (ρ = 0.05, p = 0.73) like-                                                                 by their young age rather than intrinsic resistance to satura-
+wise show no significant association. These results suggest                                                                   tion. Accordingly, we do not find support for H2 . We fur-
+that maturity and cumulative exposure over time, rather than                                                                  ther examine whether benchmark design choices influence
+adoption metrics alone, better explain saturation patterns.                                                                   saturation, specifically whether expert- or human-curated
+                                                                                                                              benchmarks are more robust than crowdsourced or syn-
+                                                                                                                              thetic ones (H3 ), and whether non-templated benchmarks
+Accessibility and task design. Public (N = 56) and pri-                                                                       are more resistant than templated benchmarks (H6 ). Our
+vate (N = 4) benchmarks exhibit similar saturation distribu-                                                                  analysis shows that curation categories differ significantly
+tions. We find no statistically meaningful difference in Sindex                                                               in age (p = 0.0017). Crowdsourced benchmarks are older
+between the two groups. Hiding test data does not appear                                                                      on average and exhibit higher saturation rates in raw com-
+to prevent saturation once benchmarks are widely adopted,                                                                     parisons. Expert-curated benchmarks show lower saturation
+rejecting hypothesis H1 . Output format is age-balanced                                                                       at comparable ages, and several of these benchmarks (e.g.,
+(p = 0.40). We observe no meaningful difference between                                                                       ARC-AGI, BIG-Bench Hard) remain unsaturated despite
+closed-ended (N = 28) and open-ended (N = 31) bench-                                                                          prolonged exposure. Furthermore, templated benchmarks
+marks, suggesting that generation-based evaluation does not                                                                   (N = 14) do not differ significantly from non-templated
+systematically preserve longer discriminative power.                                                                          ones (N = 46) in saturation behaviour (p = 0.10). Lit-
+
+                                                                                                           6
+                                                                                                    When AI Benchmarks Plateau
+
+                         1.0                                                                                          4.2. Joint Analysis of Saturation Factors
+                         0.8                                                                                          To quantify which benchmark properties jointly explain
+                                                                                                                      variation in saturation, we fit a Bayesian regression model
+ Mean Saturation Index
+
+
+
+
+                         0.6
+                                                                                                                      predicting Sindex from benchmark age, test set size, adoption
+                         0.4
+                                                                                                                      proxies, accessibility, output format, templating, language
+                                                                                                                      coverage, curation strategy, and documented quality issues.
+                                                                                                                                                    2
+                         0.2                                                                                          The fitted model achieves RBayes   = 0.884 ± 0.012.
+
+                         0.0                                                                                          Across specifications, benchmark age and test set size show
+                                        14]                 7]                      9]                       ]
+                                                                                                      (1,=1185)
+                                                                                                                      the most consistent effects. Adoption metrics contribute
+                                 (77N,=115)          (39,=715)               (18,=315)
+                                   (                  (N                      (N                       (N             modestly but are not robust once age is included. In con-
+                                                 Time since benchmark release (in months)
+                                                                                                                      trast, accessibility (public vs. private), output format, and
+Figure 3. Mean saturation index grouped by binned time since                                                          templating do not exhibit reliable associations with satura-
+benchmark release (in months). Older benchmarks exhibit higher                                                        tion. Overall, the results indicate that saturation is more
+average saturation, reflecting increasing performance compression
+among state-of-the-art models as benchmarks age. Error bars                                                           strongly associated with maturity and measurement scale
+denote one standard deviation within each bin.                                                                        than with commonly assumed design safeguards.4
+
+                         1.0                                                                                          5. Synthesis and Implications
+                         0.8                                                                                          Our empirical analysis reveals a consistent pattern: bench-
+                                                                                                                      mark saturation is primarily driven by structural exposure
+ Mean Saturation Index
+
+
+
+
+                         0.6
+                                                                                                                      dynamics and measurement resolution limits, rather than by
+                         0.4
+                                                                                                                      isolated design choices. While contamination, overfitting,
+                                                                                                                      and ceiling effects have been discussed independently in
+                         0.2                                                                                          prior work (McCoy et al., 2019; Murahari et al., 2024; Scha-
+                                                                                                                      effer, 2023), our results clarify which factors systematically
+                         0.0
+                                            4]                 ]
+                                                                                                                      correlate with saturation across benchmarks.
+                                      , 906               2300                               912]            8]
+                                                                                                     (7, 2=214)
+                               (230(N0=13)         (91(2N,=13)                       (22(N8,=13)      (N
+                                                                   Paper Citations
+                                                                                                                      5.1. Saturation as a Structural Phenomenon
+Figure 4. Mean saturation index grouped by binned benchmark                                                           Our empirical results indicate that benchmark saturation
+citation counts. Benchmarks with higher citation counts exhibit
+higher saturation rates, suggesting that benchmark adoption and                                                       is primarily a structural consequence of exposure dynam-
+exposure are associated with reduced discriminative power over                                                        ics and measurement resolution, rather than isolated design
+time. Error bars denote one standard deviation within each bin.                                                       flaws. Two variables emerge as the most consistent predic-
+                                                                                                                      tors: benchmark age and test set scale.
+eral diversity alone does not appear to determine longevity.
+Fully synthetic benchmarks currently exhibit low saturation
+but are also relatively recent, limiting causal interpretation.                                                       Age and exposure-driven compression. Older bench-
+These results suggest that expert-driven and adversarial de-                                                          marks exhibit higher saturation indices, even after control-
+sign may improve robustness to saturation, though age re-                                                             ling for adoption metrics such as citation counts or inclusion
+mains a cofounding factor.                                                                                            in technical reports. Once age is accounted for, these popu-
+                                                                                                                      larity proxies no longer show associations with saturation,
+Benchmarks with documented quality issues (N = 40) ex-                                                                suggesting that cumulative exposure, not popularity alone,
+hibit higher saturation rates than those without (N = 20),                                                            drives convergence. Repeated optimization against a sta-
+but they are also significantly older on average (51.5 vs. 30.9                                                       ble evaluation target progressively compresses performance
+months; p = 0.01). In our annotations, documented quality                                                             differences among frontier models. Our results are consis-
+issues include evidence of contamination, train-test over-                                                            tent with this interpretation, since older benchmarks exhibit
+lap, noisy or low-quality examples, mislabeling or answer                                                             higher saturation, although our analysis does not directly
+errors, documented demographic or linguistic imbalances,                                                              identify the causal mechanism. Similar plateau dynamics
+and other benchmark-specific problems such as unstable                                                                have been discussed qualitatively in prior work (Ott et al.,
+evaluation setups, ambiguity, or missing context. The as-                                                             2022). This exposure effect is consistent with known risks
+sociation is consistent with multiple explanations: artifact                                                          of familiarity and memorization. Publicly accessible bench-
+exploitation, improved construction practices over time, or                                                           marks increase the possibility that evaluation data, or close
+increased scrutiny of older benchmarks. Observationally,
+                                                                                                                         4
+we find correlation but cannot isolate directionality.                                                                       See Section F in the appendix for further details.
+
+                                                                                                                  7
+                                                  When AI Benchmarks Plateau
+
+variants, appear in training corpora (see H1 and Section 4.1),         not prevent compression once distributional characteristics
+as well as findings in the literature (Zhou et al., 2023b; Bal-        become widely known. Direct fine-tuning on evaluation
+loccu et al., 2024). However, in our analysis, private test sets       data can trivially inflate scores (Schaeffer, 2023), but our
+do not systematically reduce saturation once benchmark age             results suggest that even without explicit leakage, prolonged
+is considered, suggesting that privacy alone is not sufficient.        exposure drives convergence.
+Even without explicit leakage or contamination, our finding
+that older benchmarks exhibit higher saturation supports the           Open-ended output formats. Benchmark creators should
+broader mechanism that repeated exposure to fixed evalua-              not assume that switching from multiple-choice to open-
+tion formats encourages benchmark-specific optimization,               ended generation alone will meaningfully extend bench-
+narrowing observable performance gaps over time.                       mark usefulness over time. In evaluating hypothesis H4,
+                                                                       we observe no meaningful difference in saturation distribu-
+Test set scale and measurement resolution limits. In                   tions between closed-ended (N=28) and open-ended (N=31)
+our empirical analysis (Section 4), larger evaluation sets             benchmarks. The output format comparison is age-balanced
+are consistently associated with lower saturation indices.             (p=0.40). Although multiple-choice benchmarks may en-
+This suggests that discriminative power depends critically             able overfitting strategies (Chandak et al., 2025), and models
+on statistical resolution. When evaluation uncertainty ex-             can exploit superficial cues (McCoy et al., 2019; Pacchiardi
+ceeds true performance gaps, top models become statisti-               et al., 2024), format alone does not determine longevity.
+cally indistinguishable even if substantive differences re-            Compression seems to occur in both settings.
+main. Smaller test sets accelerate this effect, as variance
+dominates observed score differences. Moreover, reliance               Template diversity and multilinguality. Benchmark cre-
+on coarse aggregate metrics (e.g., single accuracy scores)             ators should prioritize refresh mechanisms, substantive dif-
+can mask residual behavioral variation across subskills or in-         ficulty and measurement resolution over surface-level diver-
+put types (Murahari et al., 2024; Saxon et al., 2024). Taken           sity features such as templating or multilingual scope alone.
+together with our finding that older benchmarks tend to be             In evaluating hypothesis H6, we find that templated bench-
+more saturated, these results suggest that saturation often            marks (N=14) do not differ significantly from non-templated
+reflects loss of relative separability among top-performing            benchmarks (N=46) in saturation behaviour (p=0.10), sug-
+models rather than complete task mastery (which would                  gesting that template diversity alone does not delay satura-
+be desirable; importantly, benchmark saturation is a neu-              tion. Multilingual benchmarks appear more robust in raw
+tral, not a negative phenomenon. It only becomes an issue              comparisons, but this effect is largely explained by recency.
+if saturation does not reflect task mastery). Benchmark                In evaluating hypothesis H2, we find that multilingual bench-
+maturity increases optimization pressure, while finite evalu-          marks (N=16) show lower raw saturation rates than English-
+ation resolution constrains the ability to detect incremental          only benchmarks (N=44), but this apparent advantage is
+gains. Saturation therefore emerges from the interaction               confounded by benchmark maturity: multilingual bench-
+between cumulative exposure and statistical measurement                marks in our sample are substantially younger on average
+limits, even in the absence of explicit contamination or fun-          (32.9 vs. 48.9 months). While English-dominant pretrain-
+damental capability ceilings.                                          ing corpora may accelerate ceiling effects on English-only
+                                                                       tasks (Touvron et al., 2023; Wang et al., 2024a), age remains
+5.2. Safeguards That Do Not Prevent Saturation                         the dominant predictor.
+
+Although benchmark age emerges as the strongest factor                 Recent evidence from SWE-bench Verified also illustrates
+and most consistently correlates with saturation, we test              how plateaus can arise from evaluation artifacts rather
+the remaining hypotheses to evaluate whether commonly                  than capability ceilings. OpenAI (2024) report that many
+assumed safeguards retain explanatory power once we take               frequently-failed tasks contain narrow or wide tests that re-
+age into account. Our results show that these safeguards do            ject functionally correct solutions and performance increas-
+not show robust associations with saturation in our data.              ingly reflects training exposure to benchmark-associated
+                                                                       repositories rather than general coding ability.
+Private test sets. Benchmark creators should not rely on
+                                                                       5.3. Structural Resistance to Saturation
+private or held-out test sets alone as a long-term defense
+against saturation. In our H1 analysis, we observe sim-                A minority of benchmarks remain unsaturated despite sub-
+ilar saturation distributions and no statistically meaning-            stantial exposure. Qualitatively, these benchmarks tend to
+ful difference in Sindex between public and private bench-             share structural properties that alter one or both of the above
+marks. While contamination and memorization are well-                  mechanisms. Benchmarks with adversarial or dynamic data
+documented risks (Zhou et al., 2023b; Balloccu et al., 2024;           collection (e.g., Dynabench (Kiela et al., 2021)) reduce opti-
+Deng et al., 2024; Sainz et al., 2024), secrecy alone does             mization stability by continuously updating the evaluation
+
+                                                                   8
+                                                When AI Benchmarks Plateau
+
+distribution. Broad, capability-spanning initiatives such as         tiate increasingly capable systems, then apparent conver-
+BIG-Bench (Srivastava et al., 2023) expand coverage and              gence may mask unresolved weaknesses. In this scenario,
+limit narrow over-fitting. Holistic evaluation frameworks            models may appear indistinguishable despite meaningful
+that track multiple behavioural dimensions (Liang et al.,            differences in robustness, calibration, or generalization. The
+2023) increase measurement granularity.                              key distinction is whether saturation reflects true capability
+                                                                     attainment or reduced discriminative power: the former sig-
+5.4. Implications for Benchmark Lifecycle Management                 nals progress, while the latter calls for revision or expansion.
+Our findings suggest that sustainable evaluation requires
+monitoring a benchmark’s discriminative power rather than            6. Limitations and Future Work
+relying on absolute score improvements. Benchmarks                   Our benchmark selection, though criteria-driven, reflects
+should be treated as evolving measurement instruments                current evaluation practices and may overrepresent widely-
+whose usefulness can reduce as models adapt to them.                 adopted benchmarks. Top-N leaderboard snapshots may
+                                                                     miss saturation dynamics for sparse or inconsistently evalu-
+Benchmark design considerations. Our findings suggest                ated benchmarks. The saturation index further depends on
+four actionable takeaways during benchmark design. (1)               currently available frontier model evaluations, which may
+Increase evaluation resolution. Across our analyses, test set        be incomplete, selectively reported, or inconsistently up-
+scale is one of the strongest predictors of lower saturation.        dated. We assume benchmark properties are time-invariant,
+Benchmark designers should therefore make sure that score            yet attributes like annotation diversity evolve post-release.
+differences between models exceed expected evaluation un-            Similarly, benchmarks themselves may change over time
+certainty. This can require larger test sets, harder examples,       through revised splits, refreshed test sets, or updated proto-
+stratified reporting by subgroups of items (e.g., according          cols, which are not captured in our static annotations.
+to subskills), or multiple complementary metrics providing
+                                                                     Our analysis relies on publicly available leaderboard data,
+more insights into performance differences rather than a
+                                                                     which posed several challenges. Multiple leaderboards
+single aggregate score. (2) Integrate dynamic benchmark
+                                                                     may exist for a benchmark, often differing in evaluation se-
+updates. Static benchmarks become easier optimization
+                                                                     tups (e.g., LLM-judge prompts) and scoring criteria. Many
+targets over time. Periodic refreshes, adversarial data col-
+                                                                     leaderboards are not regularly updated and may omit newly
+lection, rotating hidden subsets, or continuously updated
+                                                                     released models. We therefore prioritized leaderboards
+evaluation pools can reduce benchmark convergence result-
+                                                                     based on visibility, recency, and result verification, though
+ing from exposure and prolong benchmark usefulness. (3)
+                                                                     inconsistencies remain. Finally, our uncertainty estimates
+Report uncertainty-aware statistics. Integrate into leader-
+                                                                     are designed for accuracy-like metrics over fixed test sets;
+board reporting confidence intervals, the spread of scores
+                                                                     metrics such as Elo ratings, pass@k, or judge-based evalua-
+among top systems, and compression indicators in addi-
+                                                                     tions require tailored variance estimates.
+tion to aggregated peak scores. Small improvements that
+fall within evaluation noise should not be interpreted as            Future work should incorporate continuous-time leader-
+meaningful progress. (4) Define criteria for lifecycle man-          board data and distinguish genuine saturation from tempo-
+agement. Benchmark creators should include explicit revi-            rary plateaus. Longitudinal analysis and causal studies com-
+sion, expansion, or retirement procedures during benchmark           paring different exposure patterns could further clarify the
+design once frontier systems become statistically indistin-          mechanisms driving saturation. Studying performance shifts
+guishable, as highlighted in lifecycle-oriented evaluation           following major model innovations could clarify whether
+frameworks (Hardy et al., 2024).                                     saturation is transient or persistent.
+
+When is saturation desirable? Benchmark saturation is                7. Conclusion
+not inherently negative. If a benchmark is well-designed,
+valid, and measures a clearly defined capability, then con-          In this work, we present a systematic analysis of benchmark
+vergence of top-performing models near the benchmark’s               saturation. By introducing an uncertainty-aware saturation
+ceiling may indicate genuine task mastery. In such cases,            index and characterizing benchmarks across multiple design
+saturation reflects substantive progress: models can reli-           dimensions, we identify which properties are associated
+ably perform the task the benchmark was intended to mea-             with saturation dynamics. Our findings challenge common
+sure. However, saturation becomes problematic when it re-            assumptions (e.g. the protective role of private test sets) and
+flects loss of measurement resolution rather than capability         highlight the importance of benchmark design, scale, and
+completion. If score compression arises because evalua-              lifecycle management. This work provides a foundation for
+tion noise exceeds true performance gaps, or because the             more robust and sustainable evaluation practices, designing
+benchmark lacks sufficient depth or coverage to differen-            benchmarks such that they remain informative over time.
+
+                                                                 9
+                                               When AI Benchmarks Plateau
+
+Impact Statement                                                       ace.co/datasets/sarvamai/gsm8k-indic.
+Benchmark scores increasingly shape public discourse,                AI, S. MMLU-Indic: A multilingual version of MMLU for
+model deployment, investment, marketing, policy decisions,             indian languages, 2024b. URL https://huggingf
+and resource allocation in AI development. When saturated              ace.co/datasets/sarvamai/mmlu-indic.
+benchmarks are reported without appropriate context, they
+risk misinforming stakeholders about meaningful capabil-             Alzahrani, N., Alyahya, H., Alnumay, Y., AlRashed, S.,
+ity differences. Our analysis demonstrates that near-ceiling           Alsubaie, S., Almushayqih, Y., Mirza, F., Alotaibi, N., Al-
+scores often fail to discriminate between models in ways that          Twairesh, N., Alowisheq, A., Bari, M. S., and Khan, H.
+matter for downstream applications. This work encourages               When Benchmarks are Targets: Revealing the Sensitivity
+more careful communication of evaluation results, partic-              of Large Language Model Leaderboards. In Proceedings
+ularly when such results inform decisions in high-stakes               of the 62nd Annual Meeting of the Association for Compu-
+domains such as healthcare, education, and public services.            tational Linguistics (Volume 1: Long Papers), pp. 13787–
+                                                                       13805, Bangkok, Thailand, 2024. Association for Compu-
+                                                                       tational Linguistics. doi: 10.18653/v1/2024.acl-long.744.
+Acknowledgements
+                                                                       URL https://aclanthology.org/2024.ac
+We thank Siva Kantha Rao Vanama, Abhijit Ubale, Vijaya                 l-long.744.
+Kumar Reddy Palreddy, Shivaprasad Chitta, Sasikanth Kotti,
+Wm. Matthew Kennedy, and Alexander Hoyle who sup-                    Ashury-Tahan, S., Gera, A., Bandel, E., Shmueli-Scheuer,
+ported this project through annotation efforts, discussions,           M., and Choshen, L. Robustness as an Emergent Property
+and comments on the paper draft.                                       of Task Performance, February 2026a. URL http://
+                                                                       arxiv.org/abs/2602.03344. arXiv:2602.03344
+Mubashara Akhtar was supported by the ETH AI Center                    [cs.LG].
+through an ETH AI Center postdoctoral fellowship. Hos-
+sein A. Rahmani’s effort was supported by the Engineering            Ashury-Tahan, S., Mai, Y., C, R., Gera, A., Perlitz, Y., Yehu-
+and Physical Sciences Research Council (EP/S021566/1).                 dai, A., Bandel, E., Choshen, L., Shnarch, E., Liang,
+Vilém Zouhar gratefully acknowledges the support of the                P., and Shmueli-Scheuer, M. The Mighty ToRR: A
+Google PhD Fellowship. Marek Suppa was funded by                       Benchmark for Table Reasoning and Robustness, Febru-
+the EU NextGenerationEU through the Recovery and Re-                   ary 2026b. URL http://arxiv.org/abs/2502
+silience Plan for Slovakia under the project No. 09I02-                .19412. arXiv:2502.19412 [cs.CL].
+03-V01-00029. Jan Batzner was supported by the Federal
+Ministry of Research, Technology, and Space of Germany               Balloccu, S., Schmidtová, P., Lango, M., and Dusek, O.
+[Grant Number 16DII131]. Yanan Long thanks the TPU                     Leak, Cheat, Repeat: Data Contamination and Evalua-
+Research Cloud for computational support. Anka Reuel                   tion Malpractices in Closed-Source LLMs. In Proceed-
+was supported by the Stanford Interdisciplinary Graduate               ings of the 18th Conference of the European Chapter
+Fellowship. Sanmi Koyejo is partially supported by NSF                 of the Association for Computational Linguistics (Vol-
+2046795 and 2205329, IES R305C240046, ARPA-H, the                      ume 1: Long Papers), pp. 67–93, St. Julian’s, Malta,
+MacArthur Foundation, Schmidt Sciences, Stanford HAI,                  2024. Association for Computational Linguistics. doi:
+RAISE Health, OpenAI, Microsoft, and Google.                           10.18653/v1/2024.eacl-long.5. URL https://acla
+                                                                       nthology.org/2024.eacl-long.5.
+
+References                                                           Bandarkar, L., Liang, D., Muller, B., Artetxe, M., Shukla,
+                                                                       S. N., Husa, D., Goyal, N., Krishnan, A., Zettlemoyer,
+Adelani, D. I., Liu, H., Shen, X., Vassilyev, N., Alabi,
+                                                                       L., and Khabsa, M. The Belebele Benchmark: a Par-
+ J. O., Mao, Y., Gao, H., and Lee, E.-S. A. SIB-200:
+                                                                       allel Reading Comprehension Dataset in 122 Language
+ A Simple, Inclusive, and Big Evaluation Dataset for
+                                                                       Variants. In Proceedings of the 62nd Annual Meeting
+ Topic Classification in 200+ Languages and Dialects.
+                                                                       of the Association for Computational Linguistics (Vol-
+  In Proceedings of the 18th Conference of the European
+                                                                       ume 1: Long Papers), pp. 749–775, Bangkok, Thai-
+ Chapter of the Association for Computational Linguis-
+                                                                       land, 2024. Association for Computational Linguistics.
+  tics (Volume 1: Long Papers), pp. 226–245, St. Julian’s,
+                                                                       doi: 10.18653/v1/2024.acl-long.44. URL https:
+  Malta, 2024. Association for Computational Linguistics.
+                                                                       //aclanthology.org/2024.acl-long.44.
+  doi: 10.18653/v1/2024.eacl-long.14. URL https:
+ //aclanthology.org/2024.eacl-long.14.                               Barres, V., Dong, H., Ray, S., Si, X., and Narasimhan, K.
+                                                                       τ 2 -Bench: Evaluating Conversational Agents in a Dual-
+AI, S. GSM8K-Indic: A multilingual version of GSM8K for                Control Environment, 2025. URL https://arxiv.
+  indian languages, 2024a. URL https://huggingf                        org/abs/2506.07982. Version Number: 1.
+
+                                                                10
+                                                  When AI Benchmarks Plateau
+
+Bisk, Y., Zellers, R., Le Bras, R., Gao, J., and Choi, Y.                 October 2018. Association for Computational Linguis-
+  PIQA: Reasoning about Physical Commonsense in Nat-                      tics. doi: 10.18653/v1/D18- 1241. URL https:
+  ural Language. In Proceedings of the AAAI Conference                    //aclanthology.org/D18-1241/.
+  on Artificial Intelligence, volume 34, pp. 7432–7439,
+  April 2020. doi: 10.1609/aaai.v34i05.6239. URL                        Chollet, F. On the Measure of Intelligence, November 2019.
+  https://ojs.aaai.org/index.php/AAAI/                                    URL http://arxiv.org/abs/1911.01547.
+  article/view/6239.                                                      arXiv:1911.01547 [cs.AI].
+
+Cassano, F., Gouwar, J., Nguyen, D., Nguyen, S., Phipps-                Chollet, F., Knoop, M., Kamradt, G., Landers, B., and
+  Costin, L., Pinckney, D., Yee, M.-H., Zi, Y., Anderson,                 Pinkard, H. ARC-AGI-2: A New Challenge for Frontier
+  C. J., Feldman, M. Q., Guha, A., Greenberg, M., and                     AI Reasoning Systems, 2025. URL https://arxiv.
+  Jangda, A. MultiPL-E: A Scalable and Extensible Ap-                     org/abs/2505.11831. Version Number: 2.
+  proach to Benchmarking Neural Code Generation, 2022.
+  URL https://arxiv.org/abs/2208.08227.                                 Clark, C., Lee, K., Chang, M.-W., Kwiatkowski, T., Collins,
+  Version Number: 4.                                                      M., and Toutanova, K. BoolQ: Exploring the Surpris-
+                                                                          ing Difficulty of Natural Yes/No Questions. In Burstein,
+Chandak, N., Goel, S., Prabhu, A., Hardt, M., and Geiping,                J., Doran, C., and Solorio, T. (eds.), Proceedings of
+  J. Answer Matching Outperforms Multiple Choice for                      the 2019 Conference of the North American Chapter
+  Language Model Evaluation, 2025. URL https://ar                         of the Association for Computational Linguistics: Hu-
+  xiv.org/abs/2507.02856. Version Number: 1.                              man Language Technologies, Volume 1 (Long and Short
+Chen, M. Evaluating large language models trained on code.                Papers), pp. 2924–2936, Minneapolis, Minnesota, June
+  arXiv preprint arXiv:2107.03374, 2021.                                  2019. Association for Computational Linguistics. doi:
+                                                                          10.18653/v1/N19-1300. URL https://aclantho
+Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O.,              logy.org/N19-1300/.
+  Kaplan, J., Edwards, H., Burda, Y., Joseph, N., Brockman,
+  G., Ray, A., Puri, R., Krueger, G., Petrov, M., Khlaaf,               Clark, J. H., Choi, E., Collins, M., Garrette, D.,
+  H., Sastry, G., Mishkin, P., Chan, B., Gray, S., Ryder, N.,             Kwiatkowski, T., Nikolaev, V., and Palomaki, J.
+  Pavlov, M., Power, A., Kaiser, L., Bavarian, M., Winter,                T <span style="font-variant:small-caps;">y</span> D
+  C., Tillet, P., Such, F. P., Cummings, D., Plappert, M.,                <span style="font-variant:small-caps;">i</span> QA: A
+  Chantzis, F., Barnes, E., Herbert-Voss, A., Guss, W. H.,                Benchmark for Information-Seeking Question Answer-
+  Nichol, A., Paino, A., Tezak, N., Tang, J., Babuschkin,                 ing in Ty pologically Di verse Languages. Transac-
+  I., Balaji, S., Jain, S., Saunders, W., Hesse, C., Carr,                tions of the Association for Computational Linguistics,
+  A. N., Leike, J., Achiam, J., Misra, V., Morikawa, E.,                  8:454–470, December 2020. ISSN 2307-387X. doi:
+  Radford, A., Knight, M., Brundage, M., Murati, M.,                      10.1162/tacl_a_00317. URL https://direct.mit
+  Mayer, K., Welinder, P., McGrew, B., Amodei, D., Mc-                    .edu/tacl/article/96451.
+  Candlish, S., Sutskever, I., and Zaremba, W. Evaluating
+  Large Language Models Trained on Code, 2021. URL                      Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H.,
+  https://arxiv.org/abs/2107.03374. Ver-                                  Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano,
+  sion Number: 2.                                                         R., Hesse, C., and Schulman, J. Training Verifiers to
+                                                                          Solve Math Word Problems, 2021. URL https://ar
+Chen, S., Chen, Y., Li, Z., Jiang, Y., Wan, Z., He, Y., Ran, D.,          xiv.org/abs/2110.14168. Version Number: 2.
+  Gu, T., Li, H., Xie, T., and Ray, B. Benchmarking Large
+  Language Models Under Data Contamination: A Survey                    Das, D., De Langis, K., Martin-Boyle, A., Kim, J., Lee,
+  from Static to Dynamic Evaluation. In Proceedings of                    M., Kim, Z. M., Hayati, S. A., Owan, R., Hu, B., Parkar,
+  the 2025 Conference on Empirical Methods in Natural                     R., Koo, R., Park, J., Tyagi, A., Ferland, L., Roy, S.,
+  Language Processing, pp. 10091–10109, Suzhou, China,                    Liu, V., and Kang, D. Under the Surface: Tracking the
+  2025. Association for Computational Linguistics. doi:                   Artifactuality of LLM-Generated Data, 2024. URL ht
+  10.18653/v1/2025.emnlp-main.511. URL https://                           tps://arxiv.org/abs/2401.14698. Version
+  aclanthology.org/2025.emnlp-main.511.                                   Number: 2.
+
+Choi, E., He, H., Iyyer, M., Yatskar, M., Yih, W.-t., Choi,             Deng, C., Zhao, Y., Tang, X., Gerstein, M., and Cohan, A.
+  Y., Liang, P., and Zettlemoyer, L. QuAC: Question An-                   Investigating Data Contamination in Modern Benchmarks
+  swering in Context. In Riloff, E., Chiang, D., Hock-                    for Large Language Models. In Proceedings of the 2024
+  enmaier, J., and Tsujii, J. (eds.), Proceedings of the                  Conference of the North American Chapter of the Associ-
+  2018 Conference on Empirical Methods in Natural Lan-                    ation for Computational Linguistics: Human Language
+  guage Processing, pp. 2174–2184, Brussels, Belgium,                    Technologies (Volume 1: Long Papers), pp. 8706–8719,
+
+                                                                   11
+                                                When AI Benchmarks Plateau
+
+  Mexico City, Mexico, 2024. Association for Computa-                 Goyal, N., Gao, C., Chaudhary, V., Chen, P.-J., Wenzek, G.,
+  tional Linguistics. doi: 10.18653/v1/2024.naacl-long.482.             Ju, D., Krishnan, S., Ranzato, M., Guzmán, F., and Fan,
+  URL https://aclanthology.org/2024.na                                  A. The <span style="font-variant:small-caps;">Flores-
+  acl-long.482.                                                        101</span> Evaluation Benchmark for Low-Resource
+                                                                        and Multilingual Machine Translation. Transactions of
+Deng, J., Dong, W., Socher, R., Li, L.-J., Kai Li, and Li               the Association for Computational Linguistics, 10:522–
+  Fei-Fei. ImageNet: A large-scale hierarchical image                   538, May 2022. ISSN 2307-387X. doi: 10.1162/tacl_a
+  database. In 2009 IEEE Conference on Computer Vision                 _00474. URL https://direct.mit.edu/tacl/
+  and Pattern Recognition, pp. 248–255, Miami, FL, June                 article/doi/10.1162/tacl_a_00474/110
+  2009. IEEE. ISBN 978-1-4244-3992-8. doi: 10.1109/CV                   993/The-Flores-101-Evaluation-Benchma
+  PR.2009.5206848. URL https://ieeexplore.i                             rk-for-Low.
+  eee.org/document/5206848/.
+                                                                      Guha, N., Nyarko, J., Ho, D. E., Ré, C., Chilton, A.,
+Dua, D., Wang, Y., Dasigi, P., Stanovsky, G., Singh, S.,                Narayana, A., Chohlas-Wood, A., Peters, A., Waldon, B.,
+  and Gardner, M. DROP: A Reading Comprehension                         Rockmore, D. N., Zambrano, D., Talisman, D., Hoque,
+  Benchmark Requiring Discrete Reasoning Over Para-                     E., Surani, F., Fagan, F., Sarfaty, G., Dickinson, G. M.,
+  graphs. In Burstein, J., Doran, C., and Solorio, T.                   Porat, H., Hegland, J., Wu, J., Nudell, J., Niklaus, J., Nay,
+ (eds.), Proceedings of the 2019 Conference of the North               J., Choi, J. H., Tobia, K., Hagan, M., Ma, M., Livermore,
+ American Chapter of the Association for Computational                  M., Rasumov-Rahe, N., Holzenberger, N., Kolt, N., Hen-
+ Linguistics: Human Language Technologies, Volume 1                     derson, P., Rehaag, S., Goel, S., Gao, S., Williams, S.,
+ (Long and Short Papers), pp. 2368–2378, Minneapo-                      Gandhi, S., Zur, T., Iyer, V., and Li, Z. LEGALBENCH:
+  lis, Minnesota, June 2019. Association for Computa-                   a collaboratively built benchmark for measuring legal
+  tional Linguistics. doi: 10.18653/v1/N19-1246. URL                    reasoning in large language models. In Proceedings of
+  https://aclanthology.org/N19-1246/.                                   the 37th International Conference on Neural Informa-
+                                                                        tion Processing Systems, NIPS ’23, Red Hook, NY, USA,
+Gema, A. P., Leang, J. O. J., Hong, G., Devoto, A., Man-                2023. Curran Associates Inc.
+  cino, A. C. M., Saxena, R., He, X., Zhao, Y., Du, X.,
+  Ghasemi Madani, M. R., Barale, C., McHardy, R., Har-                Gupta, V., Ross, C., Pantoja, D., Passonneau, R. J., Ung,
+  ris, J., Kaddour, J., Van Krieken, E., and Minervini,                 M., and Williams, A. Improving Model Evaluation us-
+  P. Are We Done with MMLU? In Proceedings of                           ing SMART Filtering of Benchmark Datasets. In Pro-
+  the 2025 Conference of the Nations of the Americas                    ceedings of the 2025 Conference of the Nations of the
+  Chapter of the Association for Computational Linguis-                Americas Chapter of the Association for Computational
+  tics: Human Language Technologies (Volume 1: Long                    Linguistics: Human Language Technologies (Volume 1:
+  Papers), pp. 5069–5096, Albuquerque, New Mexico,                     Long Papers), pp. 4595–4615, Albuquerque, New Mex-
+  2025. Association for Computational Linguistics. doi:                 ico, 2025. Association for Computational Linguistics. doi:
+ 10.18653/v1/2025.naacl-long.262. URL https://ac                       10.18653/v1/2025.naacl-long.235. URL https://ac
+  lanthology.org/2025.naacl-long.262.                                   lanthology.org/2025.naacl-long.235.
+
+                                                                      Haas, L., Yona, G., D’Antonio, G., Goldshtein, S., and Das,
+Gill, A., Ravichander, A., and Marasovic, A. What Has
+                                                                        D. SimpleQA Verified: A Reliable Factuality Bench-
+  Been Lost with Synthetic Evaluation? In Findings of
+                                                                        mark to Measure Parametric Knowledge, 2025. URL
+  the Association for Computational Linguistics: EMNLP
+                                                                        https://arxiv.org/abs/2509.07968. Ver-
+  2025, pp. 9902–9945, Suzhou, China, 2025. Association
+                                                                        sion Number: 2.
+  for Computational Linguistics. doi: 10.18653/v1/2025.f
+  indings-emnlp.526. URL https://aclanthology                         Habba, E., Arviv, O., Itzhak, I., Perlitz, Y., Bandel, E.,
+  .org/2025.findings-emnlp.526.                                         Choshen, L., Shmueli-Scheuer, M., and Stanovsky, G.
+                                                                        DOVE: A Large-Scale Multi-Dimensional Predictions
+Glazer, E., Erdil, E., Besiroglu, T., Chicharro, D., Chen, E.,          Dataset Towards Meaningful LLM Evaluation. In Find-
+  Gunning, A., Olsson, C. F., Denain, J.-S., Ho, A., Santos,            ings of the Association for Computational Linguistics:
+  E. d. O., Järviniemi, O., Barnett, M., Sandler, R., Vrzala,          ACL 2025, pp. 11744–11763, Vienna, Austria, 2025. As-
+  M., Sevilla, J., Ren, Q., Pratt, E., Levine, L., Barkley,             sociation for Computational Linguistics. doi: 10.18653/v
+  G., Stewart, N., Grechuk, B., Grechuk, T., Enugandla,                1/2025.findings-acl.611. URL https://aclantho
+  S. V., and Wildon, M. FrontierMath: A Benchmark                       logy.org/2025.findings-acl.611.
+  for Evaluating Advanced Mathematical Reasoning in AI,
+  2024. URL https://arxiv.org/abs/2411.0                              Hardy, A., Hardy, M., Kochenderfer, M., Lamparth, M.,
+  4872. Version Number: 7.                                              Reuel, A., and Smith, C. BetterBench: Assessing AI
+
+                                                                 12
+                                                 When AI Benchmarks Plateau
+
+  Benchmarks, Uncovering Issues, and Establishing Best                 Jacovi, A., Wang, A., Alberti, C., Tao, C., Lipovetz, J., Ol-
+  Practices. In Advances in Neural Information Processing                szewska, K., Haas, L., Liu, M., Keating, N., Bloniarz,
+  Systems 37, pp. 21763–21813, Vancouver, BC, Canada,                    A., Saroufim, C., Fry, C., Marcus, D., Kukliansky, D.,
+  2024. Neural Information Processing Systems Founda-                    Tomar, G. S., Swirhun, J., Xing, J., Wang, L., Guru-
+  tion, Inc. (NeurIPS). ISBN 979-8-3313-1438-5. doi:                     murthy, M., Aaron, M., Ambar, M., Fellinger, R., Wang,
+  10.52202/079017-0685. URL http://www.procee                            R., Zhang, Z., Goldshtein, S., and Das, D. The FACTS
+  dings.com/079017-0685.html.                                            Grounding Leaderboard: Benchmarking LLMs’ Ability
+                                                                         to Ground Responses to Long-Form Input, 2025. URL
+Hardy, A., Reuel, A., Jafari Meimandi, K., Soder, L., Grif-
+                                                                         https://arxiv.org/abs/2501.03200. Ver-
+  fith, A., Asmar, D. M., Koyejo, S., Bernstein, M. S.,
+                                                                         sion Number: 1.
+  and Kochenderfer, M. J. More than Marketing? On
+  the Information Value of AI Benchmarks for Practition-               Jain, N., Han, Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang,
+  ers. In Proceedings of the 30th International Conference                S., Solar-Lezama, A., Sen, K., and Stoica, I. Live-
+  on Intelligent User Interfaces, pp. 1032–1047, Cagliari                 CodeBench: Holistic and Contamination Free Evalua-
+  Italy, March 2025. ACM. ISBN 979-8-4007-1306-4. doi:                    tion of Large Language Models for Code. In Yue, Y.,
+ 10.1145/3708359.3712152. URL https://dl.acm                              Garg, A., Peng, N., Sha, F., and Yu, R. (eds.), Inter-
+  .org/doi/10.1145/3708359.3712152.                                       national Conference on Learning Representations, vol-
+Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M.,               ume 2025, pp. 58791–58831, 2025. URL https:
+  Song, D., and Steinhardt, J. Measuring Massive Multitask               //proceedings.iclr.cc/paper_files/pa
+  Language Understanding, 2020. URL https://arxi                          per/2025/file/94074dd5a072d28ff75a76
+  v.org/abs/2009.03300. Version Number: 3.                                dabed43767-Paper-Conference.pdf.
+
+Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart,             Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press,
+  S., Tang, E., Song, D., and Steinhardt, J. Measuring                   O., and Narasimhan, K. SWE-bench: Can Language
+  Mathematical Problem Solving With the MATH Dataset,                    Models Resolve Real-world Github Issues? In Kim,
+  2021. URL https://arxiv.org/abs/2103.0                                 B., Yue, Y., Chaudhuri, S., Fragkiadaki, K., Khan, M.,
+  3874. Version Number: 2.                                               and Sun, Y. (eds.), International Conference on Learning
+                                                                         Representations, volume 2024, pp. 54107–54157, 2024.
+Hu, J., Ruder, S., Siddhant, A., Neubig, G., Firat, O., and              URL https://proceedings.iclr.cc/pape
+ Johnson, M. XTREME: a massively multilingual multi-                     r_files/paper/2024/file/edac78c3e300
+  task benchmark for evaluating cross-lingual generaliza-                629acfe6cbe9ca88fb84-Paper-Conference.
+  tion. In Proceedings of the 37th International Conference              pdf.
+  on Machine Learning, ICML’20. JMLR.org, 2020.
+                                                                       Jin, D., Pan, E., Oufattole, N., Weng, W.-H., Fang, H., and
+Huang, Y., Bai, Y., Zhu, Z., Zhang, J., Zhang, J., Su, T., Liu,           Szolovits, P. What Disease Does This Patient Have? A
+  J., Lv, C., Zhang, Y., lei, j., Fu, Y., Sun, M., and He, J.             Large-Scale Open Domain Question Answering Dataset
+  C-Eval: A Multi-Level Multi-Discipline Chinese Evalua-                  from Medical Exams. Applied Sciences, 11(14):6421,
+  tion Suite for Foundation Models. In Oh, A., Naumann,                   July 2021. ISSN 2076-3417. doi: 10.3390/app11146421.
+  T., Globerson, A., Saenko, K., Hardt, M., and Levine, S.                URL https://www.mdpi.com/2076-3417/11
+  (eds.), Advances in Neural Information Processing Sys-                  /14/6421.
+  tems, volume 36, pp. 62991–63010. Curran Associates,
+  Inc., 2023. URL https://proceedings.neurip                           Joshi, M., Choi, E., Weld, D., and Zettlemoyer, L. TriviaQA:
+  s.cc/paper_files/paper/2023/file/c6e                                   A Large Scale Distantly Supervised Challenge Dataset
+  c1844bec96d6d32ae95ae694e23d8-Paper-D                                  for Reading Comprehension. In Proceedings of the 55th
+  atasets_and_Benchmarks.pdf.                                            Annual Meeting of the Association for Computational
+                                                                         Linguistics (Volume 1: Long Papers), pp. 1601–1611,
+Jacovi, A., Wang, A., Alberti, C., Tao, C., Lipovetz, J., Ol-
+                                                                         Vancouver, Canada, 2017. Association for Computational
+  szewska, K., Haas, L., Liu, M., Keating, N., Bloniarz, A.,
+                                                                         Linguistics. doi: 10.18653/v1/P17-1147. URL http:
+  Saroufim, C., Fry, C., Marcus, D., Kukliansky, D., Tomar,
+                                                                         //aclweb.org/anthology/P17-1147.
+  G. S., Swirhun, J., Xing, J., Wang, L., Aaron, M., Ambar,
+  M., Fellinger, R., Wang, R., Sims, R., Zhang, Z., Gold-              Justen, L. LLMs Outperform Experts on Challenging Bi-
+  shtein, S., Matias, Y., and Das, D. FACTS leaderboard.                 ology Benchmarks, 2025. URL https://arxiv.or
+  https://kaggle.com/facts-leaderboard,                                  g/abs/2505.06108. Version Number: 3.
+  2024. URL https://www.kaggle.com/bench
+  marks/google/facts. Google DeepMind, Google                          Kiela, D., Bartolo, M., Nie, Y., Kaushik, D., Geiger, A., Wu,
+  Research, Google Cloud, Kaggle.                                        Z., Vidgen, B., Prasad, G., Singh, A., Ringshia, P., Ma,
+
+                                                                  13
+                                                When AI Benchmarks Plateau
+
+  Z., Thrush, T., Riedel, S., Waseem, Z., Stenetorp, P., Jia,           2307-387X. doi: 10.1162/tacl_a_00276. URL https:
+  R., Bansal, M., Potts, C., and Williams, A. Dynabench:                //direct.mit.edu/tacl/article/43518.
+  Rethinking Benchmarking in NLP. In Proceedings of
+  the 2021 Conference of the North American Chapter of                Lai, G., Xie, Q., Liu, H., Yang, Y., and Hovy, E. RACE:
+  the Association for Computational Linguistics: Human                  Large-scale ReAding Comprehension Dataset From Ex-
+  Language Technologies, pp. 4110–4124, Online, 2021.                   aminations. In Proceedings of the 2017 Conference on
+  Association for Computational Linguistics. doi: 10.186                Empirical Methods in Natural Language Processing, pp.
+  53/v1/2021.naacl-main.324. URL https://aclant                         785–794, Copenhagen, Denmark, 2017. Association for
+  hology.org/2021.naacl-main.324.                                       Computational Linguistics. doi: 10.18653/v1/D17-1082.
+                                                                        URL http://aclweb.org/anthology/D17-1
+Kocmi, T., Bawden, R., Bojar, O., Dvorkovich, A., Fed-                  082.
+  ermann, C., Fishel, M., Gowda, T., Graham, Y., Grund-
+                                                                      Lambert, N., Pyatkin, V., Morrison, J., Miranda, L., Lin,
+  kiewicz, R., Haddow, B., Knowles, R., Koehn, P., Monz,
+                                                                        B. Y., Chandu, K., Dziri, N., Kumar, S., Zick, T., Choi, Y.,
+  C., Morishita, M., Nagata, M., Nakazawa, T., Novák,
+                                                                        Smith, N. A., and Hajishirzi, H. RewardBench: Evaluat-
+  M., Popel, M., and Popović, M. Findings of the 2022
+                                                                        ing Reward Models for Language Modeling, 2025. URL
+  Conference on Machine Translation (WMT22). In Pro-
+                                                                        https://aclanthology.org/2025.findin
+  ceedings of the Seventh Conference on Machine Transla-
+                                                                        gs-naacl.96.
+  tion (WMT), pp. 1–45, Abu Dhabi, United Arab Emirates
+  (Hybrid), 2022. Association for Computational Linguis-              Lewkowycz, A., Andreassen, A., Dohan, D., Dyer, E.,
+  tics. doi: 10.18653/v1/2022.wmt-1.1. URL https:                       Michalewski, H., Ramasesh, V., Slone, A., Anil, C.,
+ //aclanthology.org/2022.wmt-1.1.                                       Schlag, I., Gutman-Solo, T., Wu, Y., Neyshabur, B., Gur-
+                                                                        Ari, G., and Misra, V. Solving Quantitative Reasoning
+Kocmi, T., Avramidis, E., Bawden, R., Bojar, O.,                        Problems with Language Models. In Koyejo, S., Mo-
+  Dvorkovich, A., Federmann, C., Fishel, M., Freitag, M.,               hamed, S., Agarwal, A., Belgrave, D., Cho, K., and Oh,
+  Gowda, T., Grundkiewicz, R., Haddow, B., Koehn, P.,                   A. (eds.), Advances in Neural Information Processing
+  Marie, B., Monz, C., Morishita, M., Murray, K., Na-                   Systems, volume 35, pp. 3843–3857. Curran Associates,
+  gata, M., Nakazawa, T., Popel, M., Popović, M., and                  Inc., 2022. URL https://proceedings.neurip
+  Shmatova, M. Findings of the 2023 Conference on                       s.cc/paper_files/paper/2022/file/18a
+  Machine Translation (WMT23): LLMs Are Here but                        bbeef8cfe9203fdf9053c9c4fe191-Paper-C
+  Not Quite There Yet. In Proceedings of the Eighth                     onference.pdf.
+  Conference on Machine Translation, pp. 1–42, Singa-
+  pore, 2023. Association for Computational Linguistics.              Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D.,
+  doi: 10.18653/v1/2023.wmt- 1.1. URL https:                            Yasunaga, M., Zhang, Y., Narayanan, D., Wu, Y., Ku-
+ //aclanthology.org/2023.wmt-1.1.                                       mar, A., Newman, B., Yuan, B., Yan, B., Zhang, C.,
+                                                                        Cosgrove, C., Manning, C. D., Re, C., Acosta-Navas,
+Kocmi, T., Avramidis, E., Bawden, R., Bojar, O.,                        D., Hudson, D. A., Zelikman, E., Durmus, E., Ladhak,
+  Dvorkovich, A., Federmann, C., Fishel, M., Freitag, M.,               F., Rong, F., Ren, H., Yao, H., Wang, J., Santhanam,
+  Gowda, T., Grundkiewicz, R., Haddow, B., Karpinska,                   K., Orr, L., Zheng, L., Yuksekgonul, M., Suzgun, M.,
+  M., Koehn, P., Marie, B., Monz, C., Murray, K., Nagata,               Kim, N., Guha, N., Chatterji, N. S., Khattab, O., Hender-
+  M., Popel, M., Popović, M., Shmatova, M., Steingríms-                son, P., Huang, Q., Chi, R. A., Xie, S. M., Santurkar, S.,
+  son, S., and Zouhar, V. Findings of the WMT24 General                 Ganguli, S., Hashimoto, T., Icard, T., Zhang, T., Chaud-
+  Machine Translation Shared Task: The LLM Era Is Here                  hary, V., Wang, W., Li, X., Mai, Y., Zhang, Y., and
+  but MT Is Not Solved Yet. In Proceedings of the Ninth                 Koreeda, Y. Holistic Evaluation of Language Models.
+  Conference on Machine Translation, pp. 1–46, Miami,                   Transactions on Machine Learning Research, 2023. URL
+  Florida, USA, 2024. Association for Computational Lin-                https://mlanthology.org/tmlr/2023/li
+  guistics. doi: 10.18653/v1/2024.wmt-1.1. URL https:                   ang2023tmlr-holistic/.
+ //aclanthology.org/2024.wmt-1.1.
+                                                                      Lin, S., Hilton, J., and Evans, O. TruthfulQA: Measuring
+Kwiatkowski, T., Palomaki, J., Redfield, O., Collins, M.,               How Models Mimic Human Falsehoods. In Proceedings
+ Parikh, A., Alberti, C., Epstein, D., Polosukhin, I., Devlin,          of the 60th Annual Meeting of the Association for Compu-
+ J., Lee, K., Toutanova, K., Jones, L., Kelcey, M., Chang,              tational Linguistics (Volume 1: Long Papers), pp. 3214–
+ M.-W., Dai, A. M., Uszkoreit, J., Le, Q., and Petrov, S.               3252, Dublin, Ireland, 2022. Association for Computa-
+ Natural Questions: A Benchmark for Question Answer-                    tional Linguistics. doi: 10.18653/v1/2022.acl-long.229.
+ ing Research. Transactions of the Association for Compu-               URL https://aclanthology.org/2022.ac
+ tational Linguistics, 7:453–466, November 2019. ISSN                   l-long.229.
+
+                                                                 14
+                                                When AI Benchmarks Plateau
+
+Li*, T., Chiang*, W.-L., Frick, E., Dunlap, L., Zhu, B.,                10.18653/v1/D18-1260. URL http://aclweb.org
+  Gonzalez, J. E., and Stoica, I. From live data to high-               /anthology/D18-1260.
+  quality benchmarks: The arena-hard pipeline, April 2024.
+  URL https://lmsys.org/blog/2024-04-1                                Murahari, V., Deshpande, A., Clark, P., Rajpurohit, T., Sab-
+  9-arena-hard/.                                                       harwal, A., Narasimhan, K., and Kalyan, A. QualE-
+                                                                       val: Qualitative Evaluation for Model Improvement, May
+Liu, Y. L., Blodgett, S. L., Cheung, J. C. K., Liao, Q. V.,            2024. URL http://arxiv.org/abs/2311.028
+  Olteanu, A., and Xiao, Z. ECBD: Evidence-Centered                    07. arXiv:2311.02807 [cs.LG].
+  Benchmark Design for NLP, 2024. URL https://ar
+                                                                      Nie, Y., Williams, A., Dinan, E., Bansal, M., Weston, J., and
+  xiv.org/abs/2406.08723. Version Number: 1.
+                                                                        Kiela, D. Adversarial NLI: A New Benchmark for Natural
+Maslej, N., Fattorini, L., Perrault, R., Parli, V., Reuel, A.,          Language Understanding. In Proceedings of the 58th
+ Brynjolfsson, E., Etchemendy, J., Ligett, K., Lyons, T.,               Annual Meeting of the Association for Computational
+ Manyika, J., Niebles, J. C., Shoham, Y., Wald, R., and                 Linguistics, pp. 4885–4901, Online, 2020. Association
+ Clark, J. Artificial Intelligence Index Report 2024, 2024.             for Computational Linguistics. doi: 10.18653/v1/2020.a
+ URL https://arxiv.org/abs/2405.19522.                                  cl-main.441. URL https://www.aclweb.org/a
+ Version Number: 1.                                                     nthology/2020.acl-main.441.
+
+                                                                      OpenAI. Dataset Language Statistics. Technical report,
+McCoy, R. T., Pavlick, E., and Linzen, T. Right for                     OpenAI, 2020. URL https://github.com/ope
+ the Wrong Reasons: Diagnosing Syntactic Heuristics                     nai/gpt-3/tree/master/dataset_statist
+ in Natural Language Inference. In Proceedings of                       ics.
+ the 57th Annual Meeting of the Association for Com-
+ putational Linguistics, pp. 3428–3448, Florence, Italy,              OpenAI. MMMLU: Multilingual massive multitask lan-
+ 2019. Association for Computational Linguistics. doi:                  guage understanding, 2024. URL https://huggin
+ 10.18653/v1/P19-1334. URL https://aclantho                             gface.co/datasets/openai/MMMLU.
+ logy.org/P19-1334.
+                                                                      OpenAI. Why we no longer evaluate on swe-bench verified.
+Merrill, M. A., Shaw, A. G., Carlini, N., Li, B., Raj, H.,              https://openai.com/index/why-we-no-l
+ Bercovich, I., Shi, L., Shin, J. Y., Walshe, T., Buchanan,             onger- evaluate- swe- bench- verified/,
+ E. K., Shen, J., Ye, G., Lin, H., Poulos, J., Wang, M.,                2024. Accessed: 2026-05-19.
+ Nezhurina, M., Jitsev, J., Lu, D., Mastromichalakis,
+                                                                      Ott, S., Barbosa-Silva, A., Blagec, K., Brauner, J., and
+ O. M., Xu, Z., Chen, Z., Liu, Y., Zhang, R., Chen, L. L.,
+                                                                        Samwald, M. Mapping global dynamics of benchmark
+ Kashyap, A., Uslu, J.-L., Li, J., Wu, J., Yan, M., Bian,
+                                                                        creation and saturation in artificial intelligence. Nature
+ S., Sharma, V., Sun, K., Dillmann, S., Anand, A., Lan-
+                                                                        Communications, 13(1):6793, November 2022. ISSN
+ pouthakoun, A., Koopah, B., Hu, C., Guha, E., Dreiman,
+                                                                        2041-1723. doi: 10.1038/s41467-022-34591-0. URL
+ G. H. S., Zhu, J., Krauth, K., Zhong, L., Muennighoff,
+                                                                        https://www.nature.com/articles/s414
+ N., Amanfu, R., Tan, S., Pimpalgaonkar, S., Aggarwal,
+                                                                        67-022-34591-0.
+ T., Lin, X., Lan, X., Zhao, X., Liang, Y., Wang, Y., Wang,
+ Z., Zhou, C., Heineman, D., Liu, H., Trivedi, H., Yang, J.,          Pacchiardi, L., Tesic, M., Cheke, L. G., and Hernández-
+ Lin, J., Shetty, M., Yang, M., Omi, N., Raoof, N., Li, S.,             Orallo, J. Leaving the barn door open for Clever Hans:
+ Zhuo, T. Y., Lin, W., Dai, Y., Wang, Y., Chai, W., Zhou,               Simple features predict LLM benchmark answers, 2024.
+ S., Wahdany, D., She, Z., Hu, J., Dong, Z., Zhu, Y., Cui,              URL https://arxiv.org/abs/2410.11672.
+ S., Saiyed, A., Kolbeinsson, A., Hu, J., Rytting, C. M.,               Version Number: 1.
+ Marten, R., Wang, Y., Dimakis, A., Konwinski, A., and
+ Schmidt, L. Terminal-Bench: Benchmarking Agents on                   Pang, R. Y., Parrish, A., Joshi, N., Nangia, N., Phang,
+ Hard, Realistic Tasks in Command Line Interfaces, 2026.                J., Chen, A., Padmakumar, V., Ma, J., Thompson, J.,
+ URL https://arxiv.org/abs/2601.11868.                                  He, H., and Bowman, S. QuALITY: Question Answer-
+ Version Number: 1.                                                     ing with Long Input Texts, Yes! In Proceedings of
+                                                                        the 2022 Conference of the North American Chapter
+Mihaylov, T., Clark, P., Khot, T., and Sabharwal, A. Can                of the Association for Computational Linguistics: Hu-
+ a Suit of Armor Conduct Electricity? A New Dataset                     man Language Technologies, pp. 5336–5358, Seattle,
+ for Open Book Question Answering. In Proceedings of                    United States, 2022. Association for Computational Lin-
+ the 2018 Conference on Empirical Methods in Natural                    guistics. doi: 10.18653/v1/2022.naacl-main.391. URL
+ Language Processing, pp. 2381–2391, Brussels, Belgium,                 https://aclanthology.org/2022.naacl-m
+ 2018. Association for Computational Linguistics. doi:                  ain.391.
+
+                                                                 15
+                                                 When AI Benchmarks Plateau
+
+Paperno, D., Kruszewski, G., Lazaridou, A., Pham, N. Q.,               Elser, V., Kreiman, T., Vilchis, V. E. G., Klose, I., Anan-
+  Bernardi, R., Pezzelle, S., Baroni, M., Boleda, G., and              theswaran, U., Zweiger, A., Rawal, K., Li, J., Nguyen,
+  Fernandez, R. The LAMBADA dataset: Word predic-                      J., Daans, N., Heidinger, H., Radionov, M., Rozhoň, V.,
+  tion requiring a broad discourse context. In Proceed-                Ginis, V., Stump, C., Cohen, N., Poświata, R., Tkadlec,
+  ings of the 54th Annual Meeting of the Association for               J., Goldfarb, A., Wang, C., Padlewski, P., Barzowski, S.,
+  Computational Linguistics (Volume 1: Long Papers), pp.               Montgomery, K., Stendall, R., Tucker-Foltz, J., Stade, J.,
+  1525–1534, Berlin, Germany, 2016. Association for Com-               Rogers, T. R., Goertzen, T., Grabb, D., Shukla, A., Givré,
+  putational Linguistics. doi: 10.18653/v1/P16-1144. URL               A., Ambay, J. A., Sen, A., Aziz, M. F., Inlow, M. H.,
+  http://aclweb.org/anthology/P16-1144.                                He, H., Zhang, L., Kaddar, Y., Ängquist, I., Chen, Y.,
+                                                                       Wang, H. K., Ramakrishnan, K., Thornley, E., Terpin, A.,
+Phan, L., Gatti, A., Han, Z., Li, N., Hu, J., Zhang, H.,               Schoelkopf, H., Zheng, E., Carmi, A., Brown, E. D. L.,
+  Zhang, C. B. C., Shaaban, M., Ling, J., Shi, S., Choi,               Zhu, K., Bartolo, M., Wheeler, R., Stehberger, M., Brad-
+  M., Agrawal, A., Chopra, A., Khoja, A., Kim, R., Ren,                shaw, P., Heimonen, J., Sridhar, K., Akov, I., Sandlin,
+  R., Hausenloy, J., Zhang, O., Mazeika, M., Dodonov,                  J., Makarychev, Y., Tam, J., Hoang, H., Cunningham,
+  D., Nguyen, T., Lee, J., Anderson, D., Doroshenko, M.,               D. M., Goryachev, V., Patramanis, D., Krause, M., Re-
+  Stokes, A. C., Mahmood, M., Pokutnyi, O., Iskra, O.,                 denti, A., Aldous, D., Lai, J., Coleman, S., Xu, J., Lee,
+  Wang, J. P., Levin, J.-C., Kazakov, M., Feng, F., Feng,              S., Magoulas, I., Zhao, S., Tang, N., Cohen, M. K., Par-
+  S. Y., Zhao, H., Yu, M., Gangal, V., Zou, C., Wang, Z.,              adise, O., Kirchner, J. H., Ovchynnikov, M., Matos, J. O.,
+  Popov, S., Gerbicz, R., Galgon, G., Schmitt, J., Yeadon,             Shenoy, A., Wang, M., Nie, Y., Sztyber-Betley, A., Fara-
+  W., Lee, Y., Sauers, S., Sanchez, A., Giska, F., Roth,               boschi, P., Riblet, R., Crozier, J., Halasyamani, S., Verma,
+  M., Riis, S., Utpala, S., Burns, N., Goshu, G. M., Naiya,            S., Joshi, P., Meril, E., Ma, Z., Andréoletti, J., Singhal,
+  M. M., Agu, C., Giboney, Z., Cheatom, A., Fournier-                  R., Platnick, J., Nevirkovets, V., Basler, L., Ivanov, A.,
+  Facio, F., Crowson, S.-J., Finke, L., Cheng, Z., Zampese,            Khoury, S., Gustafsson, N., Piccardo, M., Mostaghimi,
+  J., Hoerr, R. G., Nandor, M., Park, H., Gehrunger, T.,               H., Chen, Q., Singh, V., Khánh, T. Q., Rosu, P., Szlyk, H.,
+  Cai, J., McCarty, B., Garretson, A. C., Taylor, E., Sileo,           Brown, Z., Narayan, H., Menezes, A., Roberts, J., Alley,
+  D., Ren, Q., Qazi, U., Li, L., Nam, J., Wydallis, J. B.,             W., Sun, K., Patel, A., Lamparth, M., Reuel, A., Xin,
+  Arkhipov, P., Shi, J. W. L., Bacho, A., Willcocks, C. G.,            L., Xu, H., Loader, J., Martin, F., Wang, Z., Achilleos,
+  Cao, H., Motwani, S., Santos, E. d. O., Veith, J., Vendrow,          A., Preu, T., Korbak, T., Bosio, I., Kazemi, F., Chen, Z.,
+  E., Cojoc, D., Zenitani, K., Robinson, J., Tang, L., Li,             Bálint, B., Lo, E. J. Y., Wang, J., Nunes, M. I. S., Mil-
+  Y., Vendrow, J., Fraga, N. W., Kuchkin, V., Maksimov,                bauer, J., Bari, M. S., Wang, Z., Ansarinejad, B., Sun, Y.,
+  A. P., Marion, P., Efremov, D., Lynch, J., Liang, K.,                Durand, S., Elgnainy, H., Douville, G., Tordera, D., Bal-
+  Mikov, A., Gritsevskiy, A., Guillod, J., Demir, G., Mar-             abanian, G., Wolff, H., Kvistad, L., Milliron, H., Sakor,
+  tinez, D., Pageler, B., Zhou, K., Soori, S., Press, O., Tang,        A., Eron, M., O., A. F. D., Shah, S., Zhou, X., Kamalov,
+  H., Rissone, P., Green, S. R., Brüssel, L., Twayana, M.,             F., Abdoli, S., Santens, T., Barkan, S., Tee, A., Zhang,
+  Dieuleveut, A., Imperial, J. M., Prabhu, A., Yang, J.,               R., Tomasiello, A., De Luca, G. B., Looi, S.-Z., Le, V.-
+  Crispino, N., Rao, A., Zvonkine, D., Loiseau, G., Kalinin,           K., Kolt, N., Pan, J., Rodman, E., Drori, J., Fossum,
+  M., Lukas, M., Manolescu, C., Stambaugh, N., Mishra,                 C. J., Muennighoff, N., Jagota, M., Pradeep, R., Fan, H.,
+  S., Hogg, T., Bosio, C., Coppola, B. P., Salazar, J., Jin,           Eicher, J., Chen, M., Thaman, K., Merrill, W., Firsching,
+  J., Sayous, R., Ivanov, S., Schwaller, P., Senthilkuma, S.,          M., Harris, C., Ciobâcă, S., Gross, J., Pandey, R., Gu-
+  Bran, A. M., Algaba, A., Houte, K. V. d., Van Der Sypt,              sev, I., Jones, A., Agnihotri, S., Zhelnov, P., Mofayezi,
+  L., Verbeken, B., Noever, D., Kopylov, A., Myklebust,                M., Piperski, A., Zhang, D. K., Dobarskyi, K., Leven-
+  B., Li, B., Schut, L., Zheltonozhskii, E., Yuan, Q., Lim,            tov, R., Soroko, I., Duersch, J., Taamazyan, V., Ho, A.,
+  D., Stanley, R., Yang, T., Maar, J., Wykowski, J., Oller,            Ma, W., Held, W., Xian, R., Zebaze, A. R., Mohamed,
+  M., Sahu, A., Ardito, C. G., Hu, Y., Kamdoum, A. G. K.,              M., Leser, J. N., Yuan, M. X., Yacar, L., Lengler, J., Ol-
+  Jin, A., Vilchis, T. G., Zu, Y., Lackner, M., Koppel, J.,            szewska, K., Di Fratta, C., Oliveira, E., Jackson, J. W.,
+  Sun, G., Antonenko, D. S., Chern, S., Zhao, B., Arsene,              Zou, A., Chidambaram, M., Manik, T., Haffenden, H.,
+  P., Cavanagh, J. M., Li, D., Shen, J., Crisostomi, D.,               Stander, D., Dasouqi, A., Shen, A., Golshani, B., Stap,
+  Zhang, W., Dehghan, A., Ivanov, S., Perrella, D., Ka-                D., Kretov, E., Uzhou, M., Zhidkovskaya, A. B., Win-
+  parov, N., Zang, A., Sucholutsky, I., Kharlamova, A.,                ter, N., Rodriguez, M. O., Lauff, R., Wehr, D., Tang,
+  Orel, D., Poritski, V., Ben-David, S., Berger, Z., Whitfill,         C., Hossain, Z., Phillips, S., Samuele, F., Ekström, F.,
+  P., Foster, M., Munro, D., Ho, L., Sivarajan, S., Hava,              Hammon, A., Patel, O., Farhidi, F., Medley, G., Moham-
+  D. B., Kuchkin, A., Holmes, D., Rodriguez-Romero, A.,                madzadeh, F., Peñaflor, M., Kassahun, H., Friedrich, A.,
+  Sommerhage, F., Zhang, A., Moat, R., Schneider, K.,                  Perez, R. H., Pyda, D., Sakal, T., Dhamane, O., Mirabadi,
+  Kazibwe, Z., Clarke, D., Kim, D. H., Dias, F. M., Fish, S.,          A. K., Hallman, E., Okutsu, K., Battaglia, M., Magh-
+
+                                                                  16
+                                               When AI Benchmarks Plateau
+
+soudimehrabani, M., Amit, A., Hulbert, D., Pereira, R.,              Meer, K., Gul, S., Gonzalez, D. E., Alapont, X., Hoover,
+Weber, S., Handoko, Peristyy, A., Malina, S., Mehkary,               A., Chhablani, G., Vargus, F., Agarwal, A., Jiang, Y.,
+M., Aly, R., Reidegeld, F., Dick, A.-K., Friday, C., Singh,          Patil, D., Outevsky, D., Scaria, K. J., Maheshwari, R.,
+M., Shapourian, H., Kim, W., Costa, M., Gurdogan, H.,                Dendane, A., Shukla, P., Cartwright, A., Bogdanov, S.,
+Kumar, H., Ceconello, C., Zhuang, C., Park, H., Car-                 Mündler, N., Möller, S., Arnaboldi, L., Thaman, K., Sid-
+roll, M., Tawfeek, A. R., Steinerberger, S., Aggarwal, D.,           diqi, M. R., Saxena, P., Gupta, H., Fruhauff, T., Sherman,
+Kirchhof, M., Dai, L., Kim, E., Ferret, J., Shah, J., Wang,          G., Vincze, M., Usawasutsakorn, S., Ler, D., Radhakrish-
+Y., Yan, M., Burdzy, K., Zhang, L., Franca, A., Pham,                nan, A., Enyekwe, I., Salauddin, S. M., Muzhen, J., Mak-
+D. T., Loh, K. Y., Jackson, A., Giordano, P., Petersen, P.,          sapetyan, A., Rossbach, V., Harjadi, C., Bahaloohoreh,
+Cosma, A., Colino, J., White, C., Votava, J., Vinnikov,              M., Sparrow, C., Sidhu, J., Ali, S., Bian, S., Lai, J., Singer,
+V., Delaney, E., Spelda, P., Stritecky, V., Shahid, S. M.,           E., Uro, J. L., Bateman, G., Sayed, M., Menshawy, A.,
+Mourrat, J.-C., Vetoshkin, L., Sponselee, K., Bacho, R.,             Duclosel, D., Bezzi, D., Jain, Y., Aaron, A., Tiryakioglu,
+Yong, Z.-X., de la Rosa, F., Cho, N., Li, X., Malod, G.,             M., Siddh, S., Krenek, K., Shah, I. A., Jin, J., Creighton,
+Weller, O., Albani, G., Lang, L., Laurendeau, J., Kazakov,           S., Peskoff, D., EL-Wasif, Z., P, R., Richmond, M., Mc-
+D., Adesanya, F., Portier, J., Hollom, L., Souza, V., Zhou,          Gowan, J., Patwardhan, T., Sun, H.-Y., Sun, T., Zubić, N.,
+Y. A., Degorre, J., Yalın, Y., Obikoya, G. D., Rai, Bigi,            Sala, S., Ebert, S., Kaddour, J., Schottdorf, M., Wang, D.,
+F., Boscá, M. C., Shumar, O., Bacho, K., Recchia, G.,                Petruzella, G., Meiburg, A., Medved, T., ElSheikh, A.,
+Popescu, M., Shulga, N., Tanwie, N. M., Lux, T. C. H.,               Hebbar, S. A., Vaquero, L., Yang, X., Poulos, J., Zouhar,
+Rank, B., Ni, C., Brooks, M., Yakimchyk, A., Huanxu,                 V., Bogdanik, S., Zhang, M., Sanz-Ros, J., Anugraha,
+Liu, Cavalleri, S., Häggström, O., Verkama, E., New-                 D., Dai, Y., Nhu, A. N., Wang, X., Demircali, A. A.,
+bould, J., Gundlach, H., Brito-Santana, L., Amaro, B.,               Jia, Z., Zhou, Y., Wu, J., He, M., Chandok, N., Sinha,
+Vajipey, V., Grover, R., Wang, T., Kratish, Y., Li, W.-D.,           A., Luo, G., Le, L., Noyé, M., Perełkiewicz, M., Pan-
+Gopi, S., Caciolai, A., de Witt, C. S., Hernández-Cámara,            tidis, I., Qi, T., Purohit, S. S., Parcalabescu, L., Nguyen,
+P., Rodolà, E., Robins, J., Williamson, D., Cheng, V.,               T.-H., Winata, G. I., Ponti, E. M., Li, H., Dhole, K.,
+Raynor, B., Qi, H., Segev, B., Fan, J., Martinson, S.,               Park, J., Abbondanza, D., Wang, Y., Nayak, A., Caetano,
+Wang, E. Y., Hausknecht, K., Brenner, M. P., Mao, M.,                D. M., Wong, A. A. W. L., del Rio-Chanona, M., Kondor,
+Demian, C., Kassani, P., Zhang, X., Avagian, D., Scipio,             D., Francois, P., Chalstrey, E., Zsambok, J., Hoyer, D.,
+E. J., Ragoler, A., Tan, J., Sims, B., Plecnik, R., Kirtland,        Reddish, J., Hauser, J., Rodrigo-Ginés, F.-J., Datta, S.,
+A., Bodur, O. F., Shinde, D. P., Labrador, Y. C. L., Adoul,          Shepherd, M., Kamphuis, T., Zhang, Q., Kim, H., Sun,
+Z., Zekry, M., Karakoc, A., Santos, T. C. B., Shamseldeen,           R., Yao, J., Dernoncourt, F., Krishna, S., Rismanchian,
+S., Karim, L., Liakhovitskaia, A., Resman, N., Farina,               S., Pu, B., Pinto, F., Wang, Y., Shridhar, K., Overholt,
+N., Gonzalez, J. C., Maayan, G., Anderson, E., Pena, R.              K. J., Briia, G., Nguyen, H., David, Bartomeu, S., Pang,
+D. O., Kelley, E., Mariji, H., Pouriamanesh, R., Wu, W.,             T. C., Wecker, A., Xiong, Y., Li, F., Huber, L. S., Jaeger,
+Finocchio, R., Alarab, I., Cole, J., Ferreira, D., Johnson,          J., De Maddalena, R., Lù, X. H., Zhang, Y., Beger, C.,
+B., Safdari, M., Dai, L., Arthornthurasuk, S., McAlis-               Kon, P. T. J., Li, S., Sanker, V., Yin, M., Liang, Y., Zhang,
+ter, I. C., Moyano, A. J., Pronin, A., Fan, J., Ramirez-             X., Agrawal, A., Yifei, L. S., Zhang, Z., Cai, M., Sonmez,
+Trinidad, A., Malysheva, Y., Pottmaier, D., Taheri, O.,              Y., Cozianu, C., Li, C., Slen, A., Yu, S., Park, H. K.,
+Stepanic, S., Perry, S., Askew, L., Rodríguez, R. A. H.,             Sarti, G., Briański, M., Stolfo, A., Nguyen, T. A., Zhang,
+Minissi, A. M. R., Lorena, R., Iyer, K., Fasiludeen, A. A.,          M., Perlitz, Y., Hernandez-Orallo, J., Li, R., Shabani, A.,
+Clark, R., Ducey, J., Piza, M., Somrak, M., Vergo, E.,               Juefei-Xu, F., Dhingra, S., Zohar, O., Nguyen, M. C.,
+Qin, J., Borbás, B., Chu, E., Lindsey, J., Jallon, A., McIn-         Pondaven, A., Yilmaz, A., Zhao, X., Jin, C., Jiang, M.,
+nis, I. M. J., Chen, E., Semler, A., Gloor, L., Shah, T.,            Todoran, S., Han, X., Kreuer, J., Rabern, B., Plassart, A.,
+Carauleanu, M., Lauer, P., Huy, T. D., Shahrtash, H., Duc,           Maggetti, M., Yap, L., Geirhos, R., Kean, J., Wang, D.,
+E., Lewark, L., Brown, A., Albanie, S., Weber, B., Vaz,              Mollaei, S., Sun, C., Yin, Y., Wang, S., Li, R., Chang,
+W. S., Clavier, P., Fan, Y., Silva, G. P. R. e., Long, Lian,         Y., Wei, A., Bizeul, A., Wang, X., Arrais, A. O., Mukher-
+Abramovitch, M., Jiang, X., Mendoza, S., Islam, M., Gon-             jee, K., Chamorro-Padial, J., Liu, J., Qu, X., Guan, J.,
+zalez, J., Mavroudis, V., Xu, J., Kumar, P., Goswami, L. P.,         Bouyamourn, A., Wu, S., Plomecka, M., Chen, J., Tang,
+Bugas, D., Heydari, N., Jeanplong, F., Jansen, T., Pinto,            M., Deng, J., Subramanian, S., Xi, H., Chen, H., Zhang,
+A., Apronti, A., Galal, A., Ze-An, N., Singh, A., Jiang,             W., Ren, Y., Tu, H., Kim, S., Chen, Y., Marjanović, S. V.,
+T., Xavier, J. o. A., Agarwal, K. P., Berkani, M., Zhang,            Ha, J., Luczyna, G., Ma, J. J., Shen, Z., Song, D., Zhang,
+G., Du, Z., Junior, B. A. d. O., Malishev, D., Remy, N.,             C. E., Wang, Z., Gendron, G., Xiao, Y., Smucker, L.,
+Hartman, T. D., Tarver, T., Mensah, S., Loume, G. A.,                Weng, E., Lee, K. H., Ye, Z., Ermon, S., Lopez-Miguel,
+Morak, W., Habibi, F., Hoback, S., Cai, W., Gimenez, J.,             I. D., Knights, T., Gitter, A., Park, N., Wei, B., Chen,
+Montecillo, R. G., Łucki, J., Campbell, R., Sharma, A.,              H., Pai, K., Elkhanany, A., Lin, H., Siedler, P. D., Fang,
+
+                                                                17
+                                                 When AI Benchmarks Plateau
+
+  J., Mishra, R., Zsolnai-Fehér, K., Jiang, X., Khan, S.,                2392, Austin, Texas, 2016. Association for Computa-
+  Yuan, J., Jain, R. K., Lin, X., Peterson, M., Wang, Z.,                tional Linguistics. doi: 10.18653/v1/D16-1264. URL
+  Malusare, A., Tang, M., Gupta, I., Fosin, I., Kang, T.,                http://aclweb.org/anthology/D16-1264.
+  Dworakowska, B., Matsumoto, K., Zheng, G., Sewuster,
+  G., Villanueva, J. P., Rannev, I., Chernyavsky, I., Chen,            Rajpurkar, P., Jia, R., and Liang, P. Know What You Don’t
+  J., Banik, D., Racz, B., Dong, W., Wang, J., Bashmal, L.,              Know: Unanswerable Questions for SQuAD. In Proceed-
+  Gonçalves, D. V., Hu, W., Bar, K., Bohdal, O., Patlan,                 ings of the 56th Annual Meeting of the Association for
+  A. S., Dhuliawala, S., Geirhos, C., Wist, J., Kansal, Y.,              Computational Linguistics (Volume 2: Short Papers), pp.
+  Chen, B., Tire, K., Yücel, A. T., Christof, B., Singla, V.,            784–789, Melbourne, Australia, 2018. Association for
+  Song, Z., Chen, S., Ge, J., Ponkshe, K., Park, I., Shi, T.,            Computational Linguistics. doi: 10.18653/v1/P18-2124.
+  Ma, M. Q., Mak, J., Lai, S., Moulin, A., Cheng, Z., Zhu,               URL http://aclweb.org/anthology/P18-2
+  Z., Zhang, Z., Patil, V., Jha, K., Men, Q., Wu, J., Zhang,             124.
+  T., Vieira, B. H., Aji, A. F., Chung, J.-W., Mahfoud, M.,
+                                                                       Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang,
+  Hoang, H. T., Sperzel, M., Hao, W., Meding, K., Xu, S.,
+                                                                         R. Y., Dirani, J., Michael, J., and Bowman, S. R. GPQA:
+  Kostakos, V., Manini, D., Liu, Y., Toukmaji, C., Paek, J.,
+                                                                         A Graduate-Level Google-Proof Q&amp;A Benchmark,
+  Yu, E., Demircali, A. E., Sun, Z., Dewerpe, I., Qin, H.,
+                                                                         2023. URL https://arxiv.org/abs/2311.1
+  Pflugfelder, R., Bailey, J., Morris, J., Heilala, V., Rosset,
+                                                                         2022. Version Number: 1.
+  S., Yu, Z., Chen, P. E., Yeo, W., Jain, E., Yang, R., Chigu-
+  rupati, S., Chernyavsky, J., Reddy, S. P., Venugopalan, S.,          Sainz, O., García-Ferrero, I., Jacovi, A., Ander Campos, J.,
+  Batra, H., Park, C. F., Tran, H., Maximiano, G., Zhang,                Elazar, Y., Agirre, E., Goldberg, Y., Chen, W.-L., Chim,
+  G., Liang, Y., Shiyu, H., Xu, R., Pan, R., Suresh, S.,                 J., Choshen, L., D’Amico-Wong, L., Dell, M., Fan, R.-Z.,
+  Liu, Z., Gulati, S., Zhang, S., Turchin, P., Bartlett, C. W.,          Golchin, S., Li, Y., Liu, P., Pahwa, B., Prabhu, A., Sharma,
+  Scotese, C. R., Cao, P. M., Wu, B., Karwowski, J., Scara-              S., Silcock, E., Solonko, K., Stap, D., Surdeanu, M.,
+  muzza, D., Nattanmai, A., McKellips, G., Cheraku, A.,                  Tseng, Y.-M., Udandarao, V., Wang, Z., Xu, R., and Yang,
+  Suhail, A., Luo, E., Deng, M., Luo, J., Zhang, A., Jindel,             J. Data Contamination Report from the 2024 CONDA
+  K., Halevy, K., Baranov, A., Liu, M., Avadhanam, A.,                   Shared Task. In Proceedings of the 1st Workshop on Data
+  Zhang, D., Ma, B., Fu, E., Do, L., Lass, J., Yang, H.,                 Contamination (CONDA), pp. 41–56, Bangkok, Thailand,
+  Sunkari, S., Bharath, V., Ai, V., Leung, J., Agrawal, R.,              2024. Association for Computational Linguistics. doi:
+  Zhou, A., Chen, K., Kalpathi, T., Xu, Z., Wang, G., Xiao,              10.18653/v1/2024.conda-1.4. URL https://aclant
+  T., Maung, E., Lee, S., Yue, R., Zhao, B., Yoon, J., Sun,              hology.org/2024.conda-1.4.
+  S., Singh, A., Peng, C., Osbey, T., Wang, T., Echeazu, D.,
+  Wu, T., Patel, S., Kulkarni, V., Sundarapandiyan, V., Le,            Sakaguchi, K., Le Bras, R., Bhagavatula, C., and Choi, Y.
+  A., Nasim, Z., Yalam, S., Kasamsetty, R., Samal, S., Sun,              WinoGrande: An Adversarial Winograd Schema Chal-
+  D., Shah, N., Saha, A., Zhang, A., Nguyen, L., Nagu-                   lenge at Scale. Proceedings of the AAAI Conference on Ar-
+  malli, L., Wang, K., Wu, A., Telluri, A., Dillmann, S.,                tificial Intelligence, 34(05):8732–8740, April 2020. ISSN
+  Wang, Z., Luo, J., Lunn, H., Gazizov, A., Qiu, H., Hart,               2374-3468, 2159-5399. doi: 10.1609/aaai.v34i05.6399.
+  A. G., Gabrielsson, R. B., Lukoianov, A., Yue, S., Wang,               URL https://ojs.aaai.org/index.php/A
+  A., and Hendrycks, D. Humanity’s Last Exam, 2025.                      AAI/article/view/6399.
+  URL https://arxiv.org/abs/2501.14249.
+  Version Number: 10.                                                  Salaudeen, O. E., Reuel, A., Ahmed, A. M., Bedi, S.,
+                                                                         Robertson, Z., Sundar, S., Domingue, B. W., Wang, A.,
+Raji, I. D., Bender, E. M., Paullada, A., Denton, E., and                and Koyejo, S. Measurement to Meaning: A Validity-
+  Hanna, A. AI and the Everything in the Whole Wide                      Centered Framework for AI Evaluation. In NeurIPS 2025
+  World Benchmark. In Proceedings of the Neural Infor-                   Workshop on Evaluating the Evolving LLM Lifecycle:
+  mation Processing Systems Track on Datasets and Bench-                 Benchmarks, Emergent Abilities, and Scaling, 2025. URL
+  marks. Curran, 2021. URL https://datasets-b                            https://openreview.net/forum?id=2Bw6
+  enchmarks-proceedings.neurips.cc/pape                                  uC49QF.
+  r_files/paper/2021/file/084b6fbb1072
+  9ed4da8c3d3f5a3ae7c9-Paper-round2.pdf.                               Sap, M., Rashkin, H., Chen, D., Le Bras, R., and Choi,
+  arXiv: 2111.15366.                                                     Y. Social IQa: Commonsense Reasoning about Social
+                                                                         Interactions. In Proceedings of the 2019 Conference
+Rajpurkar, P., Zhang, J., Lopyrev, K., and Liang, P. SQuAD:              on Empirical Methods in Natural Language Processing
+  100,000+ Questions for Machine Comprehension of Text.                  and the 9th International Joint Conference on Natural
+  In Proceedings of the 2016 Conference on Empirical                     Language Processing (EMNLP-IJCNLP), pp. 4462–4472,
+  Methods in Natural Language Processing, pp. 2383–                      Hong Kong, China, 2019. Association for Computational
+
+                                                                  18
+                                               When AI Benchmarks Plateau
+
+  Linguistics. doi: 10.18653/v1/D19-1454. URL https:                 Bojanowski, B., Özyurt, B., Hedayatnia, B., Neyshabur,
+  //www.aclweb.org/anthology/D19-1454.                               B., Inden, B., Stein, B., Ekmekci, B., Lin, B. Y., Howald,
+                                                                     B., Orinion, B., Diao, C., Dour, C., Stinson, C., Argueta,
+Saxon, M., Holtzman, A., West, P., Wang, W. Y., and Saphra,          C., Ferri, C., Singh, C., Rathkopf, C., Meng, C., Baral, C.,
+  N. Benchmarks as Microscopes: A Call for Model Metrol-             Wu, C., Callison-Burch, C., Waites, C., Voigt, C., Man-
+  ogy, 2024. URL https://arxiv.org/abs/2407                          ning, C. D., Potts, C., Ramirez, C., Rivera, C. E., Siro,
+  .16711. Version Number: 2.                                         C., Raffel, C., Ashcraft, C., Garbacea, C., Sileo, D., Gar-
+                                                                     rette, D., Hendrycks, D., Kilman, D., Roth, D., Freeman,
+Schaeffer, R. Pretraining on the Test Set Is All You Need,
+                                                                     C. D., Khashabi, D., Levy, D., González, D. M., Per-
+  2023. URL https://arxiv.org/abs/2309.0
+                                                                     szyk, D., Hernandez, D., Chen, D., Ippolito, D., Gilboa,
+  8632. Version Number: 1.
+                                                                     D., Dohan, D., Drakard, D., Jurgens, D., Datta, D., Gan-
+Shi, F., Suzgun, M., Freitag, M., Wang, X., Srivats, S.,             guli, D., Emelin, D., Kleyko, D., Yuret, D., Chen, D.,
+  Vosoughi, S., Chung, H. W., Tay, Y., Ruder, S., Zhou, D.,          Tam, D., Hupkes, D., Misra, D., Buzan, D., Mollo, D. C.,
+  Das, D., and Wei, J. Language models are multilingual              Yang, D., Lee, D.-H., Schrader, D., Shutova, E., Cubuk,
+  chain-of-thought reasoners. In The Eleventh International          E. D., Segal, E., Hagerman, E., Barnes, E., Donoway,
+  Conference on Learning Representations, 2023. URL                  E., Pavlick, E., Rodolà, E., Lam, E., Chu, E., Tang, E.,
+  https://openreview.net/forum?id=fR3w                               Erdem, E., Chang, E., Chi, E. A., Dyer, E., Jerzak, E.,
+  GCk-IXp.                                                           Kim, E., Manyasi, E. E., Zheltonozhskii, E., Xia, F., Siar,
+                                                                     F., Martínez-Plumed, F., Happé, F., Chollet, F., Rong, F.,
+Singh, S., Romanou, A., Fourrier, C., Adelani, D. I., Ngui,          Mishra, G., Winata, G. I., Melo, G. d., Kruszewski, G.,
+  J. G., Vila-Suero, D., Limkonchotiwat, P., Marchisio,              Parascandolo, G., Mariani, G., Wang, G. X., Jaimovitch-
+  K., Leong, W. Q., Susanto, Y., Ng, R., Longpre, S.,                Lopez, G., Betz, G., Gur-Ari, G., Galijasevic, H., Kim,
+  Ruder, S., Ko, W.-Y., Bosselut, A., Oh, A., Martins, A.,           H., Rashkin, H., Hajishirzi, H., Mehta, H., Bogar, H.,
+  Choshen, L., Ippolito, D., Ferrante, E., Fadaee, M., Er-           Shevlin, H. F. A., Schuetze, H., Yakura, H., Zhang, H.,
+  mis, B., and Hooker, S. Global MMLU: Understanding                 Wong, H. M., Ng, I., Noble, I., Jumelet, J., Geissinger, J.,
+  and Addressing Cultural and Linguistic Biases in Multi-            Kernion, J., Hilton, J., Lee, J., Fisac, J. F., Simon, J. B.,
+  lingual Evaluation. In Proceedings of the 63rd Annual              Koppel, J., Zheng, J., Zou, J., Kocon, J., Thompson, J.,
+  Meeting of the Association for Computational Linguis-              Wingfield, J., Kaplan, J., Radom, J., Sohl-Dickstein, J.,
+  tics (Volume 1: Long Papers), pp. 18761–18799, Vienna,             Phang, J., Wei, J., Yosinski, J., Novikova, J., Bosscher,
+  Austria, 2025. Association for Computational Linguistics.          J., Marsh, J., Kim, J., Taal, J., Engel, J., Alabi, J., Xu,
+  doi: 10.18653/v1/2025.acl-long.919. URL https:                     J., Song, J., Tang, J., Waweru, J., Burden, J., Miller, J.,
+  //aclanthology.org/2025.acl-long.919.                              Balis, J. U., Batchelder, J., Berant, J., Frohberg, J., Rozen,
+                                                                     J., Hernandez-Orallo, J., Boudeman, J., Guerr, J., Jones,
+Son, G., Hong, J., Ko, H., and Thorne, J. Linguistic Gener-          J., Tenenbaum, J. B., Rule, J. S., Chua, J., Kanclerz, K.,
+  alizability of Test-Time Scaling in Mathematical Rea-              Livescu, K., Krauth, K., Gopalakrishnan, K., Ignatyeva,
+  soning. In Proceedings of the 63rd Annual Meeting                  K., Markert, K., Dhole, K., Gimpel, K., Omondi, K.,
+  of the Association for Computational Linguistics (Vol-             Mathewson, K. W., Chiafullo, K., Shkaruta, K., Shridhar,
+  ume 1: Long Papers), pp. 14333–14368, Vienna, Aus-                 K., McDonell, K., Richardson, K., Reynolds, L., Gao,
+  tria, 2025. Association for Computational Linguistics.             L., Zhang, L., Dugan, L., Qin, L., Contreras-Ochando,
+  doi: 10.18653/v1/2025.acl-long.699. URL https:                     L., Morency, L.-P., Moschella, L., Lam, L., Noble, L.,
+  //aclanthology.org/2025.acl-long.699.                              Schmidt, L., He, L., Oliveros-Colón, L., Metz, L., Senel,
+Srivastava, A., Rastogi, A., Rao, A., Shoeb, A. A. M., Abid,         L. K., Bosma, M., Sap, M., Hoeve, M. T., Farooqi, M.,
+  A., Fisch, A., Brown, A. R., Santoro, A., Gupta, A.,               Faruqui, M., Mazeika, M., Baturan, M., Marelli, M.,
+   Garriga-Alonso, A., Kluska, A., Lewkowycz, A., Agar-              Maru, M., Ramirez-Quintana, M. J., Tolkiehn, M., Giu-
+  wal, A., Power, A., Ray, A., Warstadt, A., Kocurek, A. W.,         lianelli, M., Lewis, M., Potthast, M., Leavitt, M. L., Ha-
+   Safaya, A., Tazarv, A., Xiang, A., Parrish, A., Nie, A.,          gen, M., Schubert, M., Baitemirova, M. O., Arnaud, M.,
+   Hussain, A., Askell, A., Dsouza, A., Slone, A., Rahane,           McElrath, M., Yee, M. A., Cohen, M., Gu, M., Ivanitskiy,
+  A., Iyer, A. S., Andreassen, A. J., Madotto, A., Santilli,         M., Starritt, M., Strube, M., Sw˛edrowski, M., Bevilac-
+  A., Stuhlmüller, A., Dai, A. M., La, A., Lampinen, A. K.,          qua, M., Yasunaga, M., Kale, M., Cain, M., Xu, M.,
+   Zou, A., Jiang, A., Chen, A., Vuong, A., Gupta, A., Got-          Suzgun, M., Walker, M., Tiwari, M., Bansal, M., Amin-
+   tardi, A., Norelli, A., Venkatesh, A., Gholamidavoodi, A.,        naseri, M., Geva, M., Gheini, M., T, M. V., Peng, N., Chi,
+  Tabassum, A., Menezes, A., Kirubarajan, A., Mullokan-              N. A., Lee, N., Krakover, N. G.-A., Cameron, N., Roberts,
+   dov, A., Sabharwal, A., Herrick, A., Efrat, A., Erdem,            N., Doiron, N., Martinez, N., Nangia, N., Deckers, N.,
+  A., Karakaş, A., Roberts, B. R., Loe, B. S., Zoph, B.,            Muennighoff, N., Keskar, N. S., Iyer, N. S., Constant,
+
+                                                                19
+                                                 When AI Benchmarks Plateau
+
+  N., Fiedel, N., Wen, N., Zhang, O., Agha, O., Elbagh-                   indings-acl.824. URL https://aclanthology.o
+  dadi, O., Levy, O., Evans, O., Casares, P. A. M., Doshi,                rg/2023.findings-acl.824.
+  P., Fung, P., Liang, P. P., Vicol, P., Alipoormolabashi,
+  P., Liao, P., Liang, P., Chang, P. W., Eckersley, P., Htut,           Talmor, A., Herzig, J., Lourie, N., and Berant, J. Common-
+  P. M., Hwang, P., Miłkowski, P., Patil, P., Pezeshkpour, P.,            senseQA: A Question Answering Challenge Targeting
+  Oli, P., Mei, Q., Lyu, Q., Chen, Q., Banjade, R., Rudolph,              Commonsense Knowledge. In Burstein, J., Doran, C., and
+  R. E., Gabriel, R., Habacker, R., Risco, R., Millière, R.,              Solorio, T. (eds.), Proceedings of the 2019 Conference of
+  Garg, R., Barnes, R., Saurous, R. A., Arakawa, R., Ray-                 the North American Chapter of the Association for Com-
+  maekers, R., Frank, R., Sikand, R., Novak, R., Sitelew, R.,             putational Linguistics: Human Language Technologies,
+  Bras, R. L., Liu, R., Jacobs, R., Zhang, R., Salakhutdinov,             Volume 1 (Long and Short Papers), pp. 4149–4158, Min-
+  R., Chi, R. A., Lee, S. R., Stovall, R., Teehan, R., Yang,              neapolis, Minnesota, June 2019. Association for Compu-
+  R., Singh, S., Mohammad, S. M., Anand, S., Dillavou, S.,                tational Linguistics. doi: 10.18653/v1/N19-1421. URL
+  Shleifer, S., Wiseman, S., Gruetter, S., Bowman, S. R.,                 https://aclanthology.org/N19-1421/.
+  Schoenholz, S. S., Han, S., Kwatra, S., Rous, S. A., Ghaz-
+  arian, S., Ghosh, S., Casey, S., Bischoff, S., Gehrmann,              Team, T. T.-B. Terminal-bench: A benchmark for AI agents
+  S., Schuster, S., Sadeghi, S., Hamdan, S., Zhou, S., Sri-               in terminal environments, Apr 2025. URL https://
+  vastava, S., Shi, S., Singh, S., Asaadi, S., Gu, S. S.,                 github.com/laude-institute/terminal-b
+  Pachchigar, S., Toshniwal, S., Upadhyay, S., Debnath,                   ench.
+  S. S., Shakeri, S., Thormeyer, S., Melzi, S., Reddy, S.,
+  Makini, S. P., Lee, S.-H., Torene, S., Hatwar, S., Dehaene,           Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi,
+  S., Divic, S., Ermon, S., Biderman, S., Lin, S., Prasad,                A., Babaei, Y., Bashlykov, N., Batra, S., Bhargava, P.,
+  S., Piantadosi, S., Shieber, S., Misherghi, S., Kiritchenko,            Bhosale, S., Bikel, D., Blecher, L., Ferrer, C. C., Chen,
+  S., Mishra, S., Linzen, T., Schuster, T., Li, T., Yu, T., Ali,          M., Cucurull, G., Esiobu, D., Fernandes, J., Fu, J., Fu, W.,
+  T., Hashimoto, T., Wu, T.-L., Desbordes, T., Rothschild,                Fuller, B., Gao, C., Goswami, V., Goyal, N., Hartshorn,
+  T., Phan, T., Wang, T., Nkinyili, T., Schick, T., Kornev,               A., Hosseini, S., Hou, R., Inan, H., Kardas, M., Kerkez,
+  T., Tunduny, T., Gerstenberg, T., Chang, T., Neeraj, T.,                V., Khabsa, M., Kloumann, I., Korenev, A., Koura, P. S.,
+  Khot, T., Shultz, T., Shaham, U., Misra, V., Demberg, V.,               Lachaux, M.-A., Lavril, T., Lee, J., Liskovich, D., Lu, Y.,
+  Nyamai, V., Raunak, V., Ramasesh, V. V., prabhu, v. u.,                 Mao, Y., Martinet, X., Mihaylov, T., Mishra, P., Molybog,
+  Padmakumar, V., Srikumar, V., Fedus, W., Saunders, W.,                  I., Nie, Y., Poulton, A., Reizenstein, J., Rungta, R., Saladi,
+  Zhang, W., Vossen, W., Ren, X., Tong, X., Zhao, X., Wu,                 K., Schelten, A., Silva, R., Smith, E. M., Subramanian, R.,
+  X., Shen, X., Yaghoobzadeh, Y., Lakretz, Y., Song, Y.,                  Tan, X. E., Tang, B., Taylor, R., Williams, A., Kuan, J. X.,
+  Bahri, Y., Choi, Y., Yang, Y., Hao, S., Chen, Y., Belinkov,             Xu, P., Yan, Z., Zarov, I., Zhang, Y., Fan, A., Kambadur,
+  Y., Hou, Y., Hou, Y., Bai, Y., Seid, Z., Zhao, Z., Wang, Z.,            M., Narang, S., Rodriguez, A., Stojnic, R., Edunov, S.,
+  Wang, Z. J., Wang, Z., and Wu, Z. Beyond the Imitation                  and Scialom, T. Llama 2: Open Foundation and Fine-
+  Game: Quantifying and extrapolating the capabilities                    Tuned Chat Models, 2023. URL https://arxiv.or
+  of language models. Transactions on Machine Learn-                      g/abs/2307.09288. Version Number: 2.
+  ing Research, 2023. ISSN 2835-8856. URL https:
+                                                                        Union, E. Article 51: Classification of general-purpose AI
+  //openreview.net/forum?id=uyTL5Bvosj.
+                                                                          models as general-purpose AI models with systemic risk,
+Subramonian, A., Yuan, X., Daumé Iii, H., and Blodgett,                   2024. URL https://eur-lex.europa.eu/eli
+  S. L. It Takes Two to Tango: Navigating Conceptualiza-                 /reg/2024/1689/oj. [Accessed 12-01-2026].
+  tions of NLP Tasks and Measurements of Performance.
+  In Findings of the Association for Computational Lin-                 Vilares, D. and Gómez-Rodríguez, C. HEAD-QA: A
+  guistics: ACL 2023, pp. 3234–3279, Toronto, Canada,                     Healthcare Dataset for Complex Reasoning. In Pro-
+  2023. Association for Computational Linguistics. doi:                   ceedings of the 57th Annual Meeting of the Associa-
+  10.18653/v1/2023.findings-acl.202. URL https://ac                       tion for Computational Linguistics, pp. 960–966, Flo-
+  lanthology.org/2023.findings-acl.202.                                   rence, Italy, 2019. Association for Computational Lin-
+                                                                          guistics. doi: 10.18653/v1/P19-1092. URL https:
+Suzgun, M., Scales, N., Schärli, N., Gehrmann, S., Tay, Y.,               //aclanthology.org/P19-1092.
+  Chung, H. W., Chowdhery, A., Le, Q., Chi, E., Zhou, D.,
+  and Wei, J. Challenging BIG-Bench Tasks and Whether                   Wang, A., Singh, A., Michael, J., Hill, F., Levy, O., and
+  Chain-of-Thought Can Solve Them. In Findings of the                    Bowman, S. GLUE: A Multi-Task Benchmark and Anal-
+  Association for Computational Linguistics: ACL 2023,                   ysis Platform for Natural Language Understanding, 2018.
+  pp. 13003–13051, Toronto, Canada, 2023. Association                    URL http://aclweb.org/anthology/W18-5
+  for Computational Linguistics. doi: 10.18653/v1/2023.f                 446.
+
+                                                                   20
+                                                When AI Benchmarks Plateau
+
+Wang, A., Pruksachatkun, Y., Nangia, N., Singh, A.,                     Comparison. In Proceedings of the 2023 Conference on
+ Michael, J., Hill, F., Levy, O., and Bowman, S. R. Su-                 Empirical Methods in Natural Language Processing, pp.
+ perGLUE: a stickier benchmark for general-purpose lan-                 9424–9434, Singapore, 2023. Association for Computa-
+ guage understanding systems. In Proceedings of the 33rd                tional Linguistics. doi: 10.18653/v1/2023.emnlp-main.
+ International Conference on Neural Information Process-                586. URL https://aclanthology.org/2023.
+ ing Systems, Red Hook, NY, USA, 2019. Curran Asso-                     emnlp-main.586.
+ ciates Inc.
+                                                                      Zellers, R., Holtzman, A., Bisk, Y., Farhadi, A., and Choi,
+Wang, W., Tu, Z., Chen, C., Yuan, Y., Huang, J.-t., Jiao,               Y. HellaSwag: Can a Machine Really Finish Your Sen-
+ W., and Lyu, M. All Languages Matter: On the Mul-                      tence? In Proceedings of the 57th Annual Meeting of
+ tilingual Safety of LLMs. In Findings of the Asso-                     the Association for Computational Linguistics, pp. 4791–
+ ciation for Computational Linguistics ACL 2024, pp.                    4800, Florence, Italy, 2019. Association for Computa-
+ 5865–5877, Bangkok, Thailand and virtual meeting,                      tional Linguistics. doi: 10.18653/v1/P19-1472. URL
+ 2024a. Association for Computational Linguistics. doi:                 https://aclanthology.org/P19-1472.
+ 10.18653/v1/2024.findings-acl.349. URL https://ac
+ lanthology.org/2024.findings-acl.349.                                Zeng, Y., Yang, Y., Zhou, A., Tan, J. Z., Tu, Y., Mai, Y.,
+                                                                        Klyman, K., Pan, M., Jia, R., Song, D., Liang, P., and
+Wang, Y., Ma, X., Zhang, G., Ni, Y., Chandra, A., Guo, S.,              Li, B. AIR-Bench 2024: A Safety Benchmark Based
+ Ren, W., Arulraj, A., He, X., Jiang, Z., Li, T., Ku, M.,               on Risk Categories from Regulations and Policies, 2024.
+ Wang, K., Zhuang, A., Fan, R., Yue, X., and Chen, W.                   URL https://arxiv.org/abs/2407.17436.
+ MMLU-Pro: a more robust and challenging multi-task                     Version Number: 2.
+ language understanding benchmark, 2024b.
+                                                                      Zheng, Z., Cheng, Z., Shen, Z., Zhou, S., Liu, K., He,
+Wei, J., Karina, N., Chung, H. W., Jiao, Y. J., Papay, S.,              H., Li, D., Wei, S., Hao, H., Yao, J., Sheng, P., Wang,
+ Glaese, A., Schulman, J., and Fedus, W. Measuring short-               Z., Chai, W., Korolova, A., Henderson, P., Arora, S.,
+ form factuality in large language models, 2024. URL ht                 Viswanath, P., Shang, J., and Xie, S. LiveCodeBench
+ tps://arxiv.org/abs/2411.04368. Version                                Pro: How Do Olympiad Medalists Judge LLMs in Com-
+ Number: 1.                                                             petitive Programming? In Belgrave, D., Zhang, C., Lin,
+                                                                        H., Pascanu, R., Koniusz, P., Ghassemi, M., and Chen,
+Wei, K., Paskov, P., Dev, S., Byun, M. J., Reuel, A., Roberts-          N. (eds.), Advances in Neural Information Processing
+ Gaal, X., Calcott, R., Coxon, E., and Deshpande, C. Po-                Systems, volume 38. Curran Associates, Inc., 2025. URL
+ sition: Human baselines in model evaluations need rigor                https://proceedings.neurips.cc/paper
+ and transparency (With recommendations & reporting                     _files/paper/2025/file/9712b78386ceb
+ checklist). In Singh, A., Fazel, M., Hsu, D., Lacoste-                 dc3db7f1a48c2d20edb-Paper-Datasets_an
+ Julien, S., Berkenkamp, F., Maharaj, T., Wagstaff, K., and             d_Benchmarks_Track.pdf.
+ Zhu, J. (eds.), Proceedings of the 42nd International Con-
+ ference on Machine Learning, volume 267 of Proceed-                  Zhong, W., Cui, R., Guo, Y., Liang, Y., Lu, S., Wang, Y.,
+ ings of Machine Learning Research, pp. 82265–82325.                    Saied, A., Chen, W., and Duan, N. AGIEval: A Human-
+ PMLR, 13–19 Jul 2025. URL https://proceedi                             Centric Benchmark for Evaluating Foundation Models.
+ ngs.mlr.press/v267/wei25s.html.                                        In Findings of the Association for Computational Lin-
+                                                                        guistics: NAACL 2024, pp. 2299–2314, Mexico City,
+White, C., Dooley, S., Roberts, M., Pal, A., Feuer, B.,                 Mexico, 2024. Association for Computational Linguis-
+ Jain, S., Shwartz-Ziv, R., Jain, N., Saifullah, K., Dey,               tics. doi: 10.18653/v1/2024.findings-naacl.149. URL
+ S., Shubh-Agrawal, Sandha, S., Naidu, S., Hegde, C.,                   https://aclanthology.org/2024.findin
+ LeCun, Y., Goldstein, T., Neiswanger, W., and Goldblum,                gs-naacl.149.
+ M. LiveBench: A Challenging, Contamination-Limited
+ LLM Benchmark. In Yue, Y., Garg, A., Peng, N., Sha, F.,              Zhou, J., Lu, T., Mishra, S., Brahma, S., Basu, S., Luan, Y.,
+ and Yu, R. (eds.), International Conference on Learning                Zhou, D., and Hou, L. Instruction-Following Evaluation
+ Representations, volume 2025, pp. 91595–91631, 2025.                   for Large Language Models, 2023a. URL https://ar
+ URL https://proceedings.iclr.cc/pape                                   xiv.org/abs/2311.07911. Version Number: 1.
+ r_files/paper/2025/file/e4a46394ba53                                 Zhou, K., Zhu, Y., Chen, Z., Chen, W., Zhao, W. X., Chen,
+ 78b3f9a186a5b4c650d1-Paper-Conference.                                 X., Lin, Y., Wen, J.-R., and Han, J. Don’t Make Your
+ pdf.                                                                   LLM an Evaluation Benchmark Cheater, 2023b. URL ht
+Xue, Y., Cao, X., Yang, X., Wang, Y., Wang, R., and Li, J.              tps://arxiv.org/abs/2311.01964. Version
+ We Need to Talk About Reproducibility in NLP Model                     Number: 1.
+
+                                                                 21
+                                                When AI Benchmarks Plateau
+
+A. Related Work
+Benchmark Design & Evolution. The development of AI benchmarks has evolved alongside advances in models, with an
+increasing focus on broad coverage and rigorous design (Hardy et al., 2024; Liu et al., 2024). Recent efforts emphasize
+diversity of tasks and continuous updates: for example, the BIG-Bench project crowdsourced hundreds of tasks to test
+language models’ breadth (Srivastava et al., 2023), and dynamic benchmarks like Dynabench introduced adversarial,
+ongoingly collected test data so that evaluation remains challenging as models improve (Kiela et al., 2021). New benchmark
+paradigms also expand how performance is measured. The Holistic Evaluation of Language Models initiative, for instance,
+treats evaluation as a “living” benchmark that is continuously updated and tracks multiple metrics (accuracy, calibration,
+fairness, etc.) across many scenarios (Liang et al., 2023). Additionally, researchers have proposed principled frameworks for
+benchmark construction to ensure that datasets, tasks, and metrics truly capture the targeted capabilities (Salaudeen et al.,
+2025; Liu et al., 2024; Subramonian et al., 2023; Raji et al., 2021).
+Issues in AI Evaluations. Despite continual benchmark innovation, significant challenges persist in how we evaluate AI
+systems. Various works have highlighted fundamental evaluation pitfalls in AI evaluation: Data contamination, i.e., when
+test content appears in training, can artificially inflate scores. For example, Schaeffer (2023) demonstrated that directly
+fine-tuning on a test set yields nearly perfect accuracy. Gamability of benchmarks is another concern: models often exploit
+spurious correlations or annotation artifacts to get high accuracy without genuine understanding. For instance, McCoy et al.
+(2019) have shown that models rely on superficial cues (e.g., lexical overlap or keyword hints) instead of robust reasoning,
+achieving “right for the wrong reason” performance that fails on stress tests. Finally, reproducibility remains a challenge in
+AI evaluation: Seemingly superior results frequently vanish under minor experimental changes (i.e., simply altering random
+seeds or dataset splits can yield statistically significant performance fluctuations and inconsistent evaluation protocols or
+opaque reporting have further complicated fair comparison of models (Xue et al., 2023; Habba et al., 2025; Ashury-Tahan
+et al., 2026b)). In parallel to this work Ashury-Tahan et al. (2026a), shows that this brittleness is highly reduced with
+saturation. Finally, Ott et al. (2022) show that benchmark saturation is a common occurrence, potentially making them
+misleading indicators of progress once models overfit to test quirks rather than achieve substantive gains. Yet, Ott et al.
+(2022) neither quantitatively define benchmark saturation nor do the authors analyze the causes of such saturation, two gaps
+we fill in this work. Relatedly, there is increasing awareness that aggregate metrics such as accuracy, F1, or single-scale
+scores often fail to capture nuanced model behavior (Murahari et al., 2024). This coarseness can create a misleading sense
+of benchmark saturation – models may reach near-ceiling aggregate scores while still exhibit substantial variation across
+subskills or input types. This apparent saturation, driven by the insensitivity of aggregate metrics, obscures remaining
+weaknesses and limits the diagnostic value of benchmarks. Consequently, several works advocate for holistic evaluation
+frameworks, including hybrid scoring schemes (Liang et al., 2023) or even a new discipline of model metrology to formalize
+rigorous, fine-grained measurement practices (Saxon et al., 2024).
+
+B. Hypotheses
+We investigate five hypotheses about factors driving benchmark saturation, grounded in prior literature and design challenges.
+To support this analysis, we annotated 60 LLM benchmarks with related properties such as task format, data curation, and
+known quality issues. These annotations, detailed in Sec. 3, enable empirical testing of the hypotheses (Sec. 4).
+
+(H1) Data Access and Test Set Exposure: Public benchmarks saturate faster than private benchmarks with held-out
+test sets. When test questions are public, models often memorize or leak this content from their training corpora, yielding
+artificially high scores that do not reflect true generalization: Zhou et al. (2023b) demonstrate that if an LLM’s pre-training
+data contains examples from an evaluation benchmark, the model’s score on that benchmark is significantly boosted.
+Likewise, Balloccu et al. (2024) conducted a large-scale analysis of GPT-3.5 and GPT-4 and found they were exposed
+to approximately 4.7 million benchmark samples during training, which may explain why these models quickly achieve
+near-perfect scores on popular public tests. Deng et al. (2024) devised a protocol to probe contamination on knowledge
+benchmarks and found that GPT-4 and Claude could fill in missing parts of real test questions with unnaturally high accuracy,
+implying the models had internalized those test items. These findings support H1: because public benchmarks are easily
+scraped or overfit, top model scores on them often reflect memorization.
+
+(H2) Language Coverage: English-only benchmarks saturate faster than multilingual or mixed-language benchmarks.
+English dominates the pre-training corpora of most models (often >85–90% of tokens) (Touvron et al., 2023; OpenAI, 2020).
+Wang et al. (2024a) observe that an LLM’s ranking across languages correlates strongly with the proportion of that language
+
+                                                             22
+                                                When AI Benchmarks Plateau
+
+in its training data, where models consistently excel at English and a few other high-resource languages, but struggle as
+one moves to less-seen languages. Consequently, an English-only task can hit a performance ceiling quicker because the
+model’s exposure to English makes the task easier in distribution. In contrast, a multilingual benchmark introduces linguistic
+diversity that challenges the model’s weaker languages and forces more robust generalization (Hu et al., 2020).
+
+
+(H3) Data Curation Strategy: Human-authored benchmarks are more resistant to performance saturation than synthetic
+or hybrid ones. Human-curated evaluations typically span a richer diversity of problems and deeper conceptual challenges,
+often including intentionally difficult or adversarially crafted questions that thwart simple pattern-matching: Das et al. (2024)
+found that LLM outputs risk repetitive formats and missing corner-case reasoning. Diversity and deliberate complexity
+introduced by humans make it harder for models to “solve” benchmark tasks by exploiting superficial regularities (Gill et al.,
+2025). By contrast, LLM-generated (synthetic) benchmarks tend to exhibit hidden structural patterns or stylistic biases that
+models quickly learn to exploit, yielding artificially high scores without commensurate gains in real capability (Gill et al.,
+2025).
+
+
+(H4) Task Output Format: Benchmarks that use a closed-ended response format (e.g. multiple-choice, true/false) tend
+to saturate faster than those requiring open-ended generation. Closed-ended tasks constrain the output space, making
+it easier for models to guess or recognize the correct answer without full understanding. The underlying mechanism is
+that closed formats convert complex tasks into simpler classification problems: the model’s job is reduced to selecting
+one of N options, a setup amenable to elimination strategies, frequency biases, or even memorized question-option pairs.
+Moreover, closed-ended benchmarks typically have an inherent guessing baseline (e.g. 25% for 4-choice questions), so
+even an uninformed model starts at a higher performance floor. Recent work demonstrated that some MCQ benchmarks
+enable overfitting of models such that they pick the right option without even reading the question (Chandak et al., 2025).
+By contrast, open-ended prompts (where the model must generate a free-form answer, explanation, or output) vastly expand
+the solution space and typically require a deeper grasp of the problem.
+
+
+(H5) Benchmark Maturity and Popularity: Benchmarks that are older and more widely adopted saturate faster than
+newer or less-used benchmarks. As benchmarks mature and become widely adopted by the research community, they are
+repeatedly used for model development, hyperparameter tuning, prompt engineering, and evaluation, increasing optimization
+pressure against the benchmark itself. Prior work has noted that performance on popular benchmarks often improves
+rapidly shortly after release and then plateaus as models converge on similar solutions (Ott et al., 2022). Moreover, widely
+adopted benchmarks are more likely to be included—directly or indirectly—in training data or evaluation pipelines, further
+accelerating score convergence. As a result, benchmark age and popularity may jointly contribute to saturation by increasing
+exposure and targeted optimization, even when absolute task difficulty remains unchanged.
+
+
+(H6) Template vs Non-Template: Non-templated benchmarks are more resistant to performance saturation than templated
+benchmarks. Templated benchmarks generate data samples using predefined patterns, structures, or parameterized templates,
+often resulting in repeated surface forms with limited variation. While such designs enable scalability and controlled
+coverage, they can introduce regularities that models quickly learn to exploit. In contrast, non-templated benchmarks consist
+of more diverse, free-form instances that are less constrained by fixed generation patterns. We therefore hypothesize that
+templated benchmarks, due to their structural regularities and reduced diversity, are more prone to faster saturation compared
+to non-templated, free-form benchmarks.
+
+C. Semantic Scholar Benchmark Collection
+We retrieved all benchmarks appearing in the most-cited research papers between 2022 and November 2025 using Seman-
+tic Scholar API and the following queries (50 per keyword): language model evaluation, LLM benchmark,
+foundation model benchmark, language model benchmark and language model evaluation
+benchmark. The Semantic Scholar API retrieves the most relevant papers within a given time period. We first retrieve 200
+relevant papers per keyword and select the top 50 cited papers. After merging all retrieved papers and deduplicating, we
+identified 186 papers using these keywords. We excluded non-text-based benchmarks. This keyword-based search yielded 2
+additional benchmarks that were previously absent from our collection.
+
+                                                               23
+                                            When AI Benchmarks Plateau
+
+
+
+
+                                Table 3. Benchmarks included in our analysis (N=60)
+
+Benchmark              Reference                                 Benchmark           Reference
+AGIEval                (Zhong et al., 2024)                      MGSM                (Shi et al., 2023)
+AIME 2025              –                                         MMLU                (Hendrycks et al., 2020)
+AIR-Bench              (Zeng et al., 2024)                       MMLU-Indic          (AI, 2024b)
+ANLI                   (Nie et al., 2020)                        MMLU-Pro            (Wang et al., 2024b)
+ARC-AGI                (Chollet, 2019; Chollet et al., 2025)     MMLU-Redux          (Gema et al., 2025)
+Arena-Hard             (Li*et al., 2024)                         MMMLU               (OpenAI, 2024)
+Belebele               (Bandarkar et al., 2024)                  MultiPL-E           (Cassano et al., 2022)
+BIG-Bench Hard         (Suzgun et al., 2023)                     Natural Questions   (Kwiatkowski et al., 2019)
+BoolQ                  (Clark et al., 2019)                      OpenBookQA          (Mihaylov et al., 2018)
+C-Eval                 (Huang et al., 2023)                      PIQA                (Bisk et al., 2020)
+CommonsenseQA          (Talmor et al., 2019)                     QuAC                (Choi et al., 2018)
+DROP                   (Dua et al., 2019)                        QuALITY             (Pang et al., 2022)
+FACTS Grounding        (Jacovi et al., 2024; 2025)               RACE                (Lai et al., 2017)
+Flores-101             (Goyal et al., 2022)                      RewardBench         (Lambert et al., 2025)
+Global-MMLU            (Singh et al., 2025)                      SIB-200             (Adelani et al., 2024)
+GLUE                   (Wang et al., 2018)                       SimpleQA            (Haas et al., 2025; Wei et al., 2024)
+GPQA                   (Rein et al., 2023)                       SIQA                (Sap et al., 2019)
+MedQA                  (Jin et al., 2021)                        SQuAD v2            (Rajpurkar et al., 2016; 2018)
+GSM8K                  (Cobbe et al., 2021)                      SuperGLUE           (Wang et al., 2019)
+GSM8K-Indic            (AI, 2024a)                               SWE-bench           (Jimenez et al., 2024)
+HEAD-QA                (Vilares & Gómez-Rodríguez, 2019)         τ -Bench            (Barres et al., 2025)
+HellaSwag              (Zellers et al., 2019)                    TerminalBench       (Team, 2025)
+HumanEval              (Chen et al., 2021)                       TerminalBench 2.0   (Merrill et al., 2026)
+Humanity’s Last Exam   (Phan et al., 2025)                       TriviaQA            (Joshi et al., 2017)
+IFEval                 (Zhou et al., 2023a)                      TruthfulQA          (Lin et al., 2022)
+LAMBADA                (Paperno et al., 2016)                    TyDiQA              (Clark et al., 2020)
+LegalBench             (Guha et al., 2023)                       MCLM                (Son et al., 2025)
+LiveBench              (White et al., 2025)                      Winogrande          (Sakaguchi et al., 2020)
+LiveCodeBench          (Zheng et al., 2025; Jain et al., 2025)   WMT                 (Kocmi et al., 2022; 2023; 2024)
+MATH-500               (Hendrycks et al., 2021)                  FrontierMath        (Glazer et al., 2024)
+
+
+
+
+                                                           24
+                                                      When AI Benchmarks Plateau
+
+D. Field Definitions for Annotation and Examples
+This appendix provides detailed tables describing the annotation schema and benchmark metadata used in our analysis
+(Table 4), along with example rows illustrating the collected saturation metrics (Table 6) and dataset properties (Table 5).
+
+Table 4. Benchmark Annotation Schema. Each benchmark in our dataset is annotated with the following fields to enable systematic
+analysis of saturation dynamics.
+
+       Field                          Description
+       Identification & Temporal
+       Benchmark                      Name of the benchmark being analyzed
+       Released On                    Publication date of benchmark paper or public release on platforms like HuggingFace/GitHub
+       Citations                      Citation count for the benchmark paper
+       Saturation Measurement
+       Saturation Metadata            Top-5 model names and scores used to determine saturation status
+       Recent Models Evaluated        Whether frontier models released in 2025 (e.g., Gemini-2.5, Qwen-3) have been evaluated
+       SOTA in Paper                  Best-performing model and score reported in the original benchmark paper
+       Data Quality
+       Dataset Issues                 Known post-release issues: contamination, biases, mislabeling/noise, or other data problems
+       Issue Sources                  Follow-up papers or reports documenting identified dataset issues
+       Task Structure
+       Input Format                   Task input type: QA (MCQ), Instruction (open-ended), Coding (unit-test evaluated), or
+                                      Agentic (multi-turn/tool-use)
+       Output Format                  Expected response format: MCQ (select option) or Free-form (open generation)
+       Metric                         Primary evaluation metric: Accuracy, BLEU, LLM-as-judge, or task-specific
+       Dataset Properties
+       Curation Method                How data was created: expert human, crowdsourced, LLM-generated, or programmatically
+                                      scraped
+       Curation Notes                 Additional details on data collection methodology
+       Languages                      Languages included in the benchmark
+       Sample Count                   Number of evaluation examples in the benchmark
+       Availability                   Whether benchmark and ground-truth labels are publicly accessible
+       Literal Diversity              Whether prompts use templated structures (e.g., “What is the capital of ___?”) vs. natural
+                                      variation
+
+
+                                          Table 5. Benchmark Dataset Properties (Example Rows)
+
+      Benchmark               Input          Output       Curation         Lang.    Samples    Citations    Avail.    Templated
+      Math-500              Instruction     Free-form   Expert human        EN         500       2398       Public        No
+      GPQA Diamond           QA/MCQ           MCQ       Expert human        EN         564       1180       Public        No
+
+
+                                          Table 6. Benchmark Saturation Analysis (Example Rows)
+
+           Benchmark             Released       SOTA (Paper)     Recent Eval       Top-5 Models & Scores             Issues
+           Math-500             Mar 2021         6.9 (GPT-2)         Yes           o3: 99.2; Grok-4: 99.0;           Contam.
+                                                                                   DeepSeek R1: 98.3; GLM-4.5:
+                                                                                   98.2; Claude Opus 4: 98.2
+           GPQA Diamond         Nov 2023        38.8 (GPT-4)         Yes           Grok4: 87.7; GPT-5: 85.4;          None
+                                                                                   Gemini-2.5: 84.4; Claude-4.5:
+                                                                                   83.4; GLM 4.6: 82.9
+
+
+
+E. Benchmark-Level Saturation - Overview and Case Studies
+To complement our analysis, we provide benchmark-level case studies in Table 7 illustrating how the saturation index
+behaves across different benchmarks. These examples highlight how score compression, evaluation uncertainty, and dataset
+properties jointly determine whether a benchmark is saturated, stagnated, or remains discriminative. These examples show a
+
+                                                                   25
+                                                When AI Benchmarks Plateau
+
+range of saturation indices from fully saturated benchmarks, where evaluation noise obscures all meaningful differences, to
+unsaturated benchmarks that retain strong discriminative power.
+Math-500 (very high saturation, Sindex = 0.92). The Math-500 leaderboard shows that top-performing models are tightly
+clustered within a 1.0-point range (98.2–99.2), which lies within the estimated evaluation uncertainty (SE∆ = 0.0338). This
+results in a low normalized range (Rnorm = 0.30), indicating that performance differences are not statistically meaningful
+and the benchmark has lost discriminative power.
+LiveBench (very high saturation, Sindex = 0.99). Although designed to mitigate contamination through regular updates,
+LiveBench shows high score compression (range = 1.09) relative to its uncertainty (SE∆ = 0.1028), resulting a very low
+Rnorm = 0.11. Notably, this occurs at moderate performance levels ( 79%), suggesting model-level stagnation rather than
+task completion.
+LiveCodeBench (high saturation, Sindex = 0.77). LiveCodeBench shows stronger separation among top models (performance
+range = 3.9), which results in a higher normalized range (Rnorm = 0.51). While still showing score compression, it
+demonstrates that also dynamically constructed benchmarks can saturate when evaluation resolution is limited.
+TruthfulQA (moderate saturation, Sindex = 0.55). The TruthfulQA leaderbaord shows a wider spread among top models
+(range = 6.7), which exceeds evaluation uncertainty. This leads to meaningful differentiation (Rnorm = 0.78), but partial
+clustering indicates early signs of convergence, which is consistent with the benchmarks age and exposure.
+Humanity’s Last Exam (low saturation, Sindex = 0.22). This benchmark shows substantial separation among top models
+(range = 11.4), which exceeds uncertainty (Rnorm = 1.23). Combined with its large test set and recent release, it retains
+strong discriminative power and shows now clear sign of saturation.
+
+
+
+
+                          Table 7. Representative benchmarks illustrating different saturation regimes.
+
+                   Benchmark                    n      Range         SE∆      Rnorm      Sindex      Level
+                   Math-500                     500      1.00        0.0338   0.2955    0.9164     Very high
+                   LiveBench                   1000      1.09        0.1028   0.1060    0.9888     Very high
+                   LiveCodeBench               1000      3.90        0.0761   0.5124    0.7691       High
+                   TruthfulQA                   817      6.70        0.0863   0.7766    0.5471     Moderate
+                   Humanity’s Last Exam        2500     11.40        0.0926   1.2309    0.2198       Low
+
+
+
+
+F. Further Saturation Analysis
+This appendix presents additional results from the joint regression analysis, including posterior coefficient estimates
+(Figure 5) and model performance, to provide a more detailed view of the factors associated with benchmark saturation
+(Figure 6).
+
+                                                                26
+                                                            When AI Benchmarks Plateau
+
+
+
+
+                                                                                  Interaction joint model coefficients (95% Posterior CI)
+                                                                                                                          Saturation Level
+                                                     beta[Age (z-score)]                                                  Saturation Index
+                                                                                                                          Saturated
+                                                     [Public availability]
+
+                                                 [Multiple choice output]
+
+                                                           [English only]
+
+                                        [Number of languages (z-score)]
+
+                                                   [Has dataset issues]
+
+                                                   [Low literal diversity]
+
+                                        [Crowdsourced human curation]
+
+                                               [LLM-generated curation]
+
+                                                [Programmatic curation]
+
+                                            [Log test samples (z-score)]
+
+                                                [Log citations (z-score)]
+
+                                                    [Task input: Coding]
+
+                                    [Task input: Instruction/Open Ended]
+
+                                                 [Task input: QA (MCQ)]
+
+                                                 [Task input: QA /MCQ]
+
+                          [Task input: QA /MCQ, Instruction/Open Ended]
+
+                                                         [Public × MCQ]
+
+                                                  [MCQ × Low diversity]
+
+                                                  [English only × Public]
+
+                                                                             20            10           0           10          20
+                                                                                                         estimate
+
+Figure 5. Forest plot of posterior regression coefficients from the joint interaction model predicting benchmark saturation. Points denote
+posterior means, inner line segments show 50% highest posterior density intervals, and outer segments indicate 95% credible intervals.
+Benchmark age and test set size exhibit the most consistent effects on saturation, while task format, literal diversity (templating), and their
+interactions show no strong effects after controlling for confounders.
+
+
+
+
+                                                                                    27
+                                                        When AI Benchmarks Plateau
+
+
+
+                                                           AUROC Distribution: Interaction Correlated
+
+                                    40
+
+
+                                    35
+
+
+                                    30
+
+
+                                    25
+                          Density
+
+
+
+                                    20
+
+
+                                    15
+
+
+                                    10
+
+
+                                     5
+
+
+                                     0
+                                         0.86    0.88      0.90          0.92           0.94            0.96   0.98   1.00
+
+
+
+
+Figure 6. Posterior distribution of the AUROC for the interaction model predicting benchmark saturation. The distribution is tightly
+concentrated near high values (median approx. 0.98), indicating that the model distinguishes saturated from non-saturated benchmarks
+across posterior samples.
+
+
+G. Author Contribution Statement
+C ONCEPTUALIZATION                              M. Akhtar, A. Reuel
+DATA C URATION                                  M. Akhtar, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, S. Yadav, C. White-
+                                                house, D. Ki, J. Mickel, M. Šuppa, J. Batzner, J. Chim, J. Sania, Y. Long, H.
+                                                Rahmani, C. Knight, Y. Nan, J. Raj, Y. Fan, S. Singh, S. Sahoo, E. Habba, S.
+                                                Pawar, R. Scholz, A. Subramanian, J. Ni, L. Struppek, A. Ghosh
+I NVESTIGATION                                  M. Akhtar, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar, S. Yadav,
+                                                C. Whitehouse, D. Ki, L. Ibrahim, J. Raj, Y. Fan, L. Struppek, U. Gohar, J. Mickel
+M ETHODOLOGY                                    M. Akhtar, A. Reuel, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar,
+                                                S. Yadav, C. Whitehouse, D. Ki
+S OFTWARE                                       M. Akhtar, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar, S. Yadav,
+                                                C. Whitehouse, D. Ki, J. Raj, M. Šuppa
+F ORMAL A NALYSIS                               M. Akhtar, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar, S. Yadav,
+                                                C. Whitehouse, D. Ki, Y. Long, J. Chim, J. Sania, M. Šuppa, Y. Nan
+W RITING (O RIGINAL D RAFT )                    M. Akhtar, A. Reuel, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar,
+                                                S. Yadav, C. Whitehouse, D. Ki, R. Scholz, L. Ibrahim, Y. Fan
+W RITING (R EVIEW & E DITING )                  M. Akhtar, A. Reuel, P. Soni, S. Ahuja, P. Ammanamanchi, R. Rawal, V. Zouhar,
+                                                S. Yadav, C. Whitehouse, D. Ki, J. Mickel, L. Choshen, M. Šuppa, J. Batzner, J.
+                                                Chim, J. Sania, Y. Long, H. Rahmani, C. Knight, Y. Nan, J. Raj, Y. Fan, S. Singh,
+                                                S. Sahoo, E. Habba, U. Gohar, S. Pawar, R. Scholz, A. Subramanian, J. Ni, L.
+                                                Struppek, L. Ibrahim, M. Kochenderfer, S. Koyejo, M. Sachan, S. Biderman, Z.
+                                                Talat, A. Ghosh, I. Solaiman
+V ISUALIZATION                                  M. Akhtar, J. Raj, V. Zouhar, M. Šuppa, C. Whitehouse
+S UPERVISION                                    M. Akhtar, A. Reuel, L. Choshen, M. Kochenderfer, S. Koyejo, M. Sachan, S.
+                                                Biderman, Z. Talat, A. Ghosh, I. Solaiman
+
+
+
+
+                                                                           28
+

@@ -26,6 +26,9 @@
   Ligatures={TeX}]{DejaVu Sans Mono}
 
 \definecolor{ground}{HTML}{05070C}
+
+% ---- Standing identity, shared with the book and the front cover --------
+\input{identity.tex}
 \definecolor{accent}{HTML}{00E5FF}
 \definecolor{accenttwo}{HTML}{FF2E88}
 \definecolor{txt}{HTML}{E8F6FF}
@@ -43,12 +46,12 @@
   % ---- title --------------------------------------------------------------
   \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.90in,yshift=8.62in]current page.south west)
     {\fontsize{7.4}{8.8}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=22}THE QUANTUM LEDGER};
+     \addfontfeatures{LetterSpace=22}THE DENOMINATOR};
 
   \node[anchor=south west,inner sep=0,text=txt,text width=4.52in,align=left]
     at ([xshift=0.90in,yshift=7.86in]current page.south west)
     {\fontsize{19}{22}\selectfont\sffamily\bfseries
-     An Audit of the Benchmarks We Judge Models By};
+     \bookSubtitle};
 
   \fill[accenttwo] ([xshift=0.90in,yshift=7.42in]current page.south west)
          rectangle ([xshift=5.42in,yshift=7.45in]current page.south west);
@@ -89,8 +92,8 @@
 
   \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.90in,yshift=0.42in]current page.south west)
     {\fontsize{8.2}{11.0}\selectfont\sffamily
-     Tico Internet LLC\enspace\textperiodcentered\enspace 2026 First Edition\\
-     Apache License 2.0\enspace\textperiodcentered\enspace DOI 10.5281/zenodo.PENDING};
+     \bookImprint\enspace\textperiodcentered\enspace \bookEdition\\
+     \bookLicense\enspace\textperiodcentered\enspace DOI \bookDOI};
 \end{tikzpicture}
 \null
 \end{document}

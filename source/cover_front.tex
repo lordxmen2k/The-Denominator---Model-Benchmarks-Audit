@@ -28,6 +28,9 @@
   Ligatures={TeX}]{DejaVu Sans Mono}
 
 \definecolor{ground}{HTML}{05070C}
+
+% ---- Standing identity, shared with the book and the back cover --------
+\input{identity.tex}
 \definecolor{accent}{HTML}{00E5FF}
 \definecolor{accenttwo}{HTML}{FF2E88}
 \definecolor{txt}{HTML}{E8F6FF}
@@ -45,7 +48,7 @@
   % ---- title block ---------------------------------------------------------
   \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=8.44in]current page.south west)
     {\fontsize{7.4}{8.8}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=22}AN AUDIT OF THE BENCHMARKS WE JUDGE MODELS BY};
+     \addfontfeatures{LetterSpace=22}\MakeUppercase{\bookSubtitle}};
 
   \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.62in,yshift=7.72in]current page.south west)
     {\fontsize{31}{35}\selectfont\sffamily\bfseries THE DENOMINATOR};
@@ -76,10 +79,10 @@
 
   \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.62in,yshift=0.58in]current page.south west)
     {\fontsize{8.6}{11.8}\selectfont\sffamily
-     Tico Internet LLC\\
-     2026 First Edition\\
-     Licensed under the Apache License 2.0\\
-     DOI 10.5281/zenodo.PENDING};
+     \bookImprint\\
+     \bookEdition\\
+     Licensed under the \bookLicense\\
+     DOI \bookDOI};
 \end{tikzpicture}
 \null
 \end{document}

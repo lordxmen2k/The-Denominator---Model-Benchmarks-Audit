@@ -82,8 +82,9 @@ def front_plate():
     order = (["d"] * discriminating + ["n"] * solved_none
              + ["a"] * solved_all)
     rng = np.random.default_rng(11)
-    # the discriminating block reads as a diagonal band, so the eye finds
-    # the number that matters without being told which is which
+    # the discriminating block reads as the bright band across the top,
+    # so the eye finds the number that matters without being told which
+    # is which
     order = np.array(order)
     for i in range(cols * rows):
         r, c = divmod(i, cols)
@@ -148,8 +149,10 @@ def back_plate():
     ax.plot([x0 - 0.42, x1 + 0.42], [y0, y0], color=GRID, lw=1.0, zorder=3)
     ax.text(x0 - 0.42, y1 + 0.16, "effective size of a comparison",
             color=TXT, fontsize=8.4, va="bottom", zorder=6)
-    ax.text(x0 - 0.42, y1 + 0.02, "n$_{eff}$/n   against   comparison set",
-            color=TXTDIM, fontsize=7.0, va="bottom", zorder=6)
+    # the axis caption sits on the title's own line, right-aligned, so
+    # that it cannot run into the value label over the tallest bar
+    ax.text(x1 + 0.42, y1 + 0.16, "n$_{eff}$/n   against   comparison set",
+            color=TXTDIM, fontsize=7.0, va="bottom", ha="right", zorder=6)
 
     # the budget, as a second instrument reading
     ax.plot([x0 - 0.42, x1 + 0.42], [1.72, 1.72], color=GRID, lw=1.0,

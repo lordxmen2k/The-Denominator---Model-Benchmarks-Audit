@@ -18,15 +18,16 @@
 \contentsline {figure}{\numberline {11.1}{\ignorespaces The instance budget needed to detect a given difference, against the five hundred the benchmark has. The curve reproduces the published figure of about 734,000 instances for a one-instance gap.\relax }}{51}{figure.caption.8}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {13.1}{\ignorespaces What moves a score on this leaderboard. The within-model scaffold range is larger than the entire spread of the top thirty, and the spread is larger than the replication floor for a single pair submitted twice.\relax }}{62}{figure.caption.9}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {19.1}{\ignorespaces What the leaked examples are worth. Bars are the points each base model loses on the Anti-Hack score, which recomputes the benchmark with every leaked example marked wrong; markers are the per cent of HumanEval and OpenBookQA that leak outright.\relax }}{105}{figure.caption.10}%
+\contentsline {figure}{\numberline {19.1}{\ignorespaces What the leaked examples are worth. Bars are the points each base model loses on the Anti-Hack score, which recomputes the benchmark with every leaked example marked wrong; markers are the per cent of HumanEval and OpenBookQA that leak outright.\relax }}{105}{figure.caption.11}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {20.1}{\ignorespaces From the curation to the audit. The benchmark was built by removing two thirds of what it annotated; two years later, an audit of the hard tail found most of the remainder defective.\relax }}{112}{figure.caption.11}%
+\contentsline {figure}{\numberline {20.1}{\ignorespaces From the curation to the audit. The benchmark was built by removing two thirds of what it annotated; two years later, an audit of the hard tail found most of the remainder defective.\relax }}{112}{figure.caption.12}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

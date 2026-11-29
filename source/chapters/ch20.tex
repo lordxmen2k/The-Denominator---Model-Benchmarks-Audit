@@ -100,6 +100,8 @@ a different process, from a different task source.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
+\item[
+
 \item[\textbf{Overly strict tests.}] Enforce implementation details that
 the prompt never specified, so a correct fix is rejected.
 
@@ -110,6 +112,318 @@ tests enforce, so a valid interpretation is rejected.
 that an incomplete fix passes.
 
 \item[\textbf{Misleading prompts.}] Point the model the wrong way, so
+that the fix is wrong for the task the tests define.
+\end{description}
+
+The identity of the taxonomy is the result, and it is stronger than a
+number. Three quarters of the tasks in a benchmark designed to replace a
+benchmark that was retired for its defective tasks have defects of the
+same four kinds, and the same four kinds were the criteria on the
+annotators' sheet in 2024. The taxonomy is not an artefact of one
+curation team or one audit team; it is the set of ways in which a task
+built from a real issue and a hidden test suite goes wrong.
+
+\section{What the method is worth}
+
+The three instruments are a pipeline, a panel of agents, and a panel of
+humans, and they are ordered by cost. That ordering is a design, not an
+accident: the cheap instrument sorts, the middle instrument investigates,
+and the expensive instrument adjudicates. A benchmark with a hundred
+thousand tasks cannot put five engineers on every one of them, and a
+benchmark that can has no reason to.
+
+The transferable finding is narrower and more useful than the rate. Any
+benchmark whose harness keeps attempts, metadata and traces can be audited
+this way, at the cost of the human review alone. The artefacts the
+pipeline reads are the artefacts the harness produces anyway. That is why
+this audit was possible: it used the successor's own machinery against the
+successor.
+
+\section{What it means}
+
+The lesson of the July post is not that the curation of Verified was
+sloppy, and it is certainly not that a better curation would have
+prevented this. The curation of 2024 was thorough: 93 developers, 1,699
+annotated samples, three labels per sample, 68.3 per cent filtered out.
+It produced a benchmark whose hard tail was found, eighteen months later,
+to be 59.4 per cent materially defective.
+
+A benchmark assembled from real issues, with hidden tests derived from a
+single reference fix, and a specification written by a person who did not
+write the tests, carries a rate of defective tasks. Curation reduces that
+rate; it does not remove it, because the defects are properties of the
+tasks and not of the sampling. The successor was built later, audited by a
+different method, and found to have about 30 per cent of its tasks broken.
+
+So the question is not whether one can curate well enough. It is whether
+one measures the rate. And the July post does measure it, which is why it
+is more useful than the February post it follows.
+
+It is worth being careful about what the rate does and does not license.
+A broken task is not necessarily scored wrongly; it is scored by a
+predicate that does not measure what the task claims to measure. Two
+systems can be separated by a broken task --- one may produce the
+implementation the test demands and the other may not --- and the
+separation may be meaningless. Nor does a broken task necessarily
+contaminate a score in one direction: three of the four categories
+understate capability and one inflates it, so the aggregate effect of a
+thirty per cent defect rate is not a number anybody can state without
+knowing the mix.
+
+One thing the defect rate is not, and the distinction is the book's, is a
+measure of degeneracy. A broken task and a degenerate instance are
+different properties. A degenerate instance cannot distinguish the systems
+in a comparison set, because they all pass it or all fail it. A broken
+task can distinguish them perfectly well: one system may produce the
+implementation the test demands and another may not. The two defects live
+in different places, they have different remedies, and a benchmark can be
+free of one and full of the other.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.95in}]
+ Enforce implementation details that
+the prompt never specified, so a correct fix is rejected.
+
+\item[
+
+\item[\textbf{Underspecified prompts.}] Omit requirements that the hidden
+tests enforce, so a valid interpretation is rejected.
+
+\item[\textbf{Low-coverage tests.}] Under-check the requested feature, so
+that an incomplete fix passes.
+
+\item[\textbf{Misleading prompts.}] Point the model the wrong way, so
+that the fix is wrong for the task the tests define.
+\end{description}
+
+The identity of the taxonomy is the result, and it is stronger than a
+number. Three quarters of the tasks in a benchmark designed to replace a
+benchmark that was retired for its defective tasks have defects of the
+same four kinds, and the same four kinds were the criteria on the
+annotators' sheet in 2024. The taxonomy is not an artefact of one
+curation team or one audit team; it is the set of ways in which a task
+built from a real issue and a hidden test suite goes wrong.
+
+\section{What the method is worth}
+
+The three instruments are a pipeline, a panel of agents, and a panel of
+humans, and they are ordered by cost. That ordering is a design, not an
+accident: the cheap instrument sorts, the middle instrument investigates,
+and the expensive instrument adjudicates. A benchmark with a hundred
+thousand tasks cannot put five engineers on every one of them, and a
+benchmark that can has no reason to.
+
+The transferable finding is narrower and more useful than the rate. Any
+benchmark whose harness keeps attempts, metadata and traces can be audited
+this way, at the cost of the human review alone. The artefacts the
+pipeline reads are the artefacts the harness produces anyway. That is why
+this audit was possible: it used the successor's own machinery against the
+successor.
+
+\section{What it means}
+
+The lesson of the July post is not that the curation of Verified was
+sloppy, and it is certainly not that a better curation would have
+prevented this. The curation of 2024 was thorough: 93 developers, 1,699
+annotated samples, three labels per sample, 68.3 per cent filtered out.
+It produced a benchmark whose hard tail was found, eighteen months later,
+to be 59.4 per cent materially defective.
+
+A benchmark assembled from real issues, with hidden tests derived from a
+single reference fix, and a specification written by a person who did not
+write the tests, carries a rate of defective tasks. Curation reduces that
+rate; it does not remove it, because the defects are properties of the
+tasks and not of the sampling. The successor was built later, audited by a
+different method, and found to have about 30 per cent of its tasks broken.
+
+So the question is not whether one can curate well enough. It is whether
+one measures the rate. And the July post does measure it, which is why it
+is more useful than the February post it follows.
+
+It is worth being careful about what the rate does and does not license.
+A broken task is not necessarily scored wrongly; it is scored by a
+predicate that does not measure what the task claims to measure. Two
+systems can be separated by a broken task --- one may produce the
+implementation the test demands and the other may not --- and the
+separation may be meaningless. Nor does a broken task necessarily
+contaminate a score in one direction: three of the four categories
+understate capability and one inflates it, so the aggregate effect of a
+thirty per cent defect rate is not a number anybody can state without
+knowing the mix.
+
+One thing the defect rate is not, and the distinction is the book's, is a
+measure of degeneracy. A broken task and a degenerate instance are
+different properties. A degenerate instance cannot distinguish the systems
+in a comparison set, because they all pass it or all fail it. A broken
+task can distinguish them perfectly well: one system may produce the
+implementation the test demands and another may not. The two defects live
+in different places, they have different remedies, and a benchmark can be
+free of one and full of the other.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.95in}]
+ Omit requirements that the hidden
+tests enforce, so a valid interpretation is rejected.
+
+\item[
+
+\item[\textbf{Low-coverage tests.}] Under-check the requested feature, so
+that an incomplete fix passes.
+
+\item[\textbf{Misleading prompts.}] Point the model the wrong way, so
+that the fix is wrong for the task the tests define.
+\end{description}
+
+The identity of the taxonomy is the result, and it is stronger than a
+number. Three quarters of the tasks in a benchmark designed to replace a
+benchmark that was retired for its defective tasks have defects of the
+same four kinds, and the same four kinds were the criteria on the
+annotators' sheet in 2024. The taxonomy is not an artefact of one
+curation team or one audit team; it is the set of ways in which a task
+built from a real issue and a hidden test suite goes wrong.
+
+\section{What the method is worth}
+
+The three instruments are a pipeline, a panel of agents, and a panel of
+humans, and they are ordered by cost. That ordering is a design, not an
+accident: the cheap instrument sorts, the middle instrument investigates,
+and the expensive instrument adjudicates. A benchmark with a hundred
+thousand tasks cannot put five engineers on every one of them, and a
+benchmark that can has no reason to.
+
+The transferable finding is narrower and more useful than the rate. Any
+benchmark whose harness keeps attempts, metadata and traces can be audited
+this way, at the cost of the human review alone. The artefacts the
+pipeline reads are the artefacts the harness produces anyway. That is why
+this audit was possible: it used the successor's own machinery against the
+successor.
+
+\section{What it means}
+
+The lesson of the July post is not that the curation of Verified was
+sloppy, and it is certainly not that a better curation would have
+prevented this. The curation of 2024 was thorough: 93 developers, 1,699
+annotated samples, three labels per sample, 68.3 per cent filtered out.
+It produced a benchmark whose hard tail was found, eighteen months later,
+to be 59.4 per cent materially defective.
+
+A benchmark assembled from real issues, with hidden tests derived from a
+single reference fix, and a specification written by a person who did not
+write the tests, carries a rate of defective tasks. Curation reduces that
+rate; it does not remove it, because the defects are properties of the
+tasks and not of the sampling. The successor was built later, audited by a
+different method, and found to have about 30 per cent of its tasks broken.
+
+So the question is not whether one can curate well enough. It is whether
+one measures the rate. And the July post does measure it, which is why it
+is more useful than the February post it follows.
+
+It is worth being careful about what the rate does and does not license.
+A broken task is not necessarily scored wrongly; it is scored by a
+predicate that does not measure what the task claims to measure. Two
+systems can be separated by a broken task --- one may produce the
+implementation the test demands and the other may not --- and the
+separation may be meaningless. Nor does a broken task necessarily
+contaminate a score in one direction: three of the four categories
+understate capability and one inflates it, so the aggregate effect of a
+thirty per cent defect rate is not a number anybody can state without
+knowing the mix.
+
+One thing the defect rate is not, and the distinction is the book's, is a
+measure of degeneracy. A broken task and a degenerate instance are
+different properties. A degenerate instance cannot distinguish the systems
+in a comparison set, because they all pass it or all fail it. A broken
+task can distinguish them perfectly well: one system may produce the
+implementation the test demands and another may not. The two defects live
+in different places, they have different remedies, and a benchmark can be
+free of one and full of the other.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.95in}]
+ Under-check the requested feature, so
+that an incomplete fix passes.
+
+\item[
+
+\item[\textbf{Misleading prompts.}] Point the model the wrong way, so
+that the fix is wrong for the task the tests define.
+\end{description}
+
+The identity of the taxonomy is the result, and it is stronger than a
+number. Three quarters of the tasks in a benchmark designed to replace a
+benchmark that was retired for its defective tasks have defects of the
+same four kinds, and the same four kinds were the criteria on the
+annotators' sheet in 2024. The taxonomy is not an artefact of one
+curation team or one audit team; it is the set of ways in which a task
+built from a real issue and a hidden test suite goes wrong.
+
+\section{What the method is worth}
+
+The three instruments are a pipeline, a panel of agents, and a panel of
+humans, and they are ordered by cost. That ordering is a design, not an
+accident: the cheap instrument sorts, the middle instrument investigates,
+and the expensive instrument adjudicates. A benchmark with a hundred
+thousand tasks cannot put five engineers on every one of them, and a
+benchmark that can has no reason to.
+
+The transferable finding is narrower and more useful than the rate. Any
+benchmark whose harness keeps attempts, metadata and traces can be audited
+this way, at the cost of the human review alone. The artefacts the
+pipeline reads are the artefacts the harness produces anyway. That is why
+this audit was possible: it used the successor's own machinery against the
+successor.
+
+\section{What it means}
+
+The lesson of the July post is not that the curation of Verified was
+sloppy, and it is certainly not that a better curation would have
+prevented this. The curation of 2024 was thorough: 93 developers, 1,699
+annotated samples, three labels per sample, 68.3 per cent filtered out.
+It produced a benchmark whose hard tail was found, eighteen months later,
+to be 59.4 per cent materially defective.
+
+A benchmark assembled from real issues, with hidden tests derived from a
+single reference fix, and a specification written by a person who did not
+write the tests, carries a rate of defective tasks. Curation reduces that
+rate; it does not remove it, because the defects are properties of the
+tasks and not of the sampling. The successor was built later, audited by a
+different method, and found to have about 30 per cent of its tasks broken.
+
+So the question is not whether one can curate well enough. It is whether
+one measures the rate. And the July post does measure it, which is why it
+is more useful than the February post it follows.
+
+It is worth being careful about what the rate does and does not license.
+A broken task is not necessarily scored wrongly; it is scored by a
+predicate that does not measure what the task claims to measure. Two
+systems can be separated by a broken task --- one may produce the
+implementation the test demands and the other may not --- and the
+separation may be meaningless. Nor does a broken task necessarily
+contaminate a score in one direction: three of the four categories
+understate capability and one inflates it, so the aggregate effect of a
+thirty per cent defect rate is not a number anybody can state without
+knowing the mix.
+
+One thing the defect rate is not, and the distinction is the book's, is a
+measure of degeneracy. A broken task and a degenerate instance are
+different properties. A degenerate instance cannot distinguish the systems
+in a comparison set, because they all pass it or all fail it. A broken
+task can distinguish them perfectly well: one system may produce the
+implementation the test demands and another may not. The two defects live
+in different places, they have different remedies, and a benchmark can be
+free of one and full of the other.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.95in}]
+ Point the model the wrong way, so
 that the fix is wrong for the task the tests define.
 \end{description}
 

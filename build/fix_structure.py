@@ -117,7 +117,9 @@ def fix_items(text):
                     rep += "\n" + tail
                 out = out[:m.start()] + rep
                 changed += 1
-                pos = m.start() + len(rep)
+                # continue from just after the label, so that any item
+                # nested inside the body is itself repaired
+                pos = m.start() + len("\\item[" + label + "]")
                 continue
         flat = re.sub(r"\s*\n\s*", " ", content).strip()
         tail = after

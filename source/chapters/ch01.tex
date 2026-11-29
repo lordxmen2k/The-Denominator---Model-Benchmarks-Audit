@@ -1,0 +1,139 @@
+% =====================================================================
+%  Chapter 1 — The number that was never a number
+% =====================================================================
+
+\part{The Artefact}
+
+\chapter{The Number That Was Never a Number}
+\label{ch:number}
+
+\thispagestyle{opener}
+
+In October 2026 the frontier model business had a favourite number. A
+model had been released, its developers had posted a score on the
+benchmark the industry had agreed to measure coding agents with, and the
+number was written into a model card, quoted in a press release and
+retweeted as a fact about the world.
+
+It was 73.4 per cent.
+
+There are 500 instances in that benchmark. The model solved 367 of them.
+The other six submissions in the top ten solved 369, 371, 372, 374, 376
+and 378 of the same 500. Every one of those ten systems solved the same
+285 instances. Every one of them failed the same 51.
+
+So the number that was quoted, and that the ranking was built on, and
+that the whole business was arguing about, was carried by **164
+instances out of 500**. Three hundred and thirty-six of them, more than
+two thirds of the benchmark, were incapable of distinguishing the leader
+from the ninth.
+
+That is not a scandal. It is what happens when a benchmark is used
+successfully for two years, and it is why an audit of the artefact is
+possible at all: every instance-level verdict the harness has ever
+produced is published, the leaderboard can be reconstructed exactly, and
+the arithmetic can be done by anyone who cares to do it.
+
+This book does that arithmetic. Its claim is a narrow one, and it is
+worth stating at the top because everything else in the book is either
+support for it or a consequence of it:
+
+\begin{seamnote}{The claim}
+A benchmark's score is a statement about a denominator, and the
+denominator shrinks as the comparison set narrows. On the benchmark the
+industry uses to measure coding agents, the ordering of the top thirty
+is carried by 164 instances; the ordering of the top two by 36; and not
+one adjacent pair among the top thirty is statistically separable from
+its neighbour.
+\end{seamnote}
+
+It is a claim about an instrument, not about the models. Two systems that
+cannot be told apart by the test are not thereby the same system. They
+are merely systems the test cannot tell apart, and a leaderboard that
+displays an ordering has stopped telling you which is which.
+
+\section{What a leaderboard cell actually contains}
+
+A leaderboard row, stripped of its formatting, says something like this:
+a system identified by a name, a number of instances resolved out of a
+fixed set, and the date it was submitted. In the case that matters here,
+it also contains, buried in a metadata file, a model tag that is usually
+wrong.
+
+It does not say which model produced the patch. It does not say which
+agent loop drove the model. It does not say which of the two the
+submission is even an instance of, because the field is a free-text tag
+written by whoever submitted, and the tags are inconsistent: the same
+model appears as \code{claude-sonnet-4} in one row and
+\code{claude-4-sonnet} in another, some entries carry a date suffix and
+some do not, and at least one carries a URL where an identifier belongs.
+
+Of the 134 submissions on the Verified split of SWE-bench that publish
+per-instance results, **61 carry a single usable model tag**. The
+remaining 73 cannot be attributed to a model from the published record
+without a human reading the submission names and normalising them by
+hand.
+
+\section{Why this is auditable, and why that matters}
+
+Almost nothing in the rest of AI is auditable in this sense. Frontier
+models have unpublished weights, undisclosed training data, private
+evaluation harnesses and proprietary test sets. When a lab reports a
+benchmark score, there is no artefact a reader can interrogate.
+
+SWE-bench is the exception. Every submission is graded by the same
+official harness, on the same instances, and the harness publishes the
+per-instance verdict for every entry. The leaderboard is therefore not a
+claim; it is a dataset. Liu and their colleagues retrieved it on
+30 July 2026, froze the analysis manifest in their supplementary
+package, and published a protocol for auditing it.
+
+That is what makes the subject of this book possible, and it is also the
+subject of the book: **an artefact that can be checked, checked**.
+
+\section{What the book does, and what it refuses to do}
+
+It does not rank models. There is no table in this book that says which
+model is best, because the artefact under study does not support such a
+table and manufacturing one would be the error this book is about.
+
+It does not blame anybody. The engineers who curated the benchmark in
+August 2024 did careful work under a standard that was reasonable at the
+time. The benchmark did what benchmarks do. What follows is an account of
+what happened to a good instrument over twenty-four months.
+
+It does not forecast. Chapter~\ref{ch:open} lists what remains open, and
+the list is longer than the list of things settled.
+
+\section{How to read the numbers in this book}
+
+There are three conventions, and they exist because their absence is what
+made the original comparison misleading.
+
+\textbf{Every rate carries its denominator.} Not "59.4 per cent of
+problems are broken" but "59.4 per cent of the 138 problems that one
+model failed to solve consistently, each reviewed by at least six
+engineers". The first number and the second are the same measurement and
+mean completely different things.
+
+\textbf{Every artefact is pinned.} The leaderboard snapshot used
+throughout is the one retrieved on 30 July 2026. The benchmark's own
+audits are dated to the day they were published. Figures computed from
+the snapshot carry the date in the caption. A book about measurement that
+does not date its measurements would be an embarrassment.
+
+\textbf{Every claim is traced.** The sources are listed in full at the
+back, with a note on which were read in full and which were recorded
+from a citation. Nothing rests on a news article.
+
+\begin{keytakeaways}
+\item The benchmark has 500 instances. The top ten submissions solve the
+same 285 and fail the same 51, leaving 164 that can distinguish them at
+all.
+\item A leaderboard entry names a system, not a model. Only 61 of 134
+Verified submissions carry a usable model tag.
+\item The audit is possible because the artefact is public: one harness,
+one instance set, per-instance verdicts published, snapshot dated.
+\item The finding is about the comparison set, not about the models.
+Non-rejection is not equivalence.
+\end{keytakeaways}

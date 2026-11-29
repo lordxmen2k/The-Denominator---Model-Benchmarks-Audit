@@ -1,0 +1,125 @@
+% =====================================================================
+%  Chapter 7 — The ladder
+% =====================================================================
+
+\chapter{The Ladder}
+\label{ch:ladder}
+
+\thispagestyle{opener}
+
+The effective size is one number per comparison set. Set out against the
+leaderboard order, it produces a ladder, and the ladder is the shape of
+the book's argument.
+
+\section{What the ladder looks like}
+
+The anchor paper computes the effective fraction for nested comparison
+sets on SWE-bench Verified: all 134 submissions, then the top 50, 20, 10,
+5 and 2.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison set & solved by all & solved by none & $n_{\mathrm{eff}}/n$ \\
+\midrule
+All 134 submissions & --- & --- & **0.94** \\
+Top 50 & 146 & 35 & 0.64 \\
+Top 20 & 250 & 41 & 0.42 \\
+Top 10 & 285 & 51 & **0.33** \\
+Top 5 & 334 & 60 & 0.21 \\
+Top 2 & 378 & 86 & **0.07** \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the first row and the last row together. Over the whole pool of 134
+submissions, the benchmark is in fine health: **94\%** of it is
+discriminating, and the number of instances that separate nobody is
+small. Over the top two submissions, **93\%** of it is inert, and the
+whole ordering rests on **36 instances**.
+
+\begin{seamnote}{The health of the instrument is a function of where you
+look}
+$0.94$ and $0.07$ are both true statements about the same five hundred
+instances. They answer different questions. A reader who wants to know
+whether SWE-bench Verified can distinguish a frontier model from a weak
+one is looking at a healthy instrument. A reader who wants to know which
+of the two best coding agents is better is looking at thirty-six
+questions.
+\end{seamnote}
+
+This is why the number that appears in model cards --- a single
+percentage --- is so misleading. There is no single percentage. There is
+a ladder, and which rung you are standing on determines what the
+percentage means.
+
+\section{The decomposition, instance by instance
+
+At the top ten, the five hundred instances divide into three blocks, and
+the sizes are worth holding in the mind as concrete numbers.
+
+**285 instances** are solved by all ten of the leading submissions. These
+are the tasks the frontier has collectively conquered, and they are
+contributing 57\% of every one of those ten scores while distinguishing
+nothing.
+
+**51 instances** are solved by none of them. They contribute the same
+10.2\% to every score and distinguish nothing.
+
+**164 instances** remain, and these are the ones that carry the ordering.
+
+At the top two, the picture is sharper: 378 solved by both, 86 by
+neither, and 36 that separate them. The union of instances solved by the
+top two is 414, against the 396 that the better of them actually solved
+--- which is a reminder that the two leaders are not merely close but
+largely solving the same set of problems.
+
+\section{The other splits say the same thing
+
+The pattern is not peculiar to Verified, and that is the finding that
+makes it a diagnosis rather than a complaint about one leaderboard.
+
+On **Lite**, which shares only 93 instances with Verified and so is close
+to an independent replication: the effective fraction is 0.89 across all
+84 submissions, 0.54 at the top ten and 0.72 at the top twenty.
+
+On the 2,294-instance **Test** split, which is where ability still spans
+a wide range, the effective fraction at the top ten is 0.52 --- twice
+Verified's 0.33, and the sign of a benchmark that is still doing work.
+
+On **Multimodal**, with twelve analysable submissions on 301 instances,
+the top-ten effective fraction is 0.44.
+
+Three splits, four different comparison sets, the same shape: the
+instrument is healthy for comparisons that span ability and degenerate
+for comparisons among the leaders.
+
+\begin{commonmyths}
+\item[\textbf{``0.33 means two thirds of the benchmark is broken.''}]
+No. It means two thirds of the benchmark cannot distinguish the ten best
+systems from each other. Those instances may be perfectly good; they are
+simply not contested.
+
+\item[\textbf{``Lite has a higher effective fraction, so Lite is a
+better benchmark.''}} Lite is less saturated, so its frontier
+comparison set spans more ability. That is exactly what the effective
+fraction is designed to reveal, and it is why the counter-test on the
+Test split in Chapter~\ref{ch:tests} works.
+
+\item[\textbf{``The 285 shared successes are the benchmark's
+achievement.''}} They are also the reason the benchmark stopped
+resolving anything. The same block is the achievement and the failure.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Across all 134 Verified submissions the effective fraction is 0.94;
+at the top ten it is 0.33; at the top two, 0.07.
+\item At the top ten, 285 instances are solved by all ten and 51 by
+none, leaving 164 that do the work.
+\item Lite gives 0.89 across all submissions and 0.54 at the top ten;
+Test gives 0.52 at the top ten. The shape is the same everywhere.
+\item The effective fraction is higher where the comparison set spans more
+ability, which is what makes it a diagnostic rather than a complaint.
+\item There is no single percentage for a benchmark. There is a ladder,
+and the rung determines the meaning.
+\end{keytakeaways}

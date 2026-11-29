@@ -1,0 +1,153 @@
+% =====================================================================
+%  Chapter 8 — Nested, not complementary
+% =====================================================================
+
+\chapter{Nested, Not Complementary}
+\label{ch:nesting}
+
+\thispagestyle{opener}
+
+There is a second way in which a converged comparison set can mislead,
+and it is the more interesting one, because it is the way that produces
+an appearance of difference where there is none.
+
+\section{The possibility of specialisation}
+
+Degeneracy does not, by itself, mean the leaders are the same. Suppose
+two systems solve largely overlapping sets. That is degeneracy. Now
+suppose instead they solve largely \emph{disjoint} sets: system A
+solves the problems in one half of the benchmark and system B solves the
+problems in the other half. Both scores might be identical, and the two
+systems might be doing completely different things.
+
+That would be a benchmark working correctly. The score would be a
+genuine summary of two different capabilities, and the tie would be
+informative.
+
+So the question the anchor paper asks is whether the frontier systems
+specialise or overlap. The answer decides whether the collapse of the
+effective size is a loss of information or a loss of resolution.
+
+\section{The nesting coefficient}
+
+For a pair of systems with solution sets $A$ and $B$, and $|A| \ge |B|$,
+the nesting coefficient is
+
+$$c = \frac{|A \cap B|}{|A|},$$
+
+the fraction of the better system's solved instances that the worse
+system also solved. A value of 1 means the worse system solves a subset
+of the better one's problems. A value near 0 would mean they are
+specialists.
+
+And then the important step, which is the one that makes this a finding
+rather than an observation. A score of $a$ for one system and $b$ for
+another \emph{implies} a certain amount of overlap, if the two systems
+were solving problems at random from the same pool. The nesting
+coefficient has a **score-implied baseline**, and the question is
+whether the observed overlap exceeds it.
+
+If the observed nesting is what the scores alone would predict, then
+the scores contain no information about how the systems relate beyond
+their totals. If the observed nesting is much higher, the systems are
+far more similar than their scores suggest --- and the scores are, in
+effect, describing the same capability twice.
+
+\section{What the numbers say}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Band (resolved instances) & systems & median $c$ & baseline & excess \\
+\midrule
+frontier ($\ge 370$) & 16 & **0.935** & 0.774 & $+0.161$ \\
+strong (300--369) & 38 & 0.913 & 0.708 & $+0.205$ \\
+mid (200--299) & 48 & 0.828 & 0.530 & $+0.298$ \\
+weak (100--199) & 23 & 0.712 & 0.370 & $+0.342$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The frontier systems overlap **93.5\%** of the time. The baseline the
+scores alone would predict is 77.4\%. The excess is **+0.161**, and it
+is not a rounding artefact.
+
+Look at the shape of the last column. The excess is \emph{largest} for
+the weakest band, at $+0.342$, and smallest for the strongest, at
+$+0.161$. That is the opposite of what specialisation would look like.
+Specialisation would show the weakest systems solving different problems
+from the strongest ones. Instead the weakest systems are the most
+predictable from their scores alone --- their overlaps are almost
+exactly what chance would give --- while the frontier systems are
+markedly more alike than their scores say.
+
+\begin{seamnote}{What this means}
+The systems at the top of this leaderboard are not dividing the work
+between them. They are solving nearly the same problems, and the small
+differences between their totals are coming from a small set of
+instances where they differ.
+\end{seamnote}
+
+\section{The reliability coefficient, and what it tracks}
+
+The same structure shows up in a second statistic. KR-20 is a
+reliability coefficient computed over the system by instance matrix: it
+asks how consistent the pattern of which instances each system solves is,
+across systems.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Comparison set & KR-20 & conventional threshold \\
+\midrule
+All 134 Verified submissions & 0.994 & \\
+Top fifty & 0.940 & $\approx 0.90$ for individual decisions \\
+Top twenty & 0.722 & $\approx 0.70$ for group-level research \\
+Top ten & **0.475** & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read it downwards. At the level of the whole pool, the instrument is
+extremely reliable. At the level of the top ten, its reliability has
+fallen to **0.475**, which is below anything the conventional
+psychometric thresholds would accept for either individual decisions or
+group research.
+
+The thresholds are descriptive references rather than a validation of
+anything, and the anchor paper is careful to say so. But the shape is
+unmistakable and it is the same shape as the ladder: the instrument
+degrades exactly where the comparison gets interesting.
+
+\begin{commonmyths}
+\item[\textbf{``A high overlap just means the benchmark is easy.''}]
+The frontier band overlap of 0.935 against a baseline of 0.774 is a
+statement about the systems, not about the tasks. A benchmark full of
+easy problems would produce a high effective fraction at the top, not a
+low one, because the systems would be spread out rather than converged.
+
+\item[\textbf{``KR-20 of 0.475 still supports group-level research.''}}
+The conventional threshold for group-level research is roughly 0.70.
+The instrument is below it at the top ten. That is not a reason to
+discard the benchmark; it is a reason to say what it can and cannot
+support.
+
+\item[\textbf{``The nesting result is the same as the degeneracy
+result.''}} No, and the difference is the interesting part. Degeneracy
+says the instances are not discriminating. Nesting says the systems are
+not specialising. The first is about resolution; the second is about
+what the surviving differences mean.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The nesting coefficient measures how much of the better system's
+work the worse system also did. The scores imply a baseline for it.
+\item Frontier systems nest at 0.935 against a score-implied 0.774, an
+excess of +0.161. They are more alike than their scores suggest.
+\item The excess is largest for the weakest band and smallest for the
+strongest, which is the opposite of what specialisation would produce.
+\item KR-20 falls from 0.994 across all 134 submissions to 0.475 across
+the top ten, below the conventional threshold for group-level research.
+\item The leaderboard is not describing two or ten different
+specialisms. It is describing one capability several times over.
+\end{keytakeaways}

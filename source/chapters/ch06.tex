@@ -1,0 +1,138 @@
+% =====================================================================
+%  Chapter 6 — Degenerate instances
+% =====================================================================
+
+\part{The Denominator}
+
+\chapter{Degenerate Instances}
+\label{ch:degenerate}
+
+\thispagestyle{opener}
+
+Here is an idea so simple that it is easy to miss, and it is the whole
+book.
+
+Suppose you have a test of five hundred questions and two students. The
+test is administered to both. The first student answers 396 correctly and
+the second answers 394. The test reports a difference of two questions
+out of five hundred.
+
+Now suppose you learn something else. The first 350 questions were
+answered correctly by both students. The last 100 were answered
+incorrectly by both students. And there were two questions, somewhere in
+the middle, where the first student was right and the second was wrong.
+
+The test's report was accurate. The two students did differ on two
+questions. But the test did not \emph{measure} a difference between them
+at all, because on the 450 questions that dominate their scores they
+behaved identically. The two questions happened to land in the gap
+between them.
+
+The test is not broken. It is perfectly accurate. It is just that
+almost none of it was informative about the comparison being made.
+
+\section{The definition
+
+This is the anchor paper's construction, and it is worth having precisely
+because it is neutral. For a comparison set $S$ of systems, an instance
+is called \emph{degenerate} if every member of $S$ resolves it or none
+of them does.
+
+\begin{seamnote}{Effective size}
+The effective size of a comparison is the number of non-degenerate
+instances:
+$$n_{\mathrm{eff}}(S) = \left| \left\{ i : 0 < \mathrm{resolved}_S(i) < |S| \right\} \right|$$
+A degenerate instance cannot contribute to any comparison within $S$ ---
+yet it contributes $1/n$ to every score.
+\end{seamnote}
+
+The crucial sentence is the last one. An instance that every system
+solves is not neutral. It is not a wash. It contributes its full weight
+to every score, and it raises them all, and it raises them all by the
+same amount, which means it carries no information about the ordering
+and dilutes everything that does.
+
+The ratio $n_{\mathrm{eff}}/n$ is the fraction of the benchmark that is
+still doing work.
+
+\section{Why it is a property of the pair
+
+The thing to notice --- and it is the thing most people get wrong when
+they first hear this --- is that the effective size is not a property of
+the benchmark at all. It is a property of the \emph{pair} (benchmark,
+comparison set).
+
+The same five hundred instances have one effective size when you compare
+all 134 submissions, and a different one when you compare the top ten,
+and a third when you compare the top two. Nothing about the instances
+changes. What changes is how many of them still discriminate.
+
+\begin{commonmyths}
+\item[\textbf{``A benchmark has a resolution.''}] It has a resolution
+\emph{for a particular comparison}. Between the frontier systems the
+resolution is 164 instances; between a strong system and a weak one it
+is most of the benchmark. The instrument is not one instrument.
+
+\item[\textbf{``If a benchmark is saturated, it is broken.''}] Saturation
+and degeneracy are related but not the same. A benchmark can have a
+narrow spread at the top and be perfectly informative in the middle. The
+collapse happens where the systems have converged.
+
+\item[\textbf{``Degenerate instances are a rounding error.''}] On the
+top ten of the SWE-bench Verified leaderboard they are **two thirds** of
+the benchmark.
+\end{commonmyths}
+
+\section{What degeneracy is not
+
+It is worth being careful, because the phrase sounds like it means the
+instances are broken, and it does not.
+
+A degenerate instance is not a bad task. It is a task on which the
+systems under comparison happened to agree. The 285 instances that all
+ten of the leading submissions solved may be perfectly good tasks. Some
+of them are certainly broken --- Chapter~\ref{ch:fourways} finds that
+over a quarter of all tasks in a 168-benchmark corpus are --- but
+degeneracy is a statement about the systems, not about the tasks.
+
+The two conditions are independent and both hold at once on this
+benchmark, which is what makes the analysis hard. If the tasks were
+sound and the systems were spread out, the leaderboard would work. If
+the systems were converged and the tasks were sound, the leaderboard
+would be honest about not being able to order them. It is the
+combination --- converged systems on a task set of mixed quality --- that
+produces a leaderboard which looks informative and is not.
+
+\section{Why this has been invisible
+
+Because the effective size is computable and nobody computed it.
+
+The ingredients are all public. The per-instance verdicts are published.
+The leaderboard order is published. The definition is three lines of
+set-theoretic bookkeeping. And the answer, when it is computed, is not
+subtle: the instrument's resolution at the frontier is 164 instances,
+and the ordering it supports rests on 36.
+
+There is a version of this problem that the field has worried about for
+years --- benchmark saturation --- and there is a body of work on it,
+which Chapter~\ref{ch:saturation} takes up in detail. But saturation is
+usually framed as a property of the benchmark and the field of systems
+taken together, observed through the shrinking \emph{gap} between scores.
+The effective size is a property of the benchmark and a comparison set
+taken together, observed through the shrinking number of instances that
+discriminate. The first is a symptom. The second is the mechanism.
+
+\begin{keytakeaways}
+\item A degenerate instance is one on which every system in a comparison
+set agrees, or on which they all fail. It cannot distinguish them and
+it still contributes its full share to every score.
+\item The effective size is a property of the pair (benchmark, comparison
+set), not of the benchmark.
+\item The same five hundred instances support one resolution across all
+134 submissions and another at the frontier.
+\item Degeneracy is not a statement about task quality. Sound tasks and
+converged systems are independent conditions, and this benchmark has
+both.
+\item The effective size is three lines of arithmetic over published
+data, and nobody had computed it.
+\end{keytakeaways}

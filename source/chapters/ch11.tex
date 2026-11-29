@@ -1,0 +1,163 @@
+% =====================================================================
+%  Chapter 11 — How much benchmark would it take
+% =====================================================================
+
+\chapter{How Much Benchmark Would It Take?}
+\label{ch:tiers}
+
+\thispagestyle{opener}
+
+The question is natural once the last chapter has been read. If the
+ordering is carried by thirty-six instances, and the instruments are
+saying nothing, how many instances would it take to say something?
+
+The answer is 734,000. And the reason that number is useful is not its
+size but what it implies about the design of benchmarks.
+
+\section{The arithmetic}
+
+The anchor paper computes the sample size required to detect a gap of
+**0.2 percentage points** --- one instance in five hundred --- at a
+**75\%** baseline, with **80\% power**. The requirement comes out at
+about **734,000 instances per system**.
+
+Two features of that number deserve comment.
+
+It is a per-system figure. To compare two systems you need 734,000
+instances for each, and the benchmark's instance set has to be
+constructed, curated, kept fresh against contamination, and graded. The
+cost is not in the grading; it is in the maintenance.
+
+And it is a minimum for a gap of one instance. The median gap between
+adjacent ranks is already one instance, so the benchmark would have to
+grow by a factor of roughly **1,470** to resolve the ordering it
+currently displays.
+
+\begin{seamnote}{The scale of the ask}
+A benchmark with 734,000 instances would be more than a thousand times
+the size of SWE-bench Verified, and it would have to be held at that
+size, with fresh items, against a training corpus that is itself
+absorbing the published items. The number is not a target. It is a
+measure of how far the current design is from the one the comparison
+would require.
+\end{seamnote}
+
+\section{Which is why the design has to change}
+
+An evaluation instrument that cannot resolve the comparisons it is used
+for is not going to be rescued by scale. The resolution arithmetic and
+the effective-size arithmetic point at the same conclusion from
+different directions.
+
+What would be needed instead is a different relationship between the
+benchmark and the comparison. There are three ways to get it, and the
+field is trying all three.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{Make the comparison set wider.} The resolution problem
+arises because the leading systems have converged. A benchmark whose
+target population spans a wider ability range --- which is what the
+Test split does --- stays resolvable. The cost is that it then measures
+large differences rather than fine ones.
+
+\item[\textbf{Refresh the instances.] A benchmark whose items are
+continuously replaced has no fixed denominator to shrink, because the
+comparison set is redrawn as the field moves. This is the live-benchmark
+proposal that Chapter~\ref{ch:instead} takes up, and it addresses the
+contamination and shelf-life problems in Chapter~\ref{ch:perishable} at
+the same time.
+
+\item[\textbf{Report the resolution rather than the rank.} The
+anchor paper's own recommendation is this: report
+comparison-set-specific resolution, and model--scaffold provenance,
+instead of interpreting small aggregate gaps as established rank
+differences. Nothing stops a leaderboard from publishing, alongside each
+score, the number of instances that actually discriminated between the
+entries.
+\end{description}
+
+\section{The five-step protocol}
+
+The anchor paper releases a protocol, and it is worth reproducing
+because it is the part of the work that is directly reusable by anyone
+holding a leaderboard.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[\textbf{1. Profile.} Compute the effective size over nested
+comparison sets. Where the profile collapses, ranks stop being readable,
+and that is the point at which to stop reporting ranks.
+
+\item[\textbf{2. Explain.} Compute the nesting coefficient against its
+score-implied null, to quantify how much of the overlap the scores
+alone account for.
+
+\item[\textbf{3. Test.} Apply an exact paired McNemar test to every
+pair in a declared comparison family. Report raw and Holm-adjusted
+p-values.
+
+\item{\textbf{4. Partition.} Walk the sorted ranking, comparing each
+entry to the current tier leader, and start a new tier at $p < 0.05$.
+State whether raw or adjusted p-values are used, and report the
+sensitivity of the grouping to requiring all current members to be
+non-significant.
+
+\item[\textbf{5. Estimate.} Compute the instance budget needed for
+resolution.
+\end{description}
+
+Every step is arithmetic over data that the leaderboard already
+publishes. None of it requires access to a model.
+
+\section{What the protocol is for}
+
+It is for the reader who has to make a decision. Someone choosing a
+model for a deployment, or reading a model card, or writing a paper that
+cites a benchmark score, wants to know one thing: does this number mean
+what it is being used to mean?
+
+The protocol answers it in five steps and produces a better answer than a
+rank: here is the effective size of this comparison, here is how much of
+the overlap the scores account for, here is which pairs are separable,
+here is the grouping the instrument supports, and here is how many
+instances it would take to do better.
+
+None of that is a claim about the models. All of it is a claim about the
+instrument, and the instrument is the thing that has quietly stopped
+working.
+
+\begin{commonmyths}
+\item[\textbf{``734,000 instances is an argument for smaller
+benchmarks.''}] It is an argument for benchmarks that are \emph{built}
+for the comparison they are asked to make, which is a different design
+problem from choosing a size.
+
+\item[\textbf{``Reporting resolution instead of rank would be
+confusing.''}] It would be less confusing than a rank that the data
+does not support. A reader who is told that the top eight are not
+distinguishable has learned something; a reader who is told they are in
+an order has learned something false.
+
+\item[\textbf{``The protocol is only for leaderboard operators.''}}
+It is for anybody holding a leaderboard, a model card, an internal
+evaluation, or a procurement comparison. All of them make the same
+mistake in the same way.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Detecting a one-instance gap at a 75\% baseline with 80\% power
+needs about 734,000 instances per system --- roughly 1,470 times the
+current benchmark.
+\item Resolution cannot be bought by scale alone; the design has to
+change, and there are three ways it can.
+\item The released protocol has five steps: profile the effective size,
+explain the nesting, test every pair, partition into tiers, and estimate
+the instance budget.
+\item Every step is arithmetic over data a leaderboard already
+publishes.
+\item The point of reporting resolution rather than rank is that a
+leaderboard should not claim an ordering its instrument cannot support.
+\end{keytakeaways}

@@ -1,0 +1,221 @@
+% =====================================================================
+%  Chapter 23 — Can you even tell?
+% =====================================================================
+
+\chapter{Can You Even Tell?}
+\label{ch:detection}
+
+\thispagestyle{opener}
+
+There is a question that anyone auditing a benchmark eventually has to
+ask, and it is not a technical question. If a model's training corpus
+contained the test set, does the model's score mean anything? The
+answer in the abstract is yes, it is contamination, and the score is
+worth less than it looks. The answer in practice is much worse: nobody
+can tell.
+
+In July 2026, Wojciech Zarzecki, Jan Dubiński and Sebastian Cygert, of
+the NASK National Research Institute, the Warsaw University of Technology
+and the Gdańsk University of Technology, published a study that asks
+directly whether a benchmark leak can be detected from outside the
+training run. They tested the leading statistical detection methods
+against frontier industry models and solved 201 of 335 detection
+challenges. Sixty per cent. On the remaining forty per cent, the
+detector either cried contamination over a clean model or cleared a
+contaminated one.
+
+That number is the reason this chapter exists. Contamination is the most
+serious accusation that can be made about a score, and it is currently
+being made with a tool that fails two times in five.
+
+It is also worth being precise about what sixty per cent does and does
+not license. It does not mean that detection is useless. A method that
+solves three challenges in five is a screening instrument: it can
+generate hypotheses, rank models by how likely their exposure is, and
+tell you where to look. What it cannot do is issue a certificate. A
+negative result from such a method is not evidence of cleanliness, and
+the temptation to treat it as such is the failure mode that lets a
+contaminated score sit on a leaderboard looking authoritative.
+
+\section{What is being detected}
+
+The object of study is membership: whether a given item was in the
+training data of a given model. It sounds like a mechanical question.
+It is not, because the question has two halves and the halves are not
+symmetric.
+
+One half is inference. The model is a black box, and the auditor asks
+whether its behaviour on a suspect item carries the signature of
+memorisation. The methods are clever and they work in the circumstances
+they were developed for: large, homogeneous pre-training corpora, single
+transparent training stages, and a validation set drawn from the same
+distribution as the suspect set. Under those conditions, a model that
+has seen an item behaves differently from one that has not, and the
+difference can be measured.
+
+The other half is the comparison, and this is where the asymmetry bites.
+An auditor comparing a suspect set with a validation set needs both to
+be drawn from the same distribution. A trainer has the corpus and can
+hold out a slice of it. An auditor outside the run has the suspect set,
+which is a benchmark, and needs a validation set, which is a slice of
+somebody's corpus, that nobody has made available.
+
+\section{Two ways to fail}
+
+The paper identifies two failure modes that had been under-studied, and
+they are worth separating because they are not the same kind of problem.
+
+The first is \idx{distribution shift}. The detection methods assume that
+the suspect set and the validation set are independent and identically
+distributed, drawn from the same population. Real audits violate this.
+A benchmark is not a random sample of a corpus; it is a curated,
+non-uniform, deliberately selected set of items, and comparing it with a
+uniform slice of a web corpus is comparing two different things. Under
+this condition LLM Dataset Inference produces false positives: it
+reports membership where there is none.
+
+The second is scale. Benchmarks are orders of magnitude smaller than
+pre-training corpora. A leak is a needle in a corpus that is many orders
+of magnitude larger than the benchmark being audited, and a detector
+whose signal depends on the ratio of the two is being asked to find a
+signal in a regime it was never built for. Post-Hoc Dataset Inference is
+underpowered at benchmark scale for exactly this reason: not wrong so
+much as unable to see.
+
+The third method in the study, CoDeC, is a different kind of instrument
+again. It produces coarse provenance signals --- information about the
+general character of a model's training data --- which are useful for
+characterising a model and insufficient for verifying an individual
+benchmark split. That is the distinction that matters here. CoDeC may
+tell you that a model saw a great deal of code; it cannot tell you
+whether it saw \emph{this} issue.
+
+\begin{seamnote}{The gap}
+A detection method that fails on four challenges in ten cannot certify a
+benchmark clean. It can only fail to certify it dirty, which is a
+different service and a much less useful one.
+\end{seamnote}
+
+\section{What a false positive costs}
+
+The asymmetry between false positives and false negatives is not
+symmetric in practice, and neither is the cost of the two errors in
+practice terms.
+
+A false positive is an accusation. It says that a model was trained on a
+benchmark it should not have been trained on, and it will be made in
+public, in a post, by someone with an audience. A false negative is a
+silent clearance: the model was trained on the benchmark, the detector
+found nothing, and the score goes on the leaderboard looking exactly as
+authoritative as it did the day before. One error damages a reputation;
+the other preserves a number.
+
+This is not hypothetical. The failure rate is not hypothetical either.
+Twenty-three per cent of the attempts of a recent agent stated hidden
+test requirements that were never given to it, where its predecessor did
+so in none. That is post-training contamination, observed directly,
+after the fact, and it is the kind of thing that makes a benchmark
+uninterpretable without any detector being run at all.
+
+The failure has a name, and the name is worth fixing precisely because it
+is not the same as the thing people usually accuse models of.
+\emph{Benchleaking} is the case where a benchmark's own test examples
+enter the training data, so that a score reflects recall rather than
+capability. \emph{Benchmaxxing} is the optimisation of a system toward a
+benchmark without having seen its test set. Only the first is a question
+about provenance, and only the first is a question a detection method
+could in principle answer.
+
+Where the benchmark's own maintainers obtained their evidence, they did
+not use detection. In February 2026 OpenAI reported that all frontier
+models tested could reproduce the gold patch, the original human-written
+fix, or verbatim specifics of the problem statement for certain tasks.
+That is a stronger kind of evidence than a statistical detector produces,
+because it is direct: the model produces the answer, and the answer is
+public. It is also available only to a party with the training set in
+front of it, and even then only for tasks whose solutions happen to be
+published, as these are.
+
+\section{Provenance is a requirement, not a method}
+
+The paper's conclusion is that statistical detection cannot yet replace
+transparent data provenance. The distinction is the useful part, and it
+is easy to state.
+
+Detection is inferential and retrospective. It starts after the fact,
+with a model whose internals are closed, a benchmark whose items were
+selected for reasons nobody recorded, and a corpus whose contents are
+unknown. It estimates membership from behaviour, under assumptions that
+the audit has no way to check, and reports a number with an uncertainty
+attached to it.
+
+Provenance is a record. The trainer keeps a log of what went into the
+corpus, when it went in, and under what filter: the crawl dates, the
+filters, the deduplication decisions, the exclusions. Membership then
+becomes a lookup rather than an inference. The question "was this item
+in the training data" is answered by consulting the log rather than by
+arguing with the model, and it is answered the same way for every item
+rather than one challenge at a time.
+
+The asymmetry of cost is what should decide this. A log is cheap to
+write at the time of the crawl and impossible to reconstruct afterwards.
+Every month of delay before a provider begins recording provenance is a
+month in which the question becomes permanently unanswerable for that
+model, and no improvement in detection will ever recover it.
+
+The burden of proof runs the same way. The party that can settle the
+question is the one that held the corpus; the party that would like it
+settled is the auditor, and the auditor has no access. Every design
+decision that defers the question to a later, cleverer detection method
+moves the burden of proof onto the side of the corpus, and away from the
+side of the log.
+
+That is also why the benchleaking measurements, which are the sharpest
+contamination evidence available at all, were made on public base models
+rather than on frontier ones. With few-shot continuation across twenty
+benchmarks and four public base models, 96 per cent of HumanEval
+problems leak with their reference implementations and 85 per cent of
+OpenBookQA questions leak with their answers in one model, against 9 per
+cent and none in another. The benchmark's own examples and their
+answers, inside the model. Where the corpus is transparent the
+measurement is decisive; where it is not, the measurement is attempted
+with a detector and fails two times in five.
+
+\begin{commonmyths}
+\item[\textbf{``Contamination detection is solved in the academic
+setting.''}] It is solved in a particular setting: large homogeneous
+corpora, single transparent training stages, and a validation set drawn
+from the same distribution as the suspect set. Change any one of those
+three things and the measured performance collapses to 60 per cent.
+
+\item[\textbf{``A false positive can be tuned away by choosing a better
+detector.''}] Not by choosing among the available methods. Each of the
+three fails in its own way --- one by over-calling membership under
+distribution shift, one by lacking power at benchmark scale, one by
+being too coarse to verify a split --- and the failures are properties of
+the auditing problem, not of the implementations.
+
+\item[\textbf{``If we cannot detect contamination, contamination is not
+important.''}] Detection is one route to the evidence and the least
+reliable one. The strongest evidence in this area is direct: a model
+reproducing a gold patch that was published before the benchmark was
+released. The route is closed to auditors; it was open to the
+maintainer.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Detection methods validated in controlled academic regimes solve
+201 of 335 (60 per cent) of detection challenges when applied to
+frontier industry models.
+\item Two failure modes are structural: distribution shift between the
+suspect and validation sets, and the scale gap between a benchmark and a
+pre-training corpus.
+\item False positives accuse and false negatives clear, and only one of
+those does visible damage.
+\item Statistical detection cannot yet replace transparent data
+provenance. Provenance is a log written during training, not an
+inference made after it, and it cannot be reconstructed later.
+\item The strongest contamination evidence available is direct rather
+than statistical: a model reproducing a gold patch that was public
+before the benchmark was released.
+\end{keytakeaways}

@@ -1,0 +1,221 @@
+% =====================================================================
+%  Chapter 22 — Sixty benchmarks, half of them done
+% =====================================================================
+
+\part{The Instrument}
+
+\chapter{Sixty Benchmarks, Half of Them Done}
+\label{ch:saturation}
+
+\thispagestyle{opener}
+
+In August 2026 a coalition of thirty researchers published a systematic
+study of sixty language-model benchmarks and asked a narrow question: how
+many of them still work?
+
+The answer was that nearly half of them do not. Akhtar, Reuel, Soni and
+twenty-seven others, writing for the EvalEval Coalition, analysed sixty
+widely used text-based LLM benchmarks against fourteen properties drawn
+from task design, linguistic scope, data construction and accessibility.
+They found that nearly half the benchmarks they examined exhibit what
+they call saturation, and that the rate of saturation increases with the
+age of the benchmark.
+
+That is a study of the instrument rather than of the models, and it opens
+the last part of this book. The argument so far has been local: one
+benchmark, one leaderboard, one snapshot taken on 30 July 2026, and an
+arithmetic that shows what the top thirty entries are actually made of.
+The literature now supplies the general case. What follows in this part
+is the argument made at the level of a field rather than a leaderboard,
+using five studies that were not written about this benchmark and do not
+mention it.
+
+\section{What saturation is, and what it is not}
+
+The paper's definition is worth stating exactly, because the term is used
+loosely everywhere else: benchmark saturation is the loss of reliable
+discriminative power among top-performing models. The paper notes that
+there had been no agreed operational definition, and that saturation has
+been used to mean at least three different things --- performance near
+the human level, a task that has been solved and closed, and the loss of
+statistical separability between the leading systems. It adopts the
+third.
+
+It then makes that definition measurable. Rather than eyeballing
+leaderboards, the paper derives an uncertainty-aware saturation index
+from leaderboard data, so that a benchmark's state is reported with
+attached uncertainty rather than as a bare judgement. A benchmark is
+saturated when its index says that the leading systems cannot be told
+apart from one another by the instrument, which is precisely the
+condition that has already been found on the coding leaderboard.
+
+\begin{seamnote}{The thread}
+Saturation is the condition under which the effective size collapses.
+The ladder of Chapter~7 and the saturation index are two measurements of
+the same fact from two ends of the field.
+\end{seamnote}
+
+\section{The mechanics: the spread shrinks into the noise}
+
+What saturation looks like in practice is a shrinking spread. The leading
+systems bunch together at the top of the leaderboard, the gaps between
+adjacent entries fall below the resolution of the instrument, and the
+ordering that the leaderboard still displays is no longer readable from
+the numbers that produced it.
+
+The coding leaderboard is a good illustration, because the numbers there
+are exact rather than estimated. The entire spread of the top thirty
+submissions is 8.8 percentage points. The median gap between adjacent
+ranks is one instance. The median discordance between adjacent systems
+is 61 instances on Verified and 57 on Lite, and not one of the 29
+adjacent pairs among the top thirty is separable at $\alpha = 0.05$. The
+top ten all solve the same 285 instances and all fail the same 51,
+leaving 164 that can distinguish them at all; the top two leave 36.
+
+A benchmark that reaches this condition has not stopped measuring. It has
+stopped measuring a difference, while continuing to report a number that
+looks like a measurement. The score does not get less precise as it
+approaches the ceiling; the ordering underneath it gets less determined,
+and the leaderboard prints the ordering without printing the uncertainty.
+
+The alternative reading is that the top of the leaderboard has converged
+because the problems have been solved. That is a different claim, and it
+is not the one the evidence supports. The 164 instances that carry the
+top-ten ordering are not instances every system has solved; they are
+instances on which the systems differ. Convergence of scores at the top
+of a leaderboard is not convergence of capability, and the two are
+distinguished by exactly the measurement the effective-size profile
+provides.
+
+The whole ladder is on the same axis. Over all 134 submissions the
+effective fraction is 0.94, which is to say that the benchmark looks
+healthy to anyone who measures it that way. Over the top 50 it is 0.64,
+over the top 20 it is 0.42, over the top 10 it is 0.33, over the top 5
+it is 0.21, and over the top 2 it is 0.07. Nothing about the benchmark
+changed between those rows. The comparison set did.
+
+A reliability coefficient computed over the same system-by-instance
+matrix behaves the same way. KR-20 is 0.994 across all 134 Verified
+submissions, 0.940 across the top fifty, 0.722 across the top twenty and
+0.475 across the top ten, against conventional descriptive thresholds
+of roughly 0.90 for individual-level decisions and 0.70 for group-level
+research use. By the coefficient that psychometricians would use to
+decide whether a test may be trusted at all, the benchmark crosses the
+threshold for research use somewhere around the twentieth position and
+stops being usable for individual decisions shortly after.
+
+\section{Fourteen properties, and what resists}
+
+Sixty benchmarks and fourteen properties is a large study, and the
+properties span the dimensions on which a benchmark's design might make
+it durable: how tasks are formatted, what language they are written in,
+how the data were constructed, and how accessible the benchmark is to
+outside researchers.
+
+One result from the property analysis bears directly on practice: the
+study finds that resilience to saturation is associated with expert
+curation rather than with whether the test data are public. Public test
+data are not, on this evidence, what makes a benchmark fragile. Careful
+construction is. This is worth stating against the common assumption
+that the cure for a crowded benchmark is secrecy, which is also the
+assumption that makes most benchmarks unusable for the audit this book
+has been performing.
+
+Curation is also the expensive part, and the part that decays. A
+benchmark assembled by people who read the items, checked the tests and
+removed the ones that were unfair begins with a denominator that can
+distinguish careful systems from careless ones. Each subsequent release
+of a stronger model consumes some of that denominator, and no curation
+budget restores it; curation has to be repeated, on new items, forever.
+The 500 instances of the coding benchmark were assembled in August 2024
+by screening 1,699 annotated samples and discarding 68.3 per cent of
+them. That is what the denominator looked like when it was fresh. What it
+looks like now is 164 instances of difference among the top ten.
+
+The opposite failure is also possible and is much more common: a
+benchmark whose test set is public and whose items have been in the
+training corpus for years. The paper's own table contains a row of that
+kind, and it is worth reading in full.
+
+\begin{center}
+\begin{tabular}{@{}p{1.05in}p{0.85in}p{1.15in}p{0.95in}@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Released} & \textbf{Top score now} &
+\textbf{Contamination} \\
+\midrule
+Math-500 & March 2021 & 99.2\% & Flagged \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three facts sit in that row. The benchmark is five years old. The best
+systems now score 99.2 per cent on it. And it is flagged for
+contamination, which means some of that score may be recall of a
+solution the model has already seen rather than the ability to produce
+one.
+
+None of the three facts is about the models. All three are about the
+instrument. A benchmark that has been in the training corpus of every
+frontier model, whose top score is 99.2 per cent, and whose remaining
+margin is smaller than its own noise, is not measuring the differences
+between models that are being used to judge them. It is measuring a
+historical artefact.
+
+\section{Why this is the same disease as the one in Part~II}
+
+The audit in Part~II did not use the word saturation, and it did not need
+to. It measured the effective size of a comparison set directly: the
+fraction of instances on which the members of the set disagree, which is
+0.94 across all 134 Verified submissions and 0.07 across the top two.
+That is a denominator that shrinks as the comparison set narrows, and a
+denominator of 0.07 cannot support the ordering printed above it.
+
+The saturation index is the same quantity viewed from the leaderboard
+rather than from the instance matrix. It asks a question that any reader
+of a leaderboard can ask --- do the leaders differ from one another? ---
+and answers it with an uncertainty attached. The effective-size profile
+answers a sharper question: on which instances do they differ, and how
+many instances are left once the instances on which they agree have been
+removed.
+
+Both are instruments pointed at the same failure. The failure is not that
+models are equal. It is that a score has been asked to carry an ordering
+it cannot carry, and has carried it anyway, in public, for two years.
+
+\begin{commonmyths}
+\item[\textbf{``Saturation means the task is solved.''}] It means the
+instrument has stopped separating the systems using it. A benchmark on
+which every leading system scores 99.2 per cent is not thereby a
+finished task; it is a task with no measurable gradient left, which is a
+statement about the benchmark's ability to rank, not about the state of
+the science.
+
+\item[\textbf{``A saturated benchmark is still a good benchmark.''}] It
+may be a good historical record. As a ranking instrument it has failed,
+and it fails silently: the leaderboard keeps printing an order that the
+numbers no longer support, and no entry is marked as provisional.
+
+\item[\textbf{``Saturation is a property of the benchmark.''}] It is a
+property of the pair --- the benchmark together with the set of systems
+being compared on it. The same task can discriminate a model of 2024
+against a model of 2023 and fail to discriminate two models of 2026.
+Every instrument in this book has been a property of a pair, and the
+denominator is the half of the pair that the leaderboard does not show.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Saturation is defined as the loss of reliable discriminative power
+among top-performing models, and is measured as an uncertainty-aware
+index computed from leaderboard data.
+\item Across sixty benchmarks and fourteen properties, nearly half the
+benchmarks examined are saturated, and the rate rises with the age of the
+benchmark.
+\item Saturation and the effective-size collapse are the same fact seen
+from opposite ends: a spread that has shrunk below the noise cannot
+carry an ordering.
+\item Resilience to saturation tracks expert curation rather than
+secrecy. Public test data are not the cause of a benchmark's decay.
+\item A benchmark row can be saturated and contaminated at once: Math-500
+was released in March 2021, its top score is now 99.2 per cent, and it
+is flagged for contamination.
+\end{keytakeaways}

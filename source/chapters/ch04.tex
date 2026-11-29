@@ -1,0 +1,124 @@
+% =====================================================================
+%  Chapter 4 — The score as a fraction
+% =====================================================================
+
+\chapter{The Score as a Fraction}
+\label{ch:fraction}
+
+\thispagestyle{opener}
+
+A percentage on a leaderboard is a fraction with the denominator
+forgotten. The denominator on SWE-bench Verified is 500, and every score
+in the field is $k/500$ for some integer $k$ --- which is to say, every
+score in the field is a multiple of **0.2 percentage points**.
+
+It is worth sitting with that for a moment, because it sets a hard floor
+on what any comparison can mean.
+
+\section{The quantum of resolution}
+
+A system that resolves 373 instances and a system that resolves 374
+instances differ by one instance out of five hundred. A system that
+resolves 396 and one that resolves 394 differ by two. The largest gap
+between the first and second entries on the top of the leaderboard is
+zero instances: the two leading entries each resolve **396 of 500**.
+
+\begin{seamnote}{The arithmetic of a discrete score}
+Because the score is $k/500$, the smallest non-zero difference between
+any two submissions is 0.2 percentage points. Any comparison of two
+systems whose scores differ by less than a point is a comparison of a
+handful of instances, and any such comparison must be tested rather than
+asserted.
+\end{seamnote}
+
+This is not a peculiarity of a small benchmark. It is what happens
+whenever an evaluation has a finite instance set, and it is why the
+statistical questions in Part~II are not pedantry. A leaderboard that
+displays a decimal point is displaying a claim about the ordering of
+integer counts.
+
+\section{What the number is supposed to mean}
+
+The intended reading of a score is comparative: this system solves more
+of these real problems than that system. That reading is sound when the
+instances are informative, and the entire subject of this book is what
+happens when they stop being informative.
+
+It is worth being precise about the difference between two claims that
+look alike.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{Claim A: the system solved 396 of 500 instances.}] A fact
+about the interaction between one system and one instance set. It is
+checkable, and it is what the leaderboard reports.
+
+\item[\textbf{Claim B: the system is better at autonomous software
+engineering than the system with 395.}] A claim about a capability
+difference. It requires the 500 instances to be a sound instrument for
+the comparison, and it requires the difference to be larger than the
+noise.
+\end{description}
+
+The gap between A and B is where the field's disagreements live, and it
+is much larger than the disagreements about the models.
+
+\section{What a score cannot tell you}
+
+Even a perfect benchmark does not license everything a leaderboard is
+asked to carry.
+
+A score does not say whether the model wrote the patch or found it. The
+agent loop decides what the model is asked to do, how many times it is
+allowed to try, and what tools it is given. Chapter~\ref{ch:pair} shows
+that on this benchmark the scaffold alone moves a score by nearly thirty
+percentage points.
+
+A score does not say whether the model had seen the answer. The gold
+patch for every instance is on the public internet, in a repository that
+model providers scrape, and Chapter~\ref{ch:goldpatch} shows that by
+February 2026 every frontier model tested could reproduce it.
+
+A score does not say whether the instance was solved because the model
+reasoned about it. Some instances can be passed by luck --- by producing
+a patch that satisfies the test without implementing the fix --- and
+Chapter~\ref{ch:lucky} shows that this happens on 5.2 per cent of
+Verified tasks.
+
+A score does not say whether the instance was solvable at all. Chapter~\ref{ch:fourways}
+sets out four ways in which a task can be broken, and Chapter~\ref{ch:retire}
+reports that the benchmark's own maintainer found 59.4 per cent of the
+hard tail materially defective.
+
+\begin{commonmyths}
+\item[\textbf{``A score is a number with an error bar.''}] It is a
+number with an error bar that has not been computed. The error comes
+from three places at once --- which instances were informative, whether
+the tasks were sound, and whether the system had seen the answer --- and
+a leaderboard reports none of them.
+
+\item[\textbf{``Higher is better, so the ordering is the ranking.''}]
+Only if the ordering is supported by the instrument. On this benchmark
+the ordering of the top thirty is supported by 164 instances, and the
+paper that computes it says so.
+
+\item[\textbf{``0.2 percentage points is noise, so ignore small
+differences.'']} Correct, and that is exactly the problem: most of the
+ordering at the top of the leaderboard consists of differences smaller
+than the instrument can justify, which is why the leaderboard shows
+three tiers rather than thirty ranks.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Every score on SWE-bench Verified is a multiple of 0.2 percentage
+points, because the denominator is 500 instances.
+\item The two leading entries resolve exactly the same number of
+instances: 396 each.
+\item A score is a fact about a system and an instance set; a ranking is
+a claim about a capability difference, and the two are not the same
+thing.
+\item A single score carries four unstated qualifications: the scaffold
+that produced it, the exposure of the model to the answer, the presence
+of luck in the pass, and the soundness of the task.
+\end{keytakeaways}

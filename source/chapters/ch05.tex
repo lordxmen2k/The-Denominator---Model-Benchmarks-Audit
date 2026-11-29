@@ -1,0 +1,171 @@
+% =====================================================================
+%  Chapter 5 — What the artefact does not record
+% =====================================================================
+
+\chapter{What the Artefact Does Not Record}
+\label{ch:artefact}
+
+\thispagestyle{opener}
+
+Before you can audit a leaderboard you have to know what it contains.
+This chapter takes the SWE-bench leaderboard apart and lists what is in
+it, and the list is shorter than anyone would like.
+
+\section{Four splits, and why only three of them can be audited}
+
+The public leaderboard carries submissions on four splits.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Split & submissions & instances & role \\
+\midrule
+Verified & 134 & 500 & the main analysis \\
+Lite & 84 & 299 & an independent replication \\
+Test & 24 & 2,294 & a counter-test \\
+Multimodal & 12 of 22 & 301 & descriptive \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Multimodal split is the one that cannot be audited, and the reason
+is instructive. Ten of its twenty-two submissions record their result
+as an integer count rather than a list of instance identifiers. There is
+no way to compute an effective size from a count. A submission that says
+"I resolved 180 of 301" tells you nothing about which instances it
+resolved, and so it cannot enter a paired test against another
+submission.
+
+This is the first sign of the metadata problem, and it is worth
+registering: the leaderboard does not merely fail to record some things,
+it records them in incompatible formats.
+
+Note also the relationship between the splits. Verified and Lite share
+only **93 instances**, which is **31\% of Lite**. Lite is not a subset of
+Verified. It is a substantially different set of tasks, drawn from the
+same repositories but not the same problems, and that turns out to be
+extremely useful, because it means the analysis in Chapter~\ref{ch:ladder}
+can be repeated on a set that shares almost nothing with the first.
+
+\section{The leaderboard as it was on 30 July 2026}
+
+Everything computed in this book is computed from one snapshot, and the
+date is part of the data. The leaderboard was retrieved on **30 July
+2026**, the analysis manifest frozen in the supplementary package of the
+anchor paper, and every figure derived from it.
+
+That matters more in this field than it might in another, because
+leaderboards move. Submissions span **2023 to 2025** and range from
+**2 to 396** resolved instances on Verified. A snapshot is a photograph of
+a moving thing, and the photograph is the only reason any of the
+arithmetic in this book is checkable.
+
+\section{What is actually in a row}
+
+A submission record contains, in substance: a name, a score, a date, and
+a metadata file carrying a model tag. Everything else has to be inferred.
+
+The inference problem is not small. Consider what has to be recovered
+before two rows can be compared at all:
+
+\begin{itemize}
+\item which model produced the patch;
+\item which agent loop, tool set, retrieval policy and control policy
+drove the model;
+\item which harness version graded it;
+\item which instances it resolved.
+\end{itemize}
+
+Only the last of these is reliably present, in machine-readable form,
+for every entry.
+
+\section{The model tag}
+
+The model tag is a free-text field written by whoever submitted. Here is
+what it looks like in practice, and the audit normalised it by hand.
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Tag as submitted & Normalised to & Problem \\
+\midrule
+\code{claude-sonnet-4} & \code{claude-4-sonnet} & the same model, two names \\
+\code{claude-4-sonnet-20250514} & \code{claude-4-sonnet} & a date suffix on one row and not another \\
+\code{https://huggingface.co/...} & unresolvable & a URL where an identifier belongs \\
+\code{claude-4-sonnet} & \code{claude-4-sonnet} & correct, which makes the others look correct \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The result of the normalisation is the number that matters:
+
+\begin{seamnote}{The provenance record, in one line}
+Of the **134** Verified submissions, **61 --- 46 per cent** --- carry a
+single usable model tag. Hand-normalising the rest yields **34
+scaffolds**, **30 models** and **55 occupied cells**, five of which hold
+more than one submission.
+\end{seamnote}
+
+Read that again. A leaderboard whose entire purpose is comparison does
+not record, in machine-readable form, what was compared. It records a
+string.
+
+\section{Why this is not a complaint about OpenAI's tagging}
+
+The metadata file was added by the SWE-bench team, and it is a
+considerable improvement on the alternative, which is nothing at all.
+Before it, a leaderboard row told you only a name. The tag is a partial
+record and it is there.
+
+The problem is that it is partial in a way that biases the analysis
+towards one question and not another. If you want to ask which model is
+best, the missing tags are a nuisance. If you want to ask what a
+submission's score actually measures --- which is the question of this
+book --- then the missing tags are the subject.
+
+And the hand-normalisation is not a small job. It took a careful reading
+of 134 submission names to produce 34 scaffolds and 30 models, and the
+five cells holding more than one submission are exactly the cells that
+make the replication analysis in Chapter~\ref{ch:moving} possible. The
+information needed to do that analysis is present in the artefact; it is
+simply not present in a form a machine can use.
+
+\section{What follows}
+
+The rest of the book is an attempt to answer a single question using
+what the artefact does contain.
+
+Chapter~\ref{ch:degenerate} introduces the central idea: an instance on
+which every system in a comparison set agrees, or on which they all
+fail, cannot tell them apart, yet contributes its full share to every
+score. Chapter~\ref{ch:ladder} measures how much of the benchmark
+survives as the comparison set narrows. Chapters~\ref{ch:nesting}
+through~\ref{ch:tiers} work through what that does to the ordering, and
+Part~III takes up the scaffold factor that the metadata cannot separate.
+
+\begin{commonmyths}
+\item[\textbf{``Missing metadata is a data-cleaning problem.''}] It is
+an instrument-design problem. A cleaning pass fixes one snapshot; a
+schema fixes every future snapshot.
+
+\item[\textbf{``The benchmark is the problem, not the leaderboard.''}]
+The benchmark and the leaderboard are different objects with different
+failures, and they are worth separating. The benchmark's problems are
+its tasks --- and Chapter~\ref{ch:fourways} is about those. The
+leaderboard's problems are its claims --- and Chapters~\ref{ch:degenerate}
+through~\ref{ch:tiers} are about those. Both are broken, in different
+ways, and both are fixable.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Four splits publish per-instance results; ten Multimodal
+submissions record counts only and cannot support a paired test at all.
+\item Verified and Lite share only 93 instances, so Lite is a genuine
+independent replication rather than a subset.
+\item Every number in this book comes from one snapshot, retrieved on
+30 July 2026, with the analysis manifest frozen.
+\item Only 61 of 134 Verified submissions carry a usable model tag;
+hand-normalising yields 34 scaffolds, 30 models and 55 occupied cells.
+\item A leaderboard for comparison that does not record what was compared
+in machine-readable form cannot be audited without reading it by hand.
+\end{keytakeaways}

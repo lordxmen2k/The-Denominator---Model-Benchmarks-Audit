@@ -1,5 +1,5 @@
 % =====================================================================
-%  The Quantum Ledger
+%  The Denominator
 %  Front matter: half-title, title page, copyright, dedication, epigraph,
 %  contents, figures, tables, preface, how to use.
 % =====================================================================
@@ -30,7 +30,7 @@
 \vspace{18pt}
 {\sffamily\large\color{txt}\bookAuthor\par}
 \vspace{6pt}
-{\sffamily\small\color{accent}On the arithmetic behind the 2026 logical-qubit records\par}
+{\sffamily\small\color{accent}On SWE-bench Verified, and what a leaderboard licenses you to conclude\par}
 \vspace{8pt}
 {\sffamily\color{txtdim}\bookImprint, publisher\par}
 \vspace{4pt}
@@ -50,8 +50,7 @@ Facts current as of \bookFactsDate.\par}
 \noindent\rule{\textwidth}{0.4pt}\par
 \vspace{14pt}
 \noindent{\color{txtdim}
-Copyright \textcopyright\ \bookCopyright\ \bookAuthor.
-All rights reserved.\par}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
 \bookImprint, publisher.\par}
@@ -60,19 +59,15 @@ All rights reserved.\par}
 Edition: \bookEdition.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Subject headings: Quantum error correction; Fault-tolerant quantum computing;
-Logical qubits; Surface codes; Colour codes; Quantum low-density parity-check
-codes; Bosonic codes; Threshold theorem; Code distance; Quantum computing ---
-industrial; Quantum processors; Quantum computing -- United States -- Agencies
-and bureaus.\par}
+Subject headings: Evaluation (Computer systems); Benchmarking; Large language
+models -- Evaluation; Software engineering -- Measurement; Statistical methods;
+Data contamination; Model selection; Coding agents; SWE-bench; Artificial
+intelligence -- Research.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Licence. This work is published under the Apache
-License, Version 2.0. The complete
-licence text is available at apache.org/licenses/LICENSE-2.0.
-The book may be copied,
-modified and redistributed, including for commercial
-purposes, provided that this
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0. The book may be copied,
+modified and redistributed, including for commercial purposes, provided that this
 notice and the attribution required by the licence are retained.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
@@ -82,34 +77,43 @@ DOI: \bookDOI.\par}
 ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Source code. The sources of this book, the build
-scripts, the research ledger and
+Source code. The sources of this book, the build scripts, the research ledger and
 the figures are published at \texttt{\bookRepository}.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Attribution. The quantum error correction examined in this book is standard
-quantum information theory --- the work of Shor and Steane, Calderbank and
-Shor, Aharonov, Kitaev and Preskill, Knill and Laflamme, Gottesman, Fowler
-and their successors --- together with the 2026 experimental results reported
-by Quantinuum, Google Quantum AI, the neutral-atom groups and others. This
-book reads that literature, does the arithmetic from the papers' own numbers,
-and reports what the arithmetic establishes and what it does not.\par}
+Attribution. The results examined in this book are the work of the researchers named
+in the Notes and References: Liu, Liu, Sun, Luo and Guo, whose audit of the
+SWE-bench leaderboard is the spine of the argument; Wang, Bianchi, Zhu and their
+colleagues, whose automated benchmark audit found critical issues in more than a
+quarter of the tasks they examined; Zhu, Jin, Pruksachatkun and their co-authors,
+whose survey of agentic benchmarks established the lucky-pass problem; Akhtar,
+Reuel, Soni and the EvalEval Coalition, whose saturation study measured the
+condition across sixty benchmarks; and the OpenAI team, whose own posts of
+13 August 2024, 23 February 2026 and 8 July 2026 document the curation of
+SWE-bench Verified, its retirement, and the audit of its successor. This book
+reads that work, recomputes its arithmetic, and reports what it establishes and
+what it does not.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Disclaimer. The author of this book is not a quantum computing engineer and
+Disclaimer. The author of this book is not an engineer who builds coding agents and
 does not claim to be one. Where an argument depends on a specialist judgement,
 that dependence is named. Nothing here should be read as a claim of new
-physics: the threshold theorem, the stabiliser formalism and the scaling laws
-are standard, the treatment is the contribution, and the 2026 results
-reported in Part~II are cited from the papers that carry them, dated where
-they appear.\par}
+statistics: the theorems and the tests are standard, the treatment is the
+contribution, and the 2026 results reported in Part~IV are cited from the papers
+and institutional posts that carry them, dated where they appear.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Facts current as of \bookFactsDate. Statements
-that are likely to change --- the
-logical-qubit records, the suppression factors, the roadmaps --- are
-date-stamped where they appear. Nothing in this book should be read as a
-statement about events after that date.\par}
+A note on the data. Every figure computed from the SWE-bench leaderboard in this
+book derives from one snapshot, retrieved on 30 July 2026, with the analysis
+manifest frozen in the supplementary package of the audit being used. Leaderboards
+move. A reader checking these numbers against a later snapshot should expect
+them to differ, and should read the date before reading the number.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Statements that are likely to change --- the
+leaderboard, the benchmarks, the software agents, the models --- are date-stamped
+where they appear. Nothing in this book should be read as a statement about
+events after that date.\par}
 \vspace{8pt}
 \noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
 \vspace{8pt}
@@ -120,7 +124,10 @@ statement about events after that date.\par}
 \thispagestyle{empty}
 \vspace*{1.6in}
 {\sffamily\large\color{txtdim}
-For the people who read the footnotes.\par}
+For the people who read the footnotes,\par}
+\vspace{6pt}
+{\sffamily\large\color{txtdim}
+and for the ones who pinned the version.\par}
 \clearpage
 
 % ---- Epigraph ------------------------------------------------------------
@@ -128,18 +135,16 @@ For the people who read the footnotes.\par}
 \thispagestyle{empty}
 \vspace*{1.35in}
 {\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
-``Quantum error correction involves a fundamental tradeoff: greater redundancy
-allows more errors to be corrected while simultaneously increasing the
-expected number of errors.''\par}
+``Small differences on coding-agent leaderboards are often read as an
+ordering of systems.''\par}
 \vspace{14pt}
 {\sffamily\small\color{txtdim}
---- \emph{Quantum error correction well below the color code threshold},
-arXiv:2610.24077 (16 October 2026)\par}
+--- Liu, Liu, Sun, Luo and Guo, \emph{Coding Agents Have Converged},
+arXiv:2609.17394 (15 September 2026)\par}
 \vspace{30pt}
 {\sffamily\small\color{txtdim}
-That sentence is the ledger. The redundancy is the numerator, the expected
-number of errors is the denominator, and the second one is the part nobody
-prints.\par}
+That reading is what this book is about. The arithmetic underneath it is
+public, and almost nobody has done it.\par}
 \clearpage
 
 % ---- Contents -----------------------------------------------------------
@@ -165,75 +170,72 @@ prints.\par}
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{Preface}
 
-In October 2026 two companies announced that they had built a quantum
-computer that corrects its own errors. Both announcements were true. One
-of them produced the number $99.9995\%$, and that number went around the
-world attached to a comparison that was wrong --- a comparison between a
-per-round logical memory error on a trapped-ion processor and a per-cycle
-logical error on a superconducting one, presented as though the hundredfold
-difference between them were a fact about the machines.
+In August 2024 a benchmark called SWE-bench Verified was released, and
+almost immediately it became the number that the coding-agent business
+argued with. Model cards quoted it. Release announcements led with it.
+Buyers compared on it. It was, for about eighteen months, the closest
+thing the field had to a shared measuring stick for autonomous software
+engineering.
 
-It was not a fact about the machines. It was a fact about the two
-numbers.
+In February 2026 the organisation that built it published a post with
+the title \emph{Why SWE-bench Verified no longer measures frontier coding
+capabilities}, recommended that other developers stop reporting its
+scores, and explained why. A separate group of researchers had already
+done the arithmetic that nobody else had bothered to do, and their
+answer was that the leaderboard's ordering of the leaders was carried by
+a set of instances smaller than the sample the original curation had
+annotated.
 
-This book is about what happens when you insist on the denominators. A
-logical qubit is a claim about a collection of physical qubits, and every
-claim about one comes with a bill attached: how many physical qubits it
-consumed, at what code distance, with which decoder, measured with which
-normalisation, over how many shots. The 2026 announcements carry the
-numerators. This book puts the two halves of the account on facing pages
-and does the arithmetic.
+This book is about that arithmetic, and about the several other
+arithmetic results that now sit beside it.
 
 \begin{quote}
-\textbf{What this book is.} It is a reading of two papers --- Quantinuum's
-colour-code result of 16 October 2026 and Google's surface-code result of
-9 December 2024, with its April 2026 correction --- taken together with
-the overhead arithmetic, the 2026 decoding literature and the roadmaps. It
-separates the seven or eight measures the field runs together, does the
-extrapolation from the papers' own numbers, states the caveats link by
-link, and then reports what would change its conclusions.
+\textbf{What this book is.} It is an audit of one evaluation artefact
+--- the SWE-bench leaderboard --- read in the original, with its
+per-instance verdicts recomputed, and of the measurements that explain
+why the artefact behaves as it does. It separates five different causes
+of leaderboard failure that are routinely conflated: instances that no
+longer discriminate, tasks that are broken, solutions that pass without
+solving, models that have seen the answer, and scaffolds that move
+between two submission dates.
 
-\textbf{What this book is not.} It is not a tutorial in quantum computing.
-It is not a claim that any company's announcement is false. It is not a
-prediction, and it does not give a date.
+\textbf{What this book is not.} It is not a ranking, and it contains no
+model ranking. It is not a how-to for building evaluations, though
+Chapter~\ref{ch:instead} has opinions about that. It is not a claim that
+the frontier models are equal, because non-rejection is not equivalence
+and the sources this book relies on say so more than once.
 \end{quote}
 
 Three things about the method are worth stating at the front, because
 they shape everything that follows.
 
-\textbf{First, every number is taken from a primary source that was read
-in the original.} The Quantinuum paper was read from the arXiv PDF, and
-several of the figures in the early drafts of this book changed when
-that happened --- including the qubit counts, the normalisation of the
-headline figure, and the fact that the paper's headline suppression
-factor is a weighted fit rather than a ratio of two measured points. The
-Google paper was read in the same way. The surface-code thresholds are
-from Fowler and colleagues (2014) and Dennis and colleagues (2002), and
-the roadmap figures are from IBM's own published physical-qubit counts.
-Where a figure came only from a company's own announcement, the book
-says so or does not use it.
+\textbf{First, the data is public and the arithmetic is reproducible.}
+Every submission on SWE-bench is graded by the same official harness on
+the same instances, and the per-instance verdicts are published. That is
+almost unique in this field. A frontier model's weights are not
+published, its training data is not published, and its evaluation
+harness usually is not. When a lab reports a score there is usually
+nothing behind the number for a reader to interrogate. Here there is,
+and the figures in this book can be checked.
 
-\textbf{Second, the arithmetic is stated so that it can be checked.} The
-central calculation of Chapter~15 --- distance 37 and 2,053 physical
-qubits per logical qubit on the colour-code route, distance 117 and
-27,377 on the surface-code route --- is four lines of arithmetic from
-numbers two papers print in their own tables. A reader who disagrees with
-the conclusion can recompute it in a few minutes, and Chapter~17
-enumerates every assumption the calculation makes.
+\textbf{Second, every number carries its denominator.} Not "59.4 per
+cent of problems are broken" but "59.4 per cent of the 138 problems one
+model failed to solve consistently, each reviewed by at least six
+engineers". The first number and the second are the same measurement and
+mean entirely different things, and the gap between them is where the
+field's public argument usually goes wrong.
 
-\textbf{Third, the uncertainty is reported rather than smoothed.} The
-paper's four decoders give four different fitted suppression factors,
-and the spread is more informative than the headline one. The
-extrapolation runs five to seventeen times past the measured range, and
-the book says so at every point where the extrapolation appears.
+\textbf{Third, the sources are primary and dated.} The spine is a single
+audit paper, retrieved and frozen on 30 July 2026. The provenance is
+the benchmark's own creator's three public posts. The supporting
+measurements are the papers that report them. Where a source was
+recorded but not read, this book says so and rests nothing on it.
 
-A reader who wants the physics and a reader who wants the arithmetic can
-take the book in different directions. Parts~I and~II are the measures
-and the records. Part~III is the arithmetic, and it is the part that
-changes how you read a headline. Part~IV is the industry and the
-vocabulary. Part~V is what is still open --- the decoder, the error
-model, the assumption nobody has tested at scale, and an honest answer
-to the question everybody asks.
+A reader who wants the argument in one line: the benchmark's score is a
+statement about a denominator, the denominator shrinks as the comparison
+set narrows, and nobody prints the denominator. The consequence is that
+the top of a leaderboard can be simultaneously uninformative and
+confidently presented, which is the worst combination available.
 
 % ---- How to Use This Book ------------------------------------------------
 \chapter*{How to Use This Book}
@@ -243,34 +245,35 @@ to the question everybody asks.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{If you want the concepts.}]
-Part~I. What a logical qubit is, the three-qubit code and the syndrome,
-stabilisers and the meaning of the distance, the threshold theorem with
-its three noise models, and the ten quantities the field runs together.
+\item[\textbf{If you want the argument.} Chapter~\ref{ch:degenerate}
+introduces the effective size of a comparison, Chapter~\ref{ch:ladder}
+measures it, and Chapter~\ref{ch:tests} shows what the tests say. That
+is the spine, and it is five chapters.
 
-\item[\textbf{If you want to know what was actually announced.}]
-Part~II. The two 2026 records read from their papers, the figure that was
-mislabelled for sixteen months, the modalities and the codes, and the
-readouts side by side in comparable units.
+\item[\textbf{If you want the artefact.} Part~I: what a SWE-bench task
+is, how the benchmark was curated in August 2024, what a score means,
+and what the leaderboard does not record.
 
-\item[\textbf{If you want the arithmetic.}]
-Part~III, and in particular Chapter~15. The cost laws, the
-distance-scaling law and what it assumes, the error budget of an
-algorithm, the extrapolation, the spread across the paper's four
-decoders, the caveats, and the roadmaps priced.
+\item[\textbf{If you want the other half of the leaderboard.} Part~III,
+on the scaffold: why a leaderboard entry is a model--scaffold pair, why
+the scaffold moves more than the models, and why no fixed correction
+recovers a model ranking.
 
-\item[\textbf{If you want to read a press release properly.}]
-Part~IV. The industry map, DARPA's own test and what its criteria
-actually are, the vocabulary problem, how to read a milestone clause by
-clause, where the numbers hide in the methods sections, and ten questions
-to ask.
+\item[\textbf{If you want the maintainer's own account.} Part~IV, on
+OpenAI's three posts: the curation, the retirement, the four ways a
+task breaks, the gold patch, and the successor that has the same
+problem.
 
-\item[\textbf{If you want to know what is still open.}]
-Part~V.
+\item[\textbf{If you want the wider problem.} Part~V, on saturation,
+contamination detection, perishable scores, and what to do instead.
 
-\item[\textbf{If you are in a hurry.}]
-Chapter~1 for the claim, Chapter~11 for the comparison in comparable
-units, Chapter~15 for the arithmetic, and Chapter~24 for the ten
-questions.
+\item[\textbf{If you have to make a decision.}] This book is not a
+decision guide, but
+Chapter~\ref{ch:tiers} gives the five-step protocol, every step of which
+is arithmetic over data a leaderboard already publishes, and
+Chapter~\ref{ch:open} lists what remains unresolved.
 
+\item[\textbf{If you are in a hurry.}] Chapter~\ref{ch:number} for the
+claim, Chapter~\ref{ch:ladder} for the ladder, Chapter~\ref{ch:tests}
+for the tests, and Chapter~\ref{ch:open} for the honest list.
 \end{description}

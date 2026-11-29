@@ -1,5 +1,5 @@
 % =====================================================================
-%  BACK MATTER — The Quantum Ledger
+%  BACK MATTER — The Denominator
 % =====================================================================
 
 \backmatter
@@ -10,52 +10,47 @@
 \markboth{What's Next}{What's Next}
 \thispagestyle{plain}
 
-The most likely near future for this subject is not a resolution. It is
-a spread --- and the spread is going to be measured in qubits rather
-than in ideas.
+The most likely near future for this subject is not a fix. It is a
+change of what gets published.
 
-There is a direction in which the denominator stops being the barrier.
-The high-rate qLDPC codes of Xu and colleagues encode more than one
-logical qubit per two physical qubits at a logical error rate below
-$10^{-12}$, and if a code of that kind is ever run on hardware at a
-physical error rate the platforms can reach, the arithmetic of
-Chapter~15 changes by a factor of twenty-five overnight. Nothing in
-physics has to be discovered for that to happen. A fabrication
-improvement has to happen.
+There is a direction in which the leaderboard stops displaying an
+ordering and starts displaying its resolution. Liu and their colleagues
+ask for comparison-set-specific resolution and model--scaffold
+provenance to be reported instead of small aggregate gaps read as
+established rank differences. That is a small change to a schema. The
+data is already published, in machine-readable form, for most of the
+field's leaderboards --- it is only SWE-bench's model tag that is not.
 
-There is a direction in which the bottleneck moves from the code to the
-decoder. The 2026 papers already show the pattern: the colour code's
-suppression factor depends on which decoder interprets the syndrome, and
-the spread from 12 to 7 across the paper's own four decoders is larger
-than the difference between the field's two records. A decoder that
-scales as $d^{3}$ and stays inside the round time is worth more than
-another distance.
+There is a direction in which the instances stop being a fixed set. A
+benchmark whose items are continuously replaced has no fixed denominator
+to shrink, because the comparison set is redrawn as the field moves, and
+the same design addresses the contamination problem, because a test set
+that is never reused cannot be trained on. The cost is that the
+comparison set becomes a moving target too, and the resolution of any
+particular pair of systems becomes a property of the week rather than a
+property of the benchmark.
 
-And there is a direction in which the floor becomes the whole story.
-Google's repetition-code measurements put a correlated-error floor at
-roughly one event per hour, and that floor is not removed by a larger
-distance. If the floor turns out to be intrinsic to a platform rather
-than a manufacturing defect, then the distance-scaling law describes the
-approach to a limit rather than a path through it, and the entire
-arithmetic of Part~III is a description of the asymptote instead of a
-plan.
+And there is a direction in which the maker of a benchmark stops being
+able to hide behind its users. OpenAI retired SWE-bench Verified in
+February 2026 and published the audit that justified it, including the
+finding that 59.4 per cent of the hard tail was materially defective and
+that every frontier model tested could reproduce the gold patch. That is
+a disclosure no vendor is obliged to make. It is also the only kind of
+disclosure that makes the field's instruments auditable by the people
+who use them.
 
 \begin{quote}
-\textbf{Three things worth watching.} A two-dimensional topological code
-operated at distance 11 or beyond, which would be the first test of the
-scaling law outside its fitted range. A logical \emph{gate} error within
-an order of magnitude of the logical \emph{memory} error, which would
-close the gap that currently separates the two halves of the 2026
-record. And a published encoding rate above one half measured on
-hardware, which would change the price of a logical qubit faster than
-anything else in the field.
+\textbf{Three things worth watching.} A coding-agent leaderboard that
+publishes its effective comparison size alongside its scores. A
+contamination rate published with every base model release, rather than
+inferred after the fact. And a benchmark that is retired by its own
+creator before it is retired by its critics.
 \end{quote}
 
-What would not move the situation is another record of the same kind ---
-a better logical error rate at a distance of seven, with the same
-denominator. That would be a good result. It would also be a result
-about the numerator, and the numerator is not where the remaining
-difficulty is.
+What would not move the situation is another record on the same
+benchmark. A higher score on a leaderboard whose ordering is carried by
+164 instances is not evidence of much, and the field's argument in 2026
+was not about the models at all.
 
 % ---- Glossary --------------------------------------------------------------
 \chapter*{Glossary}
@@ -71,173 +66,149 @@ Terms are defined as the book uses them and not in general.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,font=\sffamily\bfseries\small,
   itemsep=5pt]
 
-\item[Ancilla qubit] A qubit used only to measure a stabiliser and then
-be reset. Ancillas are part of the physical cost of a logical qubit:
-the surface code at distance seven uses 49 data qubits and 48 measure
-qubits, and the colour code with SWAP-superdense syndrome extraction uses
-as many ancillas as data qubits.
+\item[Benchmark] A fixed set of tasks, with a defined way of scoring
+passes, used to compare systems. The score is always a fraction; the
+denominator is always the number of items.
 
-\item[Autonomous error correction] Error correction without a
-measure-decode-correct cycle. A designed physical process dumps the
-error's information into a mode that is then dissipated, so that no
-measurement, no decoder and no feedback are required. It carries no
-ancilla overhead in the usual sense, and whether it has a different
-overhead is an open question.
+\item[Benchmark saturation] The loss of reliable discriminative power
+among top-performing systems on a benchmark, so that the benchmark can
+no longer separate them.
 
-\item[Bell state] The two-qubit state
-$\lvert\Psi\rangle = (\lvert 00\rangle + \lvert 11\rangle)/\sqrt{2}$, in
-which the two qubits agree, so that a single-qubit error is detectable by
-comparison.
+\item[Coding agent] A system that is given a task, interacts with a
+repository and a set of tools over multiple steps, and produces a patch.
+Every coding-agent score is a score of a model--scaffold pair.
 
-\item[Bosonic code] A code that encodes into a single oscillator mode
-using a lattice or a superposition of coherent states --- GKP, cat, or
-binomial. Its overhead is a squeezing parameter and a number of levels
-rather than a count of physical qubits, which makes it awkward to
-compare with the rest and potentially cheaper.
+\item[Contamination] The presence of a benchmark's own test items in a
+model's training data, so that a score reflects recall rather than
+capability.
 
-\item[Break-even] The condition under which a logical qubit outlives its
-own constituent physical qubits. Equivalently, the logical error rate per
-round falls below the physical error rate per lifetime. It is a statement
-about memory, not about computation.
+\item[Degenerate instance] An instance on which every member of a
+comparison set resolves it, or on which none does. It cannot
+distinguish the systems in the set, yet it contributes its full share to
+every score.
 
-\item[Cat code] A bosonic code that superposes two coherent states of
-opposite phase. Named for Schrödinger's cat and for the cat state of the
-harmonic oscillator.
+\item[Discordance] The number of instances on which two systems disagree
+--- one resolves it and the other does not. The paired test compares
+discordant counts, not totals.
 
-\item[Colour code] A self-dual CSS topological code whose stabilisers
-are checks on triangular faces of a honeycomb lattice. Its parameters
-are $\left[(3d^{2}+1)/4,\;1,\;d\right]$ and, with SWAP-superdense
-syndrome extraction, its physical cost is exactly $(3d^{2}-1)/2$ per
-logical qubit.
+\item[Effective size] The number of non-degenerate instances in a
+comparison, $n_{\mathrm{eff}}(S) = |\{i : 0 < \mathrm{resolved}_S(i) <
+|S|\}|$. A property of the pair (benchmark, comparison set).
 
-\item[Correlated error] A failure that damages more than one qubit at
-once, or that damages qubits in a pattern related to the code's
-geometry. Correlated errors are not covered by the distance-scaling law
-and they set the floor on achievable logical error rates.
+\item[FAIL\_TO\_PASS test] A unit test that fails on the unmodified
+codebase and passes once the fix is applied. It checks that the issue
+was resolved.
 
-\item[Crosstalk] The unintended coupling of a gate on one qubit to its
-neighbours. A geometry-dependent, systematic correlation that grows with
-the density of a device.
+\item[Gold patch] The human-written fix that serves as the ground truth
+for a SWE-bench instance. Published, on the public internet, in a
+repository that model providers scrape.
 
-\item[Cycle time] The wall-clock duration of one full round of error
-correction. On Google's Willow processor it is 1.1 microseconds; a
-decoder that takes longer than this cannot keep up.
+\item[Harness] The official grading code that applies a model's patch to
+a fresh copy of the repository and runs the tests. Because one harness
+grades every submission, the per-instance verdicts are comparable.
 
-\item[Decoder] The classical algorithm that takes a syndrome and returns
-the most likely error configuration. It must finish within the round
-time, and its cost grows as $d^{3}$ against the code's $d^{2}$.
+\item[Holm--Bonferroni correction] A step-down procedure that controls
+the family-wise error rate across a declared family of tests. Its
+existence in a leaderboard's statistics is the difference between a
+result and an anecdote.
 
-\item[Detection event] A record that a particular detector --- a
-combination of stabiliser outcomes across time --- fired. The number of
-detection events in the space-time decoding graph grows as the cube of
-the distance.
+\item[Item response theory] A psychometric framework for modelling how
+a test measures ability, and for estimating a latent score from a
+pattern of item responses. Applied to LLM benchmarking, it is the
+method behind the KR-20 statistic.
 
-\item[Distance] The minimum weight of an error that the code's
-stabilisers cannot detect; equivalently, the number of qubits that must
-fail simultaneously for the encoding to fail silently. A distance-$d$
-code corrects $\lfloor(d-1)/2\rfloor$ errors.
+\item[KR-20] A reliability coefficient computed over the system by
+instance matrix, measuring how consistent the pattern of solved
+instances is across the systems in a set. Conventional descriptive
+thresholds are roughly 0.90 for individual-level decisions and 0.70 for
+group-level research.
 
-\item[Encoding rate] The number of logical qubits per physical qubit,
-$k/n$. Two per cent for a planar surface code at distance seven, above
-one half for the 2026 high-rate qLDPC codes.
+\item[Lucky pass] A case in which an agent satisfies a benchmark's
+tests without producing a correct solution. Measured at 5.2 per cent of
+SWE-bench Verified tasks.
 
-\item[Error budget] The per-operation error an application can tolerate,
-usually written as $N\epsilon \lesssim \delta$, where $N$ is the
-operation count and $\delta$ the tolerated probability of total failure.
+\item[McNemar test] An exact test for paired proportions, comparing the
+discordant counts of two systems on a common set of instances.
 
-\item[Fault tolerance] A property of a scheme rather than of a device: the
-property that the logical error rate falls as the code is scaled, so that
-the computation can be made arbitrarily reliable.
+\item[Model--scaffold pair] The unit a leaderboard actually measures: a
+model together with the agent loop, tool set, retrieval policy and
+control policy that drive it.
 
-\item[GKP code] Gottesman-Kitaev-Preskill bosonic code: a lattice of
-displaced oscillator states. Its grid spacing is set by the squeezing of
-the oscillator, and a surface-GKP construction needs about 11.2 dB of
-squeezing for fault tolerance.
+\item[Nesting coefficient] For a pair of systems with solution sets $A$
+and $B$ and $|A| \ge |B|$, the fraction $|A \cap B| / |A|$ of the better
+system's solved instances that the worse system also solved.
 
-\item[Gross code] IBM's low-overhead code, used in the Starling and Blue
-Jay roadmap milestones. Its rate is higher than the surface code's, which
-is what allows fifty physical qubits per logical qubit at a distance of
-about five.
+\item[Non-rejection] The failure of a statistical test to find a
+difference. It does not establish equivalence, and non-significance is
+not transitive.
 
-\item[Leakage] A qubit leaving its computational subspace and staying
-there. A major error source in superconducting devices, and the one that
-hardware-level optical repumping addresses on trapped-ion platforms.
+\item[Pass@k] The probability that at least one of $k$ sampled attempts
+succeeds. Reported alongside the headline rate because a model that
+succeeds occasionally and one that succeeds reliably have the same
+single-attempt score and very different practical value.
 
-\item[Logical error rate] The probability that a logical qubit is
-corrupted in a specified interval --- one round of syndrome extraction,
-one cycle of error correction, or one logical gate. The interval must be
-stated, and the book never leaves it implicit.
+\item[PASS\_TO\_PASS test] A unit test that passes both before and after
+the fix, used to check that the patch did not break unrelated
+functionality.
 
-\item[Logical gate] An operation applied to a logical qubit. Its error
-rate is typically an order of magnitude worse than the logical memory
-rate at the same distance, because a gate costs several syndrome rounds.
+\item[Power] The probability of detecting a difference of a given size
+if that difference is present. At a 75 per cent baseline, detecting the
+one-instance gap that separates adjacent entries on SWE-bench Verified
+requires roughly 734,000 instances per system.
 
-\item[Magic state] A non-Clifford resource state, prepared by
-distillation, that supplies the missing gate set. Its overhead is a
-significant and usually uncounted part of the cost of fault tolerance.
+\item[Reliability coefficient] A measure of how consistently an
+instrument produces the same pattern across units. See KR-20.
 
-\item[Non-destructive measurement] A measurement of a product of qubits
-that leaves the encoded state unchanged, because the state is an
-eigenstate of the measured operator. The property that makes error
-correction possible.
+\item[Scaffold] The agent loop, tool set, retrieval policy and control
+policy that drives a model. On SWE-bench the within-model scaffold range
+reaches 29.8 percentage points, against a total spread of the top
+thirty of 8.8.
 
-\item[Pauli error] An error drawn from the set
-$\{I, X, Y, Z\}$ of single-qubit errors, of which only $X$ and $Z$ are
-physically distinct --- the third is their product.
+\item[Score-implied baseline] The nesting coefficient that the two
+systems' scores alone would predict if they solved instances
+independently from the same pool. Measured against it, the observed
+nesting shows how much of the overlap the scores account for.
 
-\item[Physical error rate] The probability that a physical operation
-fails. It must be quoted with its unit --- per gate, per cycle, per
-qubit, per measurement --- because a single number $p$ does not
-determine a threshold.
+\item[Strength of agreement] The proportion of instances on which two
+systems agree, whether both resolve or neither. A high value is what
+makes the two systems hard to separate.
 
-\item[qLDPC code] A quantum low-density parity-check code: one defined
-by an algebraic parity-check matrix rather than by a geometric lattice.
-Such codes can have rates above one half at large distance, at the cost
-of requiring long-range connectivity.
+\item[SWE-bench] The original benchmark, released in 2023, drawing
+samples from resolved GitHub issues in twelve open-source Python
+repositories.
 
-\item[Quantum Benchmarking Initiative] DARPA's programme, launched in
-mid-2024, to determine whether any quantum computing approach can
-achieve utility-scale operation by 2033. Its final stage tests whether a
-proposed system can be constructed as designed and operated as intended.
+\item[SWE-bench Lite] A reduced and easier subset of SWE-bench, with 299
+instances. Shares only 93 instances with Verified.
 
-\item[Repetition code] The simplest error-correcting code: $n$ qubits
-encoding one, protecting against bit flips only. It is one-dimensional,
-its cost is linear in the distance, and it does not test the geometry
-that a surface code depends on.
+\item[SWE-bench Pro] The successor, with a 731-task public split. About
+30 per cent of its tasks were found to be broken in July 2026.
 
-\item[Shor code] The nine-qubit code that protects one logical qubit
-against an arbitrary single-qubit error, using the two families of
-stabiliser checks that the bit-flip code alone does not provide.
+\item[SWE-bench Verified] The 500-instance curated subset released in
+August 2024, built by filtering out 68.3 per cent of 1,699 annotated
+samples. Retired by its own creator in February 2026.
 
-\item[Stabiliser] A commuting operator whose $+1$ eigenspace is the code
-space. The code is specified by a set of stabilisers, and the syndrome is
-the list of their measurement outcomes.
+\item[Task set] The set of items a benchmark is built from. Its size,
+its quality and its distribution of difficulty are separate properties,
+and a benchmark can be excellent on all three and still be unusable for
+the comparison it is being used for.
 
-\item[Surface code] The topological code whose stabilisers are checks on
-the faces and edges of a two-dimensional lattice. Its physical cost is
-$2d^{2}-1$ per logical qubit, and it needs only nearest-neighbour
-two-qubit gates.
+\item[Tier] A group of leaderboard entries within which the entries
+cannot be separated from each other by the paired test. Descriptive; it
+does not establish equivalence.
 
-\item[Suppression factor] The factor $\Lambda$ by which the logical error
-rate falls for every two steps in code distance. It is the slope of the
-extrapolation, and the most useful number in the field.
+\item[Trust inflation] The phenomenon in which aggregating signals of
+differing reliability by averaging produces a confidence that exceeds
+the reliability of the weakest signal in the aggregate.
 
-\item[Threshold] The physical error rate below which increasing the code
-distance reduces the logical error rate. It is a property of a code, a
-noise model and a decoder together, and the three standard noise models
-give 10.30\%, 2.90\% and about 0.5--1.14\%.
+\item[Validity window] The period during which a benchmark result
+remains meaningful. Contamination and distribution shift both shorten
+it; six to twelve months is the estimate the literature gives for static
+test sets.
 
-\item[Transversal gate] A logical gate applied by applying the
-corresponding physical gate to every code block. It is cheap, because it
-is one operation per physical qubit, and dangerous, because an error in
-it propagates across the whole block uncorrected.
-
-\item[Weight] The number of qubits on which an operator acts
-non-trivially. The weight of an undetectable error is the code distance.
-
-\item[ZXXZ surface code] The planar variant of the surface code used in
-Google's 2024 experiment, with 49 data qubits at distance seven.
-
+\item[Weakest-link aggregation] Ranking systems by their worst score
+rather than their average, on the grounds that an average can hide a
+failing dimension. On HELM, the weakest-link ranking of 22 frontier
+models shares no model in its top five with the mean ranking.
 \end{description}
 \clearpage
 
@@ -250,334 +221,182 @@ Google's 2024 experiment, with 49 data qubits at distance seven.
 \noindent\small
 Every factual claim in this book is traced to one of the sources below.
 The sourcing convention is stated here so that a reader can tell what
-kind of support a claim has.
-
-\textbf{[primary, read]} The full text was read, in the original, and the
-figure is quoted from it.
-
-\textbf{[primary, record]} The journal or preprint record was confirmed
-but the full text was not read. Nothing rests on these alone.
-
-\textbf{[secondary]} A vendor page, a company announcement or a
-newsletter. These are used only as evidence of \emph{what was claimed},
-never as support for a technical claim, and each is marked at the point
-of use.
-
-\textbf{[excluded]} Sources that exist and would have been useful but
-were not available in a form this house accepts, and which therefore
-play no part in the argument. These are listed so that the omissions are
-visible.
+kind of support a claim has. **[read]** means the full text was read, in
+the original. **[record]** means the bibliographic record was confirmed
+but the full text was not read, and no claim rests on it. **[primary
+document]** means an institutional document read at the publisher's own
+page. A vendor page, a news item or an explainer is never used as
+support for a technical claim.
 
 \vspace{10pt}
-\noindent\textbf{Foundations.}\par
+\noindent\textbf{A. The anchor.}\par
 \vspace{2pt}
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
 
-\item[Aharonov, D., Kitaev, A. Y., and Preskill, J. (1997)] ``Fault-tolerant
-quantum computation with constant overhead'', Proceedings of the 39th
-Annual ACM Symposium on Theory of Computing, 176--186. \textbf{[primary,
-read]} --- the constructive threshold theorem.
-
-\item[Ashikhmin, A. V., and Shor, P. W. (1997)] ``Error correction for
-quantum memory'', \emph{Physical Review A} \textbf{55}, 2569--2573.
-\textbf{[primary, read]} --- the three-qubit code.
-
-\item[Calderbank, A. R., and Shor, P. W. (1998)] ``Good quantum
-error-correcting codes exist'', \emph{Physical Review A} \textbf{58},
-905--908. \textbf{[primary, read]} --- the stabiliser formalism.
-
-\item[Dennis, E., Kitaev, A., Landahl, A., and Preskill, J. (2002)]
-``Probabilistic fault-tolerance threshold for noisy stabilizer codes'',
-\emph{Journal of Mathematical Physics} \textbf{43}, 4452--4458.
-\textbf{[primary, read]} --- the rigorous thresholds: 1.14\% for
-independent qubit and measurement errors, and $1.7\times10^{-4}$ per
-qubit and time step for the toric code under worst-case Pauli faults.
-
-\item[Fowler, A. G., Mariantoni, M., Martinis, J. M., and Cleland, C. (2014)] ``Fault-tolerant thresholds for quantum error correction with the
-surface code'', \emph{Quantum Information and Computation} \textbf{14},
-529--540; arXiv:1311.5003. \textbf{[primary, read]} --- the numerical
-thresholds: code capacity $0.1030 \pm 0.0001$, phenomenological
-$0.0290 \pm 0.0001$, circuit level $0.00502 \pm 0.00001$ for the
-depth-eight circuit, and a range of 0.502(1)\% to 1.140(1)\% across the
-assumptions surveyed.
-
-\item[Gottesman, D. (2014)] \emph{Fault-tolerant quantum computation with
-constant overhead}, PhD thesis, California Institute of Technology.
-\textbf{[primary, record]} --- the threshold theorem's constructive
-form.
-
-\item[Knill, E., and Laflamme, R. (1997)] ``Theory of quantum error
-correction'', \emph{Physical Review A} \textbf{55}, 900--917.
-\textbf{[primary, read]}.
-
-\item[Shor, P. W. (1995)] ``Fault-tolerant quantum computation'',
-Proceedings of the 36th Annual Symposium on Foundations of Computer
-Science, 116--152. \textbf{[primary, record]}.
-
-\item[Steane, A. M. (1996)] ``Simple codes to protect against quantum bit
-errors'', \emph{Physical Review A} \textbf{54}, 4292--4298.
-\textbf{[primary, read]}.
+\item[Liu, F., Liu, Y., Sun, R., Luo, L., and Guo, S. (2026)] \emph{Coding
+Agents Have Converged: Why the SWE-bench Leaderboard Can No Longer Order Its
+Top Entries, and What to Measure Instead}. arXiv:2609.17394 [cs.SE],
+15 September 2026. Imperial College London, the Hong Kong Polytechnic
+University, Korea University and Jinan University. Leaderboard retrieved
+30 July 2026; analysis manifest frozen in the supplementary package.
+\textbf{[read]} --- the source of the effective-size definition, the
+ladder, the nesting coefficients, the KR-20 series, the McNemar results,
+the scaffold ranges, the interaction tests, the tiers and the five-step
+protocol.
 \end{description}
 
 \vspace{8pt}
-\noindent\textbf{The 2026 records.}\par
+\noindent\textbf{B. The benchmark's own documents.}\par
 \vspace{2pt}
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
 
-\item[Lavasani, A., Reed, A. P., Dreiling, J. M., Park, A. J., Mills, M., Puviani, M., Matos, G., Allman, M. S., Berthusen, N., Brown, N. C., Colussi, V. E. C., Estey, B., Foltz, C., Gresh, D., Haghshenas, R., Isanaka, A., Kotibhaskar, N., Ransford, A., Ryan-Anderson, C., Neyenhuis, B., Hayes, D., Metodi, T. S., and Potter, A. R. (2026)] ``Quantum error
-correction well below the color code threshold'', arXiv:2610.24077
-[quant-ph], submitted 16 October 2026. \textbf{[primary, read]} --- the
-full PDF. Table~I transcribed; the normalisation $\mathrm{LER} =
-(n_F/n)/20.5$ with $r=20$ and the half-round for state preparation; the
-fitted $\Lambda = 12^{+3}_{-2}$ from
-$\log(\mathrm{LER}(d)) = -(\log\Lambda/2)\,d + c$; the qubit counts 13,
-37 and 73; the code parameters $\left[(3d^{2}+1)/4,\;1,\;d\right]$; the
-logical Clifford error $7^{+3}_{-3}\times10^{-5}$ at $d=5$ with
-$\Lambda_{\mathrm{Log}} = 9^{+8}_{-3}$; the decoder latencies of 0.22,
-0.25 and 0.35 ms.
+\item[OpenAI (13 August 2024)] \emph{Introducing SWE-bench Verified}.
+Updated 24 February 2025. \textbf{[primary document]} --- the curation:
+93 software developers, 1,699 annotated samples, three labels per sample
+with highest-severity ensembling, 38.3\% underspecified, 61.1\% with
+unfair tests, 68.3\% filtered out, 500 samples kept, the difficulty
+subsets and GPT-4o at 33.2\%.
 
-\item[Google Quantum AI and Collaborators (2024)] ``Quantum error
-correction below the surface code threshold'', arXiv:2408.13687
-[quant-ph]; \emph{Nature} \textbf{638}(8052), 920--926, 9 December 2024;
-DOI \code{10.1038/s41586-024-08449-y}. \textbf{[primary, read]} --- the
-full PDF. The distance-7 memory as ``49 data qubits, 48 measure qubits,
-and 4 additional leakage removal qubits''; $\Lambda = 2.14 \pm 0.02$ by
-linear regression of $\ln(\varepsilon_d)$ against $d$;
-$\varepsilon_7 = 0.143\% \pm 0.003\%$ per cycle; break-even
-$2.4 \pm 0.3$; median physical lifetime $85 \pm 7\,\mu$s and best
-$119 \pm 13\,\mu$s; cycle time $1.1\,\mu$s; decoder latency 63 $\mu$s at
-$d=5$; detection probabilities 7.7\%, 8.5\% and 8.7\% at $d=3,5,7$;
-the cost law ``$2d^{2}-1$ physical qubits per logical qubit''; correlated
-error events about once an hour, or $3\times10^{9}$ cycles.
+\item[OpenAI (23 February 2026)] \emph{Why SWE-bench Verified no longer
+measures frontier coding capabilities}. \textbf{[primary document]} ---
+the retirement: the slowdown from 74.9\% to 80.9\%, the audit of 138
+problems over 64 runs with six or more engineers each, 59.4\% materially
+defective, 35.5\% with strict tests, the gold-patch finding, and the
+recommendation that other developers stop reporting the score.
 
-\item[Author Correction (2026)] \emph{Nature} \textbf{653}(8114), E5,
-28 April 2026; DOI \code{10.1038/s41586-026-10559-8}. \textbf{[primary,
-read]} --- the Figure~3a mislabelling: a repetition-code panel captioned
-``Surface code distance, $d$'', with a key reading ``$d = 3$ (ref. 17)''
-and ``$d = 5$'' where the panel contained an earlier publication and
-this work.
+\item[OpenAI (8 July 2026)] \emph{Separating signal from noise in coding
+evaluations}. \textbf{[primary document]} --- the audit of SWE-bench
+Pro: 286 flagged, 200 (27.4\%) by pipeline, 249 (34.1\%) by human
+reviewers, the four issue categories, 74\% agreement, the estimate of
+about 30\% broken tasks, and the move from 23.3\% to 80.3\% in eight
+months on the 731-task public split.
 
-\item[Xu, Q., Bonilla Ataides, J. P., Pattison, C. A., Raveendran, N., Bluvstein, D., Wurtz, J., Vasic, B., and Lukin, M. D. (2026)] ``Towards
-ultra-high-rate quantum error correction with reconfigurable atom
-arrays'', arXiv:2604.16209, April 2026. \textbf{[primary, read]} --- the
-$\bigl[\!\bigl[2304,1156,<14\bigr]\!\bigr]$ and
-$\bigl[\!\bigl[1152,580,<12\bigr]\!\bigr]$ codes, rates above one half,
-$1.3\times10^{-13}$ and $2.9\times10^{-11}$ per logical operation per
-round at $p = 0.1\%$ circuit-level noise.
-
-\item[Li, Y., Mei, Q., Jie, Q.-X., et al. (2026)] ``Beating the break-even
-point with autonomous quantum error correction'', \emph{Nature Physics};
-DOI \code{10.1038/s41567-026-03486-y}; arXiv:2504.16746.
-\textbf{[primary, read]} --- autonomous correction in four Zeeman
-sublevels of one trapped ion, 42.7 ms against 29.4 ms for the best
-physical qubit.
-
-\item[Ni, Z., Hu, L., Cai, Y., et al. (2026)] ``Extending qubit lifetime
-beyond break-even and enhancing quantum sensing by autonomous quantum
-error correction'', \emph{Nature Physics}, published 16 November 2026;
-DOI \code{10.1038/s41567-026-03493-z}. \textbf{[primary, read]} --- the
-photonic logical qubit in a superconducting cavity, $\sim 2.0$ ms and 18\%
-longer than the best physical qubit; the $\sqrt{17}$ bosonic code at
-$\sim 1.75$ ms, about 2\% beyond break-even.
-
-\item[DeBry, K., et al. (2026)] ``Error correction of a logical qubit
-encoded in a single atomic ion'', \emph{Nature Physics} \textbf{22},
-1446--1452; DOI \code{10.1038/s41567-026-03315-2}. \textbf{[primary,
-record]}.
-
-\item[Bluvstein, D., et al. (2024)] ``Logical quantum processor based on
-reconfigurable atom arrays'', \emph{Nature} \textbf{626}, 58--65; DOI
-\code{10.1038/s41586-023-06927-3}. \textbf{[primary, read]} --- 280
-qubits, $\bigl[\!\bigl[8,3,2\bigr]\!\bigr]$ blocks, 48 logical qubits,
-228 logical two-qubit gates, 48 logical CCZ gates, XEB $\sim 0.1$, 128
-physical qubits for the 48-logical circuit.
-
-\item[Bluvstein, D., et al. (2025)] ``A fault-tolerant neutral-atom
-architecture for universal quantum computation'', \emph{Nature},
-10 November 2025; DOI \code{10.1038/s41586-025-09848-5}.
-\textbf{[primary, read]} --- up to 448 atoms, mid-circuit qubit re-use
-raising cycle rates by two orders of magnitude,
-$\bigl[\!\bigl[7,1,3\bigr]\!\bigr]$ and
-$\bigl[\!\bigl[16,6,4\bigr]\!\bigr]$ codes.
-
-\item[Zhou, H., Zhao, C., Cain, M., et al. (2025)] ``Low-overhead
-transversal fault tolerance for universal quantum computation'',
-\emph{Nature} \textbf{646}, 303--308; DOI
-\code{10.1038/s41586-025-09543-5}. \textbf{[primary, read]} --- logical
-operations fault-tolerantly with a constant number of extraction rounds.
+\item[Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O.,
+and Narasimhan, K. (2024)] \emph{SWE-bench: Can Language Models Resolve
+Real-World GitHub Issues?}. arXiv:2310.06770. \textbf{[record]} --- the
+original benchmark: twelve open-source Python repositories, and the two
+test families.
 \end{description}
 
 \vspace{8pt}
-\noindent\textbf{The overhead arithmetic, the decoding literature and the
-roadmaps.}\par
+\noindent\textbf{C. The supporting measurements.}\par
 \vspace{2pt}
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
 
-\item[``Decoding quantum noise to achieve fault-tolerant computing'' (2026)] \emph{Communications Physics}; DOI
-\code{10.1007/s44464-026-00057-1}. \textbf{[primary, read]} --- physical
-two-qubit gate errors near $10^{-3}$, utility demanding logical error
-rates below $10^{-12}$, roughly 1,000 physical qubits per logical qubit
-for the surface code, decoders reducing overhead by up to 40\%, and
-$10^{5}$--$10^{6}$ physical qubits needed at utility scale.
+\item[Wang, J., Bianchi, F., Zhu, S., Nie, F., Kwon, Y., Dhingra, B., and
+Zou, J. (2026)] \emph{Automated Benchmark Auditing for AI Agents and
+Large Language Models}. arXiv:2605.26079v2 [cs.CL], 26 May 2026. Duke
+University, Together AI and Stanford University. \textbf{[read]} --- 168
+benchmarks in nine domains, critical issues in over 25.7\% of tasks,
+filtering shifts rankings and raises mean Verified by 9.9\% and
+Terminal-Bench 2 by 9.6\%.
 
-\item[``Real-time quantum error correction system stack: architecture, algorithms, and engineering practice'' (2026)] arXiv:2605.30765, 29 May
-2026. \textbf{[primary, read]} --- the encoding-rate arithmetic: a
-distance-7 code uses 49 physical data qubits for one logical qubit, about
-2\%; Google's $d=7$ result on the 105-qubit Willow processor; the
-$2.4\times$ break-even.
+\item[Zhu, Y., Jin, T., Pruksachatkun, Y., Zhang, A., Liu, S., Cui, S.,
+Kapoor, S., Longpre, S., Meng, K., Weiss, R., Barez, F., Gupta, R.,
+Dhamala, J., Merizian, M., Giulianelli, M., Coppock, H., Ududec, C.,
+Sekhon, J., Steinhardt, J., Kellermann, A., Schwettmann, S., Zaharia, M.,
+Stoica, I., Liang, P., and Kang, D. (2025)] \emph{Establishing Best
+Practices for Building Rigorous Agentic Benchmarks}.
+arXiv:2507.02825v5 [cs.AI], 7 August 2025. \textbf{[read]} --- the
+lucky-pass measurements, 24\% of the top 50 leaderboard positions
+reported as incorrect, the benchmark-level over- and under-estimation
+figures, and the finding that 80\% of benchmarks do not acknowledge
+weaknesses in their own design.
 
-\item[``Latency-constrained hardware-aware quantum error correction co-design with adaptive confidence-gated neural decoding for the rotated surface code'' (2026)] arXiv:2607.05814, 8 July 2026. \textbf{[primary,
-read]} --- the decoding-graph resource table: $d=3$ gives 9 data qubits,
-24 detectors and 80 circuit operations; $d=11$ gives 121 data qubits,
-1,320 detectors and 528 operations; and the measured non-monotonicity of
-accuracy in $d$ at $p = 5\times10^{-3}$.
+\item[SII-GAIR (2026)] \emph{Benchleaking Is Accelerating}. arXiv:2611.21315
+[cs.AI], 16 November 2026. \textbf{[read]} --- the term
+\emph{benchleaking}, the base-model leakage measurements, the Anti-Hack
+score and its cost, and the post-training escalation.
 
-\item[``Logical-error suppression in the Willow surface-code memory: a Lambda budget extrapolated to algorithmic error targets'' (2026)]
-arXiv:2611.21578, 17 November 2026. \textbf{[primary, record]} --- a
-same-year attempt at the question this book asks.
+\item[Akhtar, M., Reuel, A., Soni, P., Ahuja, S., Ammanamanchi, P. S.,
+Rawal, R., Zouhar, V., Yadav, S., Whitehouse, C., Ki, D., Mickel, J.,
+Choshen, L., Šuppa, M., Batzner, J., Chim, J., Sania, J., Long, Y.,
+Rahmani, H. A., Knight, C., Nan, Y., Ghosh, A., Solaiman, I., and twenty
+others (2026)] \emph{When AI Benchmarks Plateau: A Systematic Study of
+Benchmark Saturation}. arXiv:2602.16763v4 [cs.AI], 6 August 2026. The
+Evaluating Evaluations (EvalEval) Coalition. \textbf{[read]} --- the
+definition of saturation, the saturation index, sixty benchmarks and
+fourteen properties, and the finding that nearly half are saturated.
 
-\item[IBM Quantum Roadmap] \code{ibm.com/roadmaps/quantum/}, and the
-January 2026 update \code{ibm.com/downloads/documents/us-en/1443d5cda24021e4}.
-\textbf{[primary, read]} --- Starling in 2029 with 200 logical qubits and
-100 million gates; Blue Jay in 2033 with 2,000 logical qubits and one
-billion gates.
+\item[Zarzecki, W., Dubiński, J., and Cygert, S. (2026)] \emph{The
+Reliability Gap in Benchmark Auditing: Distribution Shift and Scale as
+Failure Modes of Contamination Detection}. arXiv:2606.03305v2 [cs.AI],
+1 July 2026. NASK, Warsaw University of Technology and Gdańsk University
+of Technology. \textbf{[read]} --- 201 of 335 detection challenges
+solved against frontier industry models, and the conclusion that
+statistical detection cannot replace transparent data provenance.
 
-\item[``IBM quantum computers: evolution, performance, and future directions'' (2024)] arXiv:2410.00916. \textbf{[primary, read]} --- the
-same roadmap as an academic source.
+\item[Gilda, S., and Gilda, S. (2026)] \emph{Evaluation Scores Are
+Perishable Knowledge Claims}. arXiv:2607.26191 [cs.AI], 28 July 2026.
+Meta and DeepThought Solutions. \textbf{[read]} --- trust inflation, the
+three properties of an evaluation score, the six-to-twelve-month shelf
+life, prompt sensitivity, and the disjoint HELM rankings.
 
-\item[``Assessing the requirements for industry relevant quantum computation'' (2024)] arXiv:2408.02587. \textbf{[primary, read]} --- the
-physical-qubit cost of IBM's own roadmap: Blue Jay in 2033 at 100,000
-physical, ``also listed as 2,000 (logical) qubits''; Flamingo in 2025 at
-1,092 physical.
+\item[Amin, D. (2026)] \emph{Do Not Trust the Benchmark: Limitations of
+General LLM Rankings and a Case for Task-Specific Evaluation}.
+arXiv:2609.23201 [cs.AI], 19 September 2026. \textbf{[read]} --- the
+five connected limitations of general rankings.
 
-\item[``Towards ultra-high-rate quantum error correction with reconfigurable atom arrays'' (2026)] see above.
+\item[Sahoo, P., Mittal, G., Li, X., et al. (2026)] \emph{AgentLens:
+Revealing the lucky pass problem in SWE-Agent evaluation}. arXiv:2605.12925.
+\textbf{[read]}.
 
-\item[Lukin, M. D., Yelin, et al. (April 2026)] preprint on neural decoding
-for error-corrected computation. \textbf{[primary, record]} --- the
-seventeenfold error-rate reduction and the thousandfold speed-up on which
-the ASQC programme builds.
+\item[Kotawala, A. (2026)] \emph{Resolution diagnostics for paired LLM
+evaluation}. arXiv:2605.30315. \textbf{[read]} --- the paired-resolution
+method the anchor follows.
 
-\item[Riverlane and Nature Research Intelligence (2026)] \emph{The Quantum
-Error Correction Report 2026}, released 25 November 2026.
-\textbf{[primary, read]} --- 1,156 surface-code papers against a 127\%
-increase in qLDPC work; patent families from 27 to 169; roughly \$2.5
-billion in tracked grants; DARPA's QBI, ProQure and PROQCIMA; and the
-cycle-time asymmetry between superconducting and ion or atom platforms.
+\item[``Benchmarking is Broken --- Don't Let AI be its Own Judge''
+(2025)] arXiv:2510.07575 [cs.AI], 15 October 2025. \textbf{[read]} ---
+the structural flaws in the evaluation pipeline and the PeerBench
+proposal.
 \end{description}
 
 \vspace{8pt}
-\noindent\textbf{Government and institutional sources.}\par
+\noindent\textbf{D. The evaluation crisis around it.}\par
 \vspace{2pt}
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
 
-\item[DARPA (2025)] ``DARPA eyes companies targeting industrially useful
-quantum computers'', 3 April 2025. \textbf{[primary, read]} --- the
-Stage A list and the definition of utility-scale operation.
+\item[Sheikhi, S., et al. (2026)] \emph{Beyond the Leaderboard: A Survey of
+the Science of Evaluation, Benchmarking, and Methodologies for Large
+Language Models}. Oulu repository, VOLUME 14, 2026. \textbf{[read]} ---
+the evaluation crisis, the three pathologies, and the Benchmark
+Lifecycle framework.
 
-\item[DARPA (2025)] ``Stage B selection'', 6 November 2025.
-\textbf{[primary, read]} --- the eleven Stage B performers, selected 6
-November 2025.
+\item[Liang, S., Garg, S., and Zilouchian Moghaddam, R. (2026)] \emph{The
+SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of
+Reason}. ICSE-SEIP 2026, pp. 395--405. DOI
+\code{10.1145/3786583.3786882}. \textbf{[record]} --- not read; no claim
+in this book rests on it.
 
-\item[DARPA (2026)] ``Four more teams enter Quantum Benchmarking
-Initiative's final stage'', 7 October 2026. \textbf{[primary, read]} ---
-Atom Computing, Diraq, IBM and IonQ joining Microsoft and PsiQuantum in
-Stage C.
+\item[Zhou, H., Huang, H., Zhao, Z., et al. (2025)] \emph{Lost in
+benchmarks? Rethinking large language model benchmarking with item
+response theory}. arXiv:2505.15055. \textbf{[record]}.
 
-\item[DARPA] ``Quantum Benchmarking Initiative'', programme page, current
-as of 8 October 2026. \textbf{[primary, read]} --- the stage definitions,
-the structure of Stage C, and the performer list.
+\item[Nunnally, J. C., and Bernstein, I. H. (1994)] \emph{Psychometric
+Theory}, 3rd edition. McGraw-Hill. \textbf{[record]} --- the
+conventional reliability thresholds, cited descriptively.
 
-\item[Harvard Gazette (2026)] ASQC: Application-Aware Error Correction
-Codesign for Scientific Quantum Computing, 20 November 2026, and QuEra's
-release of 23 November 2026. \textbf{[secondary]} --- the \$12 million
-Department of Energy Genesis Mission Phase II award, used here only as
-evidence of what is being funded.
+\item[Sakai, T. (2016)] \emph{Topic set size design}. \emph{Information
+Retrieval Journal} 19(3), 256--283. \textbf{[record]} --- the
+topic-set-size tradition the effective-size measure descends from.
 \end{description}
 
-\vspace{8pt}
-\noindent\textbf{Competing books and secondary sources.}\par
+\vspace{10pt}
+\noindent\textbf{E. Deliberately not used.}\par
 \vspace{2pt}
-\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
-  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
-
-\item[Louis-Charles, C. (2026)] \emph{Understanding Quantum Error
-Correction (QEC) in Plain English: A Beginner's Guide to Protecting
-Quantum Information from Noise and Errors}, Book 6 of \emph{Understanding
-Quantum Computing for Everyone}, 14 July 2026; ISBN 979-8904981655.
-\textbf{[primary, read]} --- the Amazon listing and its contents summary.
-An explainer, and an unusually good one; it teaches the reader to
-evaluate vendor claims using logical error rates rather than qubit
-counts, which is why the gap this book addresses is narrower than it
-looks.
-
-\item[Louis-Charles, C. (2026)] \emph{Understanding Quantum Technologies
-2026}, a free 1,822-page ebook. \textbf{[secondary]}.
-
-\item[Mohtashim, A. (2026)] \emph{Advances in Logical Qubits and Quantum
-Error Correction: Progress Toward Fault-Tolerant Quantum Computing},
-Zenodo; DOI \code{10.5281/zenodo.20140919}. \textbf{[primary, record]}.
-
-\item[Oezratty (2026)] \emph{How to compare logical qubits?}, 17 March
-2026, a self-published 45-page FAQ. \textbf{[primary, read]} --- the
-closest existing work to this book's subject, and the clearest statement
-of the vocabulary problem.
-
-\item[Erol, V. (2025)] \emph{The Decade of Fault-Tolerant Quantum
-Computing: From Threshold Crossing to Scalable Logical Qubits},
-preprints.org 202509.2238, 25 September 2025. \textbf{[primary, record]}
---- the field's own decade argument.
-
-\item[Quantinuum (2026)] ``Quantinuum closes in on one million error-free
-operations'', company blog, 19 October 2026; and ``Quantinuum and
-Google: two fault-tolerance results, two different measures of
-progress''. \textbf{[secondary]} --- used only as evidence of what was
-claimed, including the distinction between logical memory fidelity and
-magic-state fidelity that the company itself draws.
-
-\item[QuEra (2026)] Roadmap and press releases, \code{quera.com}.
-\textbf{[secondary]} --- the 2024, 2025 and 2026 logical and physical
-qubit counts. Used in Chapter~18 only as evidence of what a roadmap
-leaves out.
-
-\item[Alice \& Bob (2026)] ``Think inside the box: quantum computing with
-cat qubits'', \code{alice-bob.com/newsroom}, December 2026.
-\textbf{[secondary]} --- the bosonic-code route and the statement that
-QEC resource requirements grow quadratically with complexity.
-
-\item[Meyer, K. (November 2026)] \emph{Field Notes: Quantum Computing},
-\code{kevinmeyer.com}. \textbf{[secondary]} --- the DARPA QBI final
-verification stage and its composition; superseded for this book by
-DARPA's own stage listings.
-
-\item[National Institute of Standards and Technology (November 2026)]
-draft guidance on post-quantum cryptography. \textbf{[secondary]} ---
-referenced in the discovery phase and not used in the text.
-\end{description}
-
-\vspace{8pt}
-\noindent\textbf{Excluded, and why.}\par
-\vspace{2pt}
-\noindent The following were sought and are not used. Figures available
-only as vendor announcements without a paper behind them --- foundry
-fidelities, qubit counts by fabricator, and comparative claims about how
-far behind one modality is --- are excluded, because this house does not
-report a comparative position from a marketing claim. The Infleqtion
-primary papers were not obtained in a form this house accepts, and no
-Infleqtion figure is used. The physical copies of the competing books
-marked above as \textbf{[primary, record]} were not read; those works
-are used only as evidence of what the market offers, never as technical
-support. The \emph{Quantum Echoes} algorithm of October 2025 was
-identified and not used, because the book makes no claim that rests on
-it.
+\noindent News coverage, ``best AI books'' lists, vendor blog posts and
+explainers were used to locate primary sources and never to support a
+technical claim. No model leaderboard is reproduced in this book as a
+ranking. METR's time-horizon work is a different subject and was not
+researched to the house standard, so it is not used.
 
 \clearpage
 
-% ---- Further Reading
---------------------------------------------------------
+% ---- Further Reading --------------------------------------------------------
 \chapter*{Further Reading}
 \addcontentsline{toc}{chapter}{Further Reading}
 \markboth{Further Reading}{Further Reading}
@@ -588,120 +407,124 @@ For the reader who wants to go further. Each item is listed with what it
 is for.
 
 \vspace{8pt}
-\noindent\textbf{If you want the physics from first principles.}\par
+\noindent\textbf{If you want to do the audit yourself.}\par
 \begin{itemize}
-\item Gottesman, D. (2014), \emph{Fault-tolerant quantum computation with
-constant overhead} --- the constructive threshold theorem, its conditions
-and its overhead constants. The single most useful document for anyone
-who wants to know what the scaling law's $A$ is.
-\item Nielsen, M. A., and Chuang, I. L. (2010), \emph{Quantum Computation
-and Quantum Information} --- the standard reference for the stabiliser
-formalism, the surface code and the fault-tolerance conditions.
+\item Liu, F., et al. (2026), arXiv:2609.17394 --- the audit, the
+supplementary package with the frozen analysis manifest, and the released
+partition. Everything in Part~II can be recomputed from it.
+\item Kotawala, A. (2026), arXiv:2605.30315 --- the paired-resolution
+method in its own right, for anyone holding an evaluation rather than a
+leaderboard.
 \end{itemize}
 
-\noindent\textbf{If you want the thresholds.}\par
+\noindent\textbf{If you want to audit the tasks.}\par
 \begin{itemize}
-\item Fowler, A. G., Mariantoni, M., Martinis, J. M., and Cleland, C.
-(2014), \emph{Quantum Inf. Comput.} \textbf{14}, 529 --- the numerical
-thresholds and the dependence on the noise model.
-\item Dennis, E., Kitaev, A., Landahl, A., and Preskill, J. (2002),
-\emph{J. Math. Phys.} \textbf{43}, 4452 --- the rigorous bounds, and the
-reason they are so much smaller.
+\item Wang, J., et al. (2026), arXiv:2605.26079 --- the automated
+benchmark audit, with its tool and all task annotations released.
+\item OpenAI (8 July 2026) --- the datapoint analysis pipeline and the
+human annotation campaign described in detail, with the reviewer
+protocol.
 \end{itemize}
 
-\noindent\textbf{If you want the records.}\par
+\noindent\textbf{If you want the measurement foundations.}\par
 \begin{itemize}
-\item Lavasani et al. (2026), arXiv:2610.24077 --- the colour-code result.
-Read Table~I and the methods section on the normalisation; the rest can
-be skimmed.
-\item Google Quantum AI and Collaborators (2024), \emph{Nature}
-\textbf{638}, 920 --- the surface-code result, with its April 2026
-correction at \emph{Nature} \textbf{653}, E5.
-\item Xu et al. (2026), arXiv:2604.16209 --- the high-rate codes, and the
-reason the denominator is moving.
+\item Nunnally, J. C., and Bernstein, I. H. (1994), \emph{Psychometric
+Theory} --- reliability, validity and the conventional thresholds.
+\item Sakai, T. (2016) --- how to size a test set so that it can support
+the comparisons you intend.
+\item Zhou, H., et al. (2025), arXiv:2505.15055 --- item response theory
+applied to LLM benchmarking.
 \end{itemize}
 
-\noindent\textbf{If you want the roadmaps and the money.}\par
+\noindent\textbf{If you want the field's own accounting.}\par
 \begin{itemize}
-\item arXiv:2408.02587 --- the physical-qubit costing of IBM's own
-roadmap, which is the source of the fifty-per-logical-qubit figure in
-Chapter~18.
-\item Riverlane and Nature Research Intelligence (2026), \emph{The Quantum
-Error Correction Report 2026} --- the field's own scorecard.
-\item DARPA's Quantum Benchmarking Initiative programme page --- the stage
-definitions and the performer lists.
+\item Sheikhi, S., et al. (2026) --- the survey, and the Benchmark
+Lifecycle framework it proposes.
+\item Akhtar, M., et al. (2026), arXiv:2602.16763 --- saturation measured
+across sixty benchmarks.
 \end{itemize}
 
-\noindent\textbf{If you want the vocabulary.}\par
+\noindent\textbf{If you want the practitioner shelf, for contrast.}\par
 \begin{itemize}
-\item Oezratty (2026), \emph{How to compare logical qubits?} --- a short
-FAQ that reaches several of the conclusions of this book from a
-different direction.
-\item Louis-Charles, C. (2026), \emph{Understanding Quantum Error
-Correction (QEC) in Plain English} --- a good beginner's guide to the
-vocabulary, and the place to start if Chapter~2 was too fast.
+\item Fourrier, C., Frere, T., Penedo, G., and Wolf, T. (2025) --- the
+Hugging Face \emph{LLM Evaluation Guidebook}, free and online: how to
+inspect a benchmark's construction and why reported scores often fail to
+reproduce.
+\item Mohanna, A., Kar, I., and Ralte, Z. (2026) --- \emph{Practical LLM
+Evaluation for Production Systems}, O'Reilly, June 2026: building
+evaluation pipelines that gate deployments.
 \end{itemize}
+
 \clearpage
 
-% ---- Index
-------------------------------------------------------------------
+% ---- Index -------------------------------------------------------------------
 \printindex
 \clearpage
 
-% ---- Acknowledgments
---------------------------------------------------------
+% ---- Acknowledgments ---------------------------------------------------------
 \chapter*{Acknowledgments}
 \addcontentsline{toc}{chapter}{Acknowledgments}
 \markboth{Acknowledgments}{Acknowledgments}
 \thispagestyle{plain}
 
 This book rests on other people's work, and the acknowledgments are
-therefore unusually long.
+therefore long and specific.
 
-The two papers that carry its argument were read in the original. Ali
-Lavasani, Adam Reed, Joan Dreiling and their colleagues at Quantinuum
-published the colour-code result with a methods section that states its
-normalisation, its code parameters and its shot counts, and a discussion
-that distinguishes its memory result from its gate result --- and this
-book's Chapter~8 could be written precisely because of those choices.
-Google Quantum AI and their collaborators published the surface-code
-result with an error budget, a correlated-error floor and a real-time
-decoder benchmark, and then corrected a mislabelled figure sixteen months
-later, which is the story of Chapter~7.
+The spine is a single audit by Fengshuo Liu, Ying Liu, Ruize Sun, Lie Luo
+and Siyuan Guo. Their paper did something the field had not done: it
+took the leaderboard as a dataset rather than as a claim, froze it, and
+computed what it could support. Its supplementary package contains the
+partition and the manifest, which is what made this book checkable
+rather than merely assertive.
 
-The people who read the field's own documentation rather than its press
-coverage made the arithmetic possible: Fowler, Mariantoni, Martinis and
-Cleland on the thresholds; Dennis, Kitaev, Landahl and Preskill on what
-can be proved; Xu, Bonilla Ataides, Lukin and their colleagues on the
-codes that change the denominator; Bluvstein and colleagues on the
-neutral-atom architectures; Li, Mei, Jie and colleagues, and Ni, Hu, Cai
-and colleagues, on autonomous and bosonic error correction.
+The provenance is OpenAI's own account of the benchmark it built and
+retired, in three posts: the August 2024 curation, the February 2026
+retirement and the July 2026 audit of the successor. Those posts are
+unusually candid and they made the central chapters possible. The
+engineers who reviewed 1,699 samples in 2024 and the 138 that failed in
+2026 are not named here, but the standard of their work is the reason
+the subject exists.
 
-Riverlane and Nature Research Intelligence published the field's scorecard
-in the same week that this book's research was finished, and it is
-better than anything this house could have assembled. DARPA published
-its stage lists and its definitions, which is what made Chapter~20
-possible without relying on anybody's summary of them.
+The supporting measurements come from Junlin Wang, Federico Bianchi,
+Shang Zhu and their colleagues at Duke, Together AI and Stanford, whose
+automated benchmark auditing found critical issues in more than a quarter
+of the tasks they examined; from Yuxuan Zhu, Tengjun Jin, Yada
+Pruksachatkun and twenty-one other authors, whose best-practices survey
+established the lucky-pass problem and who have the field's best data on
+how badly agentic benchmarks mis-estimate capability; from the EvalEval
+Coalition, whose saturation study is the largest systematic measurement of
+the field's instruments yet taken; from Wojciech Zarzecki, Jan Dubiński
+and Sebastian Cygert, whose reliability-gap study shows that the
+contamination detectors themselves do not work on frontier models; and
+from Sankalp Gilda and Shlok Gilda, whose position paper on perishable
+scores gives the field the vocabulary it was missing.
 
-For the discipline of the argument, the author is indebted to the method
-established in \emph{Nobody Has Checked: A Critical Audit of the Closest
-Attempt at P vs NP} (DOI \code{10.5281/zenodo.24635047}) --- pin the
-version, read the primary record, replay the checks, measure the cost,
-and say what the evidence supports and what it does not.
+The SWE-bench maintainers, and the team that publishes the
+open-sourced predictions and execution results, deserve particular
+thanks. The reason an audit of this kind is possible at all is that they
+published per-instance verdicts and kept publishing them while the
+benchmark was being used by everyone and trusted by nearly everyone.
 
-\begin{seamnote}{A note on the gaps}
-Several figures in this book could not be verified to the standard this
-house requires, and are excluded rather than softened: vendor fidelity
-claims with no paper behind them, the Infleqtion primary papers, and the
-wall-clock round duration that the Quantinuum paper does not state. Where
-a number was available only from a company's announcement, it is marked
-as such at the point of use and carries no technical weight.
+For the discipline of the method, the author is indebted to his own
+earlier books: \emph{Nobody Has Checked: A Critical Audit of the Closest
+Attempt at P vs NP} (DOI \code{10.5281/zenodo.24635047}), which
+established that a public artefact can be pinned, read and audited; and
+\emph{The Quantum Ledger: What Fault Tolerance Actually Costs} (DOI
+\code{10.5281/zenodo.24659436}), which established that a headline
+number and its denominator are two different claims.
+
+\begin{seamnote}{A note on what is not here}
+Several numbers in this area circulate widely and are not used, because
+they could not be traced to a primary source that this house accepts.
+The benchmark's own difficulty stratification, the original
+SWE-bench task counts, and any comparative claim about which model is
+best are all left out. Where a figure was recorded but the full text was
+not read, this book says so and rests nothing on it.
 \end{seamnote}
 
 \clearpage
 
-% ---- About the Author
---------------------------------------------------------
+% ---- About the Author --------------------------------------------------------
 \chapter*{About the Author}
 \addcontentsline{toc}{chapter}{About the Author}
 \markboth{About the Author}{About the Author}
@@ -709,31 +532,32 @@ as such at the point of use and carries no technical weight.
 
 Gerald Enrique Nelson Mc Kenzie is the author of \emph{Nobody Has
 Checked: A Critical Audit of the Closest Attempt at P vs NP} (DOI
-\code{10.5281/zenodo.24635047}), a critical audit of the November 2026
-claim that the P versus NP problem had been resolved, and of the
-175,187-file Lean development that came with it. That book established a
-method: pin the version, read the primary record, replay the checks,
-measure the cost, and say what the evidence supports and what it does
-not. It is also the author of \emph{Two Motions of One Electron: Orbital
+\code{10.5281/zenodo.24635047}), which audited a claimed proof of P
+versus NP by reading the paper, reading the Lean development, rebuilding
+it and re-running its checks, and reporting where the machine-checked
+apparatus stopped and the mathematics began.
+
+He is also the author of \emph{Two Motions of One Electron: Orbital
 Motion, Spin, and the Coupling That Built Spintronics} (DOI
-\code{10.5281/zenodo.24642653}), which applies the same discipline to a
-subject where the evidence is not in dispute.
+\code{10.5281/zenodo.24642653}), which develops the electron's two
+angular momenta from first principles and shows exactly where the
+separation between them fails.
 
-This book applies the method to a subject where the evidence is
-contested by nobody and the understanding is still incomplete. The
-physics of quantum error correction is settled. What is not settled is
-what the field's own numbers mean when they are placed next to each
-other, and the answer turns out to be that most of them are missing
-their denominators.
+This book applies the same method to a subject where nobody claimed
+anything false. The physics of the electron is not in dispute, and
+neither is the arithmetic of a leaderboard. What is in dispute is what
+the numbers mean, and the method for settling it --- pin the artefact,
+read the primary record, recompute, and say what survives --- was
+written for contested claims and works just as well on instruments.
 
-The author is not a quantum computing engineer and does not claim to be
-one. Where an argument depends on a specialist judgement, that
-dependence is named; where a number could not be traced to a paper, it
-has been left out; and where the field's own language fails to
-distinguish two things that matter, the distinction has been made here
-rather than smoothed over.
+The author is not an engineer who builds coding agents and does not
+claim to be one. Where an argument depends on a specialist judgement,
+that dependence is named. Where a number could not be traced to a paper
+or an institutional document, it has been left out. And where the
+evidence supports a weaker claim than the one that would make a better
+book, the weaker claim is the one printed here.
 
-% ---- Colophon --------------------------------------------------------------
+% ---- Colophon ----------------------------------------------------------------
 \chapter*{Colophon}
 \addcontentsline{toc}{chapter}{Colophon}
 \markboth{Colophon}{Colophon}
@@ -749,28 +573,25 @@ rather than smoothed over.
 \vspace{6pt}
 \noindent\textbf{Licence}\quad \bookLicense\par
 \vspace{6pt}
-\noindent\textbf{Extent}\quad \bookPages, with
-full-bleed front and back covers;
+\noindent\textbf{Extent}\quad \bookPages, with full-bleed front and back covers;
 \bookWords.\par
 \vspace{6pt}
 \noindent\textbf{Source repository}\quad \texttt{\bookRepository}\par
 \vspace{6pt}
-\noindent\textbf{Subject headings}\quad Quantum
-error correction; Fault-tolerant
-quantum computing; Logical qubits; Surface codes; Colour codes; Quantum
-low-density parity-check codes; Bosonic codes; Threshold theorem; Code
-distance; Quantum computing -- industrial; Quantum processors.\par
+\noindent\textbf{Subject headings}\quad Evaluation (Computer systems); Benchmarking;
+Large language models -- Evaluation; Software engineering -- Measurement;
+Statistical methods; Data contamination; Model selection; Coding agents;
+SWE-bench; Artificial intelligence -- Research.\par
 \vspace{6pt}
 \noindent\textbf{Errata}\quad No errata have been recorded for this edition.
-Four corrections were made during its preparation, before publication:
-the normalisation of the Quantinuum headline figure, which is
-$(n_F/n)/20.5$ and not a raw failure rate; the cost law of the colour
-code, which is $(3d^{2}-1)/2$ and not $1.5d^{2}$; the qubit
-configuration of the Google experiment, which is 49 data, 48 measure and
-4 leakage-removal qubits; and two cells of the cost table in
-Chapter~12, one of which quoted a colour-code cost at an even distance,
-where the triangular colour code exists only at odd distances. They are
-recorded in the research ledger published with the source repository.\par
+The figures computed from the SWE-bench leaderboard derive from the
+snapshot retrieved on 30 July 2026 and from the analysis manifest frozen
+in the supplementary package of the audit they are taken from, and are
+reproducible from it. The corrections made during preparation --- to the
+normalisation of the effective-size fractions, to the range of the
+nesting coefficients, to the separability count on the Test split, and
+to two instances of figure recall --- are recorded in the research ledger
+published with the source repository.\par
 \vspace{14pt}
 \noindent\rule{\textwidth}{0.4pt}\par
 \vspace{10pt}

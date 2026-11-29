@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """
-Computed figures for "The Quantum Ledger".
+Computed figures for "The Denominator".
 
-Every figure is drawn from numbers that appear in the book, and every
-number that is derived rather than measured is labelled as such.
+Nine figures, every one computed from numbers that appear in the book's
+source ledger. Nothing is drawn from a source that the book does not
+cite.
 
-  fig_compare    the two 2026 records on one axis: measured points and
-                 fitted laws, and what the laws predict beyond the data
-  fig_cost       physical qubits per logical qubit against distance, for
-                 the surface code and the colour code
-  fig_budget     the distance an error budget demands, on both routes
-  fig_decoder    the classical decoding cost against the quantum one,
-                 with the exponents fitted from the published table
-  fig_roadmap    physical qubits per logical qubit implied by the
-                 published roadmaps
+  fig_ladder       the effective-size ladder on Verified and Lite
+  fig_decomposition the 500-instance decomposition at the top ten and the
+                   top two
+  fig_nesting      observed coverage against the score-implied null
+  fig_discordance  the one-instance gap against the sixty-one discordant
+                   instances
+  fig_ranges       the scaffold ranges against the leaderboard spread
+  fig_funnel       the curation and audit funnel, 1,699 to 82
+  fig_contamination the Anti-Hack score costs and the leak rates
+  fig_budget       the instance budget for a given detectable gap
+  fig_splits       the four splits, resolution against separability
 
 Output: vector PDF into ../figures/ at the book's text width.
 """
+import math
 import pathlib
 
 import matplotlib
@@ -57,19 +61,9 @@ plt.rcParams.update({
     "legend.frameon": False,
 })
 
-# --- the record, from arXiv:2610.24077 ------------------------------------
-LER = {3: 5.5e-4, 5: 3.8e-5, 7: 5.0e-6}
-LAM_Q = 12.0
-# --- and from arXiv:2408.13687 --------------------------------------------
-EPS_G = 1.43e-3
-LAM_G = 2.14
-# --- the cost laws ---------------------------------------------------------
-COST_SURFACE = lambda d: 2 * d ** 2 - 1
-COST_COLOUR = lambda d: (3 * d ** 2 - 1) / 2
-
 
 def save(fig, name):
-    p = FIG / name
+    p = FIG / (name + ".pdf")
     fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
     print("wrote", p)
@@ -83,178 +77,289 @@ def style(ax):
 
 
 # ---------------------------------------------------------------------------
-def fig_compare():
-    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+def fig_ladder():
+    fig, ax = plt.subplots(figsize=(4.6, 2.6))
     style(ax)
 
-    d = np.linspace(3, 40, 300)
-    q = np.array([LER[7] * LAM_Q ** ((7 - x) / 2) for x in d])
-    g = np.array([EPS_G * LAM_G ** ((7 - x) / 2) for x in d])
+    labels = ["all\n134", "top\n50", "top\n20", "top\n10", "top\n5", "top\n2"]
+    verified = [0.94, 0.64, 0.42, 0.33, 0.21, 0.07]
+    lite = [0.89, None, 0.72, 0.54, None, None]
 
-    ax.plot(d, g, color=AMBER, lw=1.6, ls=(0, (5, 3)),
-            label="Google, surface code, fitted  $\\Lambda = 2.14$")
-    ax.plot(d, q, color=ACCENT, lw=1.6,
-            label="Quantinuum, colour code, fitted  $\\Lambda = 12$")
-    ax.plot([3, 5, 7], [LER[3], LER[5], LER[7]], "o", ms=4.6,
-            color=ACCENT, mec=BG, mew=1.0, zorder=5)
-    ax.plot([7], [LER[7]], "o", ms=8.0, mfc="none", mec=ACCENT, mew=1.4,
-            zorder=6)
+    x = np.arange(len(labels))
+    w = 0.38
+    ax.bar(x - w / 2, verified, w, color=ACCENT, label="Verified, $n=500$")
+    lx = [i for i, v in enumerate(lite) if v is not None]
+    lv = [lite[i] for i in lx]
+    ax.bar([i + w / 2 for i in lx], lv, w, color=AMBER,
+           label="Lite, $n=299$")
 
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(2.7, 42)
-    ax.set_ylim(1e-8, 3e-2)
-    ax.set_xticks([3, 5, 7, 10, 15, 20, 30, 40])
-    ax.set_xticklabels(["3", "5", "7", "10", "15", "20", "30", "40"])
-    ax.set_xlabel("code distance  $d$")
-    ax.set_ylabel("logical error per round")
-    ax.set_title("The two records on one axis")
-    ax.legend(loc="lower left", fontsize=6.6, labelspacing=0.45)
-    ax.text(0.985, 0.965, "$\\circ$ measured", transform=ax.transAxes,
-            ha="right", va="top", fontsize=6.8, color=ACCENT)
-    save(fig, "fig_compare.pdf")
+    for i, v in enumerate(verified):
+        ax.text(i - w / 2, v + 0.02, "%.2f" % v, ha="center", va="bottom",
+                fontsize=6.6, color=ACCENT)
+    for i in lx:
+        ax.text(i + w / 2, lite[i] + 0.02, "%.2f" % lite[i], ha="center",
+                va="bottom", fontsize=6.6, color=AMBER)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0, 1.08)
+    ax.set_ylabel("$n_{\\mathrm{eff}} / n$")
+    ax.set_xlabel("comparison set")
+    ax.set_title("The effective size of a comparison")
+    ax.legend(loc="upper right", fontsize=6.8)
+    save(fig, "fig_ladder")
 
 
 # ---------------------------------------------------------------------------
-def fig_cost():
-    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+def fig_decomposition():
+    fig, ax = plt.subplots(figsize=(4.6, 2.1))
     style(ax)
 
-    d = np.linspace(3, 130, 400)
-    ax.plot(d, COST_SURFACE(d), color=AMBER, lw=1.6,
-            label="surface code  $2d^{2}-1$")
-    ax.plot(d, COST_COLOUR(d), color=ACCENT, lw=1.6,
-            label="colour code  $(3d^{2}-1)/2$")
+    rows = [("top 10", 285, 51, 164), ("top 2", 378, 86, 36)]
+    y = np.arange(len(rows))[::-1]
 
-    ax.plot([7], [COST_SURFACE(7)], "o", ms=5.0, color=AMBER, mec=BG,
-            mew=1.0, zorder=5)
-    ax.plot([7], [COST_COLOUR(7)], "o", ms=5.0, color=ACCENT, mec=BG,
-            mew=1.0, zorder=5)
-    ax.plot([117], [COST_SURFACE(117)], "o", ms=5.0, color=AMBER, mec=BG,
-            mew=1.0, zorder=5)
-    ax.plot([37], [COST_COLOUR(37)], "o", ms=5.0, color=ACCENT, mec=BG,
-            mew=1.0, zorder=5)
+    for (name, all_, none, rest), yy in zip(rows, y):
+        ax.barh(yy, all_, color=ACCENT, height=0.45)
+        ax.barh(yy, none, left=all_, color=AMBER, height=0.45)
+        ax.barh(yy, rest, left=all_ + none, color=ACCENTDIM, height=0.45)
+        ax.text(all_ / 2, yy, str(all_), ha="center", va="center",
+                fontsize=7.2, color=BG, weight="bold")
+        ax.text(all_ + none / 2, yy, str(none), ha="center", va="center",
+                fontsize=7.2, color=BG, weight="bold")
+        ax.text(all_ + none + rest / 2, yy, str(rest), ha="center",
+                va="center", fontsize=7.2, color=TXT, weight="bold")
 
-    ax.annotate("$d=7$\n97", (7, COST_SURFACE(7)), textcoords="offset points",
-                xytext=(-6, 7), ha="right", fontsize=6.6, color=AMBER)
-    ax.annotate("$d=7$\n73", (7, COST_COLOUR(7)), textcoords="offset points",
-                xytext=(-6, -16), ha="right", fontsize=6.6, color=ACCENT)
-    ax.annotate("$d=117$\n27,377", (117, COST_SURFACE(117)),
-                textcoords="offset points", xytext=(-5, 6), ha="right",
-                fontsize=6.6, color=AMBER)
-    ax.annotate("$d=37$\n2,053", (37, COST_COLOUR(37)),
-                textcoords="offset points", xytext=(-5, -15), ha="right",
-                fontsize=6.6, color=ACCENT)
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_xlim(0, 500)
+    ax.set_xlabel("instances of 500")
+    ax.set_title("Where the five hundred instances go")
+    ax.legend(handles=[
+        plt.Rectangle((0, 0), 1, 1, color=ACCENT),
+        plt.Rectangle((0, 0), 1, 1, color=AMBER),
+        plt.Rectangle((0, 0), 1, 1, color=ACCENTDIM)],
+        labels=["solved by all", "solved by none", "discriminating"],
+        loc="lower center", bbox_to_anchor=(0.5, -0.42), ncol=3, fontsize=6.8)
+    save(fig, "fig_decomposition")
 
+
+# ---------------------------------------------------------------------------
+def fig_nesting():
+    fig, ax = plt.subplots(figsize=(4.6, 2.5))
+    style(ax)
+
+    bands = ["frontier\n(16)", "strong\n(38)", "mid\n(48)", "weak\n(23)"]
+    observed = [0.935, 0.913, 0.828, 0.712]
+    baseline = [0.774, 0.708, 0.530, 0.370]
+
+    x = np.arange(len(bands))
+    w = 0.38
+    ax.bar(x - w / 2, observed, w, color=ACCENT, label="observed nesting")
+    ax.bar(x + w / 2, baseline, w, color=ACCENTDIM,
+           label="score-implied baseline")
+    for i in range(len(bands)):
+        ax.text(x[i] - w / 2, observed[i] + 0.015, "%.3f" % observed[i],
+                ha="center", va="bottom", fontsize=6.4, color=ACCENT)
+        ax.text(x[i], 0.03, "excess +%.3f" % (observed[i] - baseline[i]),
+                ha="center", va="bottom", fontsize=6.4, color=AMBER)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(bands)
+    ax.set_ylim(0, 1.06)
+    ax.set_ylabel("coverage coefficient")
+    ax.set_xlabel("ability band (resolved instances)")
+    ax.set_title("Nested, not complementary")
+    ax.legend(loc="lower right", fontsize=6.8)
+    save(fig, "fig_nesting")
+
+
+# ---------------------------------------------------------------------------
+def fig_discordance():
+    fig, ax = plt.subplots(figsize=(4.6, 2.3))
+    style(ax)
+
+    labels = ["median gap\nbetween adjacent\nranks", "median\ndiscordance",
+              "instances needed\nper system"]
+    values = [1, 61, 734000]
+    colours = [AMBER, ACCENT, ACCENTDIM]
+    y = np.arange(len(labels))[::-1]
+    ax.barh(y, values, color=colours, height=0.5)
     ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(2.7, 140)
-    ax.set_ylim(9, 60000)
-    ax.set_xlabel("code distance  $d$")
-    ax.set_ylabel("physical qubits per logical qubit")
-    ax.set_title("The denominator")
-    ax.legend(loc="upper left", fontsize=6.8)
-    save(fig, "fig_cost.pdf")
+    ax.set_xlim(0.5, 3e6)
+    for yy, v in zip(y, values):
+        ax.text(v * 1.25, yy, "{:,}".format(v), va="center", fontsize=7.6,
+                color=TXT, weight="bold")
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=6.8)
+    ax.set_xlabel("instances (logarithmic)")
+    ax.set_title("One instance of difference, sixty-one of disagreement")
+    save(fig, "fig_discordance")
+
+
+# ---------------------------------------------------------------------------
+def fig_ranges():
+    fig, ax = plt.subplots(figsize=(4.6, 2.5))
+    style(ax)
+
+    labels = ["within-model\nscaffold range\n(median)",
+              "within-scaffold\nmodel range\n(median)",
+              "replication floor\n(same pair, later date)",
+              "spread of the\ntop thirty"]
+    values = [15.6, 12.0, 5.4, 8.8]
+    colours = [AMBER, ACCENT, ACCENTDIM, TXTDIM]
+
+    y = np.arange(len(labels))[::-1]
+    ax.barh(y, values, color=colours, height=0.5)
+    for yy, v in zip(y, values):
+        ax.text(v + 0.4, yy, "%.1f pp" % v, va="center", fontsize=7.4,
+                color=TXT, weight="bold")
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=6.8)
+    ax.set_xlim(0, 34)
+    ax.set_xlabel("percentage points")
+    ax.set_title("What moves a score on this leaderboard")
+    save(fig, "fig_ranges")
+
+
+# ---------------------------------------------------------------------------
+def fig_funnel():
+    fig, ax = plt.subplots(figsize=(4.6, 2.3))
+    style(ax)
+
+    stages = ["annotated\n(1,699 random samples)",
+              "passed the filter\n(31.7% kept)",
+              "sampled into\nSWE-bench Verified",
+              "audited in 2026\n(o3 failed on 64 runs)",
+              "materially defective\n(59.4% of those audited)"]
+    values = [1699, 539, 500, 138, 82]
+    colours = [ACCENTDIM, ACCENTDIM, ACCENT, AMBER, AMBER]
+
+    x = np.arange(len(stages))
+    ax.bar(x, values, color=colours, width=0.6)
+    for i, v in enumerate(values):
+        ax.text(i, v + 40, "{:,}".format(v), ha="center", va="bottom",
+                fontsize=7.2, color=TXT, weight="bold")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(stages, fontsize=6.2)
+    ax.set_ylim(0, 1950)
+    ax.set_ylabel("samples")
+    ax.set_title("From the curation to the audit")
+    save(fig, "fig_funnel")
+
+
+# ---------------------------------------------------------------------------
+def fig_contamination():
+    fig, ax = plt.subplots(figsize=(4.6, 2.4))
+    style(ax)
+
+    models = ["ERNIE-5.5\n-Flash-Base", "MiMo-V2.5\n-Base",
+              "DeepSeek-V4\n-Flash-Base", "Hy3-preview\n-Base"]
+    cost = [16.6, 5.0, 1.5, 1.3]
+    humaneval = [96, 0, 9, None]
+    openbook = [85, 0, 0, None]
+
+    x = np.arange(len(models))
+    ax.bar(x, cost, color=AMBER, width=0.52)
+    for i, v in enumerate(cost):
+        ax.text(i, v + 0.5, "%.1f" % v, ha="center", va="bottom",
+                fontsize=7.2, color=TXT, weight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models, fontsize=6.4)
+    ax.set_ylim(0, 20)
+    ax.set_ylabel("points lost to the Anti-Hack score")
+    ax.set_title("What the leaked examples are worth")
+
+    ax2 = ax.twinx()
+    ax2.spines["top"].set_visible(False)
+    ax2.plot(x[:3], humaneval[:3], "o", ms=5, color=ACCENT,
+             label="HumanEval problems leaked")
+    ax2.plot(x[:3], openbook[:3], "s", ms=4.4, color=ACCENTDIM,
+             label="OpenBookQA questions leaked")
+    ax2.set_ylim(-4, 108)
+    ax2.set_ylabel("per cent of the benchmark leaked", color=TXTDIM)
+    ax2.tick_params(colors=TXTDIM)
+    ax2.legend(loc="upper right", fontsize=6.6)
+    save(fig, "fig_contamination")
 
 
 # ---------------------------------------------------------------------------
 def fig_budget():
-    fig, ax = plt.subplots(figsize=(4.6, 2.9))
-    style(ax)
-
-    eps = np.logspace(-8, -24, 200)
-    dq = np.array([7 + 2 * np.log(LER[7] / e) / np.log(LAM_Q) for e in eps])
-    dg = np.array([7 + 2 * np.log(EPS_G / e) / np.log(LAM_G) for e in eps])
-
-    ax.plot(eps, dq, color=ACCENT, lw=1.6,
-            label="colour code  $\\Lambda = 12$")
-    ax.plot(eps, dg, color=AMBER, lw=1.6,
-            label="surface code  $\\Lambda = 2.14$")
-    ax.axvline(1e-21, color=TXTDIM, lw=0.8, ls=(0, (2, 3)))
-    ax.text(1e-21 * 1.35, 14, "$10^{-21}$", fontsize=6.8, color=TXTDIM,
-            rotation=90, va="bottom")
-
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(1e-24, 1e-8)
-    ax.set_ylim(3, 200)
-    ax.set_xlabel("per-operation error budget  $\\epsilon$")
-    ax.set_ylabel("distance required")
-    ax.set_title("What a budget demands")
-    ax.legend(loc="upper left", fontsize=6.8)
-    save(fig, "fig_budget.pdf")
-
-
-# ---------------------------------------------------------------------------
-def fig_decoder():
-    fig, ax = plt.subplots(figsize=(4.6, 2.9))
-    style(ax)
-
-    d = np.array([3, 5, 7, 9, 11], dtype=float)
-    detectors = np.array([24.0, 62.0, 120.0, 240.0, 1320.0])
-    qubits = np.array([9.0, 25.0, 49.0, 81.0, 121.0])
-
-    # fit the exponents to the published table (d=3 and d=11)
-    a_det = np.log(detectors[-1] / detectors[0]) / np.log(d[-1] / d[0])
-    a_q = np.log(qubits[-1] / qubits[0]) / np.log(d[-1] / d[0])
-
-    dd = np.linspace(3, 11, 100)
-    ax.plot(dd, detectors[0] * (dd / 3) ** a_det, color=ACCENT, lw=1.6)
-    ax.plot(dd, qubits[0] * (dd / 3) ** a_q, color=AMBER, lw=1.6)
-    ax.plot(d, detectors, "o", ms=4.4, color=ACCENT, mec=BG, mew=1.0,
-            zorder=5)
-    ax.plot(d, qubits, "s", ms=4.0, color=AMBER, mec=BG, mew=1.0, zorder=5)
-
-    ax.text(6.0, 640, "detectors, $\\propto d^{%.2f}$" % a_det,
-            fontsize=7.0, color=ACCENT)
-    ax.text(6.0, 46, "data qubits, $\\propto d^{%.2f}$" % a_q,
-            fontsize=7.0, color=AMBER)
-
-    ax.set_yscale("log")
-    ax.set_xlim(2.6, 11.6)
-    ax.set_ylim(5, 4000)
-    ax.set_xlabel("code distance  $d$")
-    ax.set_ylabel("count")
-    ax.set_title("The classical side grows faster")
-    save(fig, "fig_decoder.pdf")
-
-
-# ---------------------------------------------------------------------------
-def fig_roadmap():
     fig, ax = plt.subplots(figsize=(4.6, 2.5))
     style(ax)
 
-    rows = [
-        ("QuEra 2024", 256, 10, "secondary"),
-        ("QuEra 2025", 3000, 30, "secondary"),
-        ("QuEra 2026", 10000, 100, "secondary"),
-        ("IBM Blue Jay 2033", 100000, 2000, "primary"),
-    ]
-    names = [r[0] for r in rows]
-    per = [r[1] / r[2] for r in rows]
-    y = np.arange(len(rows))[::-1]
+    # the two-proportion sample size, which reproduces the published
+    # 734,000 at a gap of one instance in five hundred
+    z_a, z_b = 1.959964, 0.841621
+    p1 = 0.75
+    gaps = np.array([1, 2, 3, 5, 10, 20], dtype=float) * 0.2   # per cent
+    n = []
+    for d in gaps:
+        p2 = p1 + d / 100.0
+        pb = (p1 + p2) / 2.0
+        v = (z_a * math.sqrt(2 * pb * (1 - pb))
+             + z_b * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (d / 100.0) ** 2
+        n.append(v)
 
-    ax.barh(y, per, height=0.42, color=ACCENTDIM, edgecolor=ACCENT,
-            linewidth=0.8)
-    ax.axvline(73, color=ACCENT, lw=1.2, ls=(0, (4, 3)))
-    ax.axvline(97, color=AMBER, lw=1.2, ls=(0, (4, 3)))
-    ax.text(75, 3.62, "colour code, $d=7$  (73)", fontsize=6.4, color=ACCENT)
-    ax.text(99, 3.32, "surface code, $d=7$  (97)", fontsize=6.4, color=AMBER)
+    ax.plot(gaps, n, "-o", color=ACCENT, lw=1.6, ms=5)
+    ax.axhline(500, color=AMBER, lw=1.2, ls=(0, (5, 3)))
+    ax.text(20.4, 520, "SWE-bench Verified: 500", ha="right", va="bottom",
+            fontsize=6.8, color=AMBER)
+    ax.axvline(0.2, color=TXTDIM, lw=0.8, ls=(0, (2, 3)))
+    ax.plot([0.2], [734000], "o", ms=6, color=ACCENT, mec=BG, mew=1.0,
+            zorder=6)
+    ax.annotate("one instance\n734,000 needed", xy=(0.2, 734000),
+                xytext=(2.6, 2.6e5), fontsize=6.8, color=TXT,
+                arrowprops=dict(arrowstyle="->", color=TXTDIM, lw=0.8))
 
-    for yy, v in zip(y, per):
-        ax.text(v + 2.2, yy, "%.0f" % v, va="center", fontsize=7.0, color=TXT)
+    ax.set_yscale("log")
+    ax.set_xscale("log")
+    ax.set_xlim(0.15, 26)
+    ax.set_ylim(200, 4e7)
+    ax.set_xticks(gaps)
+    ax.set_xticklabels(["%g" % g for g in gaps])
+    ax.set_xlabel("detectable gap, percentage points")
+    ax.set_ylabel("instances needed per system")
+    ax.set_title("The resolution budget")
+    save(fig, "fig_budget")
 
-    ax.set_yticks(y)
-    ax.set_yticklabels(names, fontsize=7.0)
-    ax.set_xlim(0, 120)
-    ax.set_xlabel("physical qubits per logical qubit  (implied)")
-    ax.set_title("What the roadmaps imply")
-    save(fig, "fig_roadmap.pdf")
+
+# ---------------------------------------------------------------------------
+def fig_splits():
+    fig, ax = plt.subplots(figsize=(4.6, 2.5))
+    style(ax)
+
+    names = ["Verified", "Lite", "Multimodal", "Test"]
+    neff = [0.33, 0.54, 0.44, 0.52]
+    sep = [0, 0, 0, 14]
+    pairs = [29, 29, 11, 23]
+    n = [500, 299, 301, 2294]
+
+    size = [40 + 160 * np.log10(p) for p in pairs]
+    colours = [AMBER if s == 0 else ACCENT for s in sep]
+    ax.scatter(neff, sep, s=size, color=colours, alpha=0.85,
+               edgecolor=BG, linewidth=0.8, zorder=5)
+    for i, nm in enumerate(names):
+        ax.annotate("%s\n$n=%s$, %d pairs" % (nm, "{:,}".format(n[i]),
+                                               pairs[i]),
+                    (neff[i], sep[i]), textcoords="offset points",
+                    xytext=(11, -4), fontsize=6.6, color=TXT)
+
+    ax.set_xlim(0.28, 0.72)
+    ax.set_ylim(-2, 17)
+    ax.set_xlabel("$n_{\\mathrm{eff}} / n$ at the top ten")
+    ax.set_ylabel("adjacent pairs separable")
+    ax.set_title("Irresolvability tracks convergence, not the benchmark")
+    save(fig, "fig_splits")
 
 
 if __name__ == "__main__":
-    fig_compare()
-    fig_cost()
+    fig_ladder()
+    fig_decomposition()
+    fig_nesting()
+    fig_discordance()
+    fig_ranges()
+    fig_funnel()
+    fig_contamination()
     fig_budget()
-    fig_decoder()
-    fig_roadmap()
+    fig_splits()

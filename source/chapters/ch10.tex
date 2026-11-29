@@ -1,0 +1,163 @@
+% =====================================================================
+%  Chapter 10 — What the tests say
+% =====================================================================
+
+\chapter{What the Tests Say}
+\label{ch:tests}
+
+\thispagestyle{opener}
+
+The result that will be quoted from this chapter is a zero. It needs its
+counter-test immediately beside it, or it will be quoted as something it
+is not.
+
+\section{Zero of twenty-nine}
+
+The exact paired McNemar test, applied to each adjacent pair in the top
+thirty of SWE-bench Verified, separates **none of the twenty-nine pairs**
+at $\alpha = 0.05$.
+
+The same holds on Lite. The same holds if you widen the comparison from
+adjacent ranks to rank distances of two, three, four and five: the count
+of separable pairs stays at **zero**.
+
+And the margin is not marginal. The **smallest adjacent p-value is
+0.545** --- a value so far from any threshold that no correction
+procedure could make it matter. There is no multiple-comparison problem
+here to solve. The signal is simply not there.
+
+\section{The counter-test, which is what makes it a diagnosis}
+
+A finding like this is easy to over-claim, and the obvious way to
+over-claim is to say that the benchmark cannot order anything. That
+would be wrong, and the anchor paper shows it with a counter-test.
+
+The **Test** split has **2,294 instances**, and its top 24 submissions
+range from **0.2\% to 52.6\%** resolved. Those are systems whose ability
+differs enormously. Run the identical test on them and **14 of 23**
+adjacent pairs separate, at a median gap of **42 instances**.
+
+The contrast is the finding:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Split & $n$ & $n_{\mathrm{eff}}/n$ & spread & separable pairs \\
+\midrule
+Verified & 500 & 0.33 & 8.8 pp & **0 of 29** \\
+Lite & 299 & 0.54 & 21.1 pp & **0 of 23** \\
+Multimodal & 301 & 0.44 & 18.3 pp & **0 of 11** \\
+Test & 2,294 & 0.52 & 52.4 pp & **14 of 23** \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{seamnote}{The claim, stated at its strongest}
+Irresolvability is a property of a \emph{converged comparison set}, not
+of the benchmark family. The same test, on the same harness, on the same
+kind of tasks, separates most adjacent pairs where ability still spans
+a range and separates none where it does not.
+\end{seamnote}
+
+This is what turns the result from a complaint into a diagnosis. It is
+not that SWE-bench is a bad benchmark. It is that SWE-bench has been
+used for two years to make a comparison that its instrument can no longer
+make, and the instrument does not say so.
+
+\section{All the pairs, and why adjacency is the right frame}
+
+Across all 435 pairs in the top thirty, **194 (44.6\%)** are separable
+uncorrected, and **41 (9.4\%)** survive Holm--Bonferroni correction over
+the whole family.
+
+That looks like a contradiction until you see what it means. Some pairs
+in the top thirty are far apart in rank and differ by many instances,
+and those separate easily. The adjacent ones differ by one instance and
+separate not at all. A leaderboard is read as a sequence of adjacent
+comparisons --- first place beat second place, second beat third --- and
+it is the adjacent comparisons that carry no signal.
+
+The anchor paper is careful about the order of operations here, and the
+care matters. The declared comparison family is the adjacent pairs, and
+the Holm correction is applied over that family. Under those rules the
+count is zero. The 194 and 41 are reported for the full set of pairs
+as a separate observation, with the explicit statement that the
+adjacent-pair count is zero either way.
+
+\section{Tiers, and what a leaderboard can honestly say}
+
+If adjacent comparisons are uninformative, the leaderboard should not
+present thirty ranks. The anchor paper proposes a replacement: three
+descriptive tiers, formed by walking the sorted ranking and starting a
+new tier whenever the next entry is separable from the current tier
+leader at $\alpha = 0.05$ under uncorrected comparisons.
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Tier & resolved instances & systems \\
+\midrule
+1 & 382--396 (76.4--79.2\%) & 8 \\
+2 & 362--378 (72.4--75.6\%) & 12 \\
+3 & 352--359 (70.4--71.8\%) & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Holm-adjusted p-values instead, both grouping rules give **19/11**
+groups, so two or three groups arise depending on the specification, and
+the paper is explicit that this is not a universal upper bound on
+distinguishable capability levels. Requiring non-significance against
+every current tier member gives the same 8/12/10 grouping under the
+uncorrected rule.
+
+The tiers are descriptive. Membership does not establish equivalence, and
+the bar in the tier figure spans the scores of every entry from which a
+given entry cannot be separated --- which is a score span, not a
+confidence interval and not a rank interval.
+
+\section{What the anchor paper does not claim}
+
+Three things, and the book will hold to the same three.
+
+It does not claim that the models are equal. It claims that the
+instrument cannot distinguish them at this sample size, with a stated
+discordance and a stated instance budget for doing better.
+
+It does not claim that the benchmark is worthless. The effective
+fraction across the whole pool is 0.94, and the benchmark remains a
+defensible instrument for comparing a strong system with a weak one.
+
+It does not claim that the fix is more instances. More instances would
+fix the resolution problem if the tasks were sound. Part~IV is about the
+cases where they are not.
+
+\begin{commonmyths}
+\item[\textbf{``The benchmark cannot order anything.''}] It cannot order
+the top thirty. On the Test split the same test separates 14 of 23
+adjacent pairs, and across the whole Verified pool the effective
+fraction is 0.94.
+
+\item[\textbf{``194 of 435 pairs separate, so the test does work.''}]
+The declared comparison family is the adjacent pairs, and the count
+there is zero, with a smallest p-value of 0.545. The separable pairs
+are the distant ones.
+
+\item[\textbf{``Three tiers is a stronger result than thirty
+ranks.''}} It is a more honest one. A tier says the instrument cannot
+distinguish within this group; it does not say the members are
+equivalent.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item None of the 29 adjacent pairs in the top thirty of Verified is
+separable, and the smallest adjacent p-value is 0.545.
+\item On the 2,294-instance Test split, where ability still spans a
+range, the same test separates 14 of 23 adjacent pairs.
+\item Irresolvability belongs to the converged comparison set, not to the
+benchmark family.
+\item Across all 435 pairs, 194 are separable uncorrected and 41 survive
+Holm; the separable ones are the distant ones.
+\item Three descriptive tiers replace the ranking, with the caveat that
+tier membership does not establish equivalence.
+\end{keytakeaways}

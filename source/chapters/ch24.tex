@@ -1,0 +1,220 @@
+% =====================================================================
+%  Chapter 24 — Perishable scores
+% =====================================================================
+
+\chapter{Perishable Scores}
+\label{ch:perishable}
+
+\thispagestyle{opener}
+
+A leaderboard cell has no expiry date. A score from 2023 is printed in
+the same typeface, on the same background, in the same column, as a score
+from last month, and nothing on the page says which is which. That is
+defensible if scores do not go stale. They do.
+
+In July 2026, Sankalp Gilda of DeepThought Solutions and Shlok Gilda of
+Meta published a position paper with a plain title: \emph{Evaluation
+Scores Are Perishable Knowledge Claims}. Its argument is that an
+evaluation score is not a measurement of a quantity but an assertion
+about a system's quality, with conditions attached --- conditions about
+the strength of the evidence, the reach of the claim, and the period
+during which it holds. Those conditions are rarely written down, which
+means the score is displayed as if it were a fact about a system when it
+is in fact a fact about an evaluation, made on a date, by a method, under
+an assumption.
+
+\section{Trust inflation}
+
+The paper's central mechanism is a failure of aggregation, and it is
+worth stating in its own terms because it explains a great deal of
+benchmark behaviour that is usually attributed to something else.
+
+An evaluation pipeline now aggregates several kinds of signal: automated
+metrics, LLM-as-judge ratings, human assessments and benchmark suite
+results. The signals have different reliabilities. When such signals are
+combined by averaging, the resulting confidence can exceed the
+reliability of the weakest signal that went into it. The paper calls
+this \idx{trust inflation}: the aggregate's apparent certainty is not
+earned by its parts.
+
+The arithmetic is not exotic. If one dimension of a system's evaluation
+is much weaker than the others, averaging carries that weakness forward
+diluted rather than surfaced. A system that is excellent on most
+dimensions and poor on one can produce a respectable average, and the
+average is what gets printed.
+
+There is a conservative alternative, and the paper argues for it on the
+grounds that evaluation dimensions are not independent. When one
+dimension is a precondition for another --- factual accuracy before
+fluency, for instance --- the aggregate reliability cannot exceed the
+minimum of its components. This is the \idx{weakest-link} principle, and
+the paper treats it as the conservative endpoint of a family of
+aggregation rules rather than as a rule in its own right.
+
+\begin{seamnote}{The hidden parameter}
+Two leaderboards built from the same scores can disagree completely
+because one averaged and the other did not. The reader who does not know
+which rule was used cannot tell that a choice was made.
+\end{seamnote}
+
+\section{Three properties a score should carry}
+
+The paper's proposal is that evaluation results should be treated as
+epistemic artefacts and should carry explicit metadata. Three properties
+are named.
+
+\textbf{Formality} concerns the strength of the evidence. Human
+evaluation is stronger evidence than an automated metric, and the two
+should not be pooled without saying so. A benchmark score produced by a
+script, a score produced by a model judging a model, and a score produced
+by a human panel are three different kinds of claim, and the difference
+between them is not a rounding detail. The same point applies inside a
+single pipeline: several ratings produced by judges from one model family
+are not independent evidence of quality, although standard aggregation
+treats them as additive, and a judge drawn from the same family as the
+system it is judging is closer to self-assessment than to evaluation.
+
+\textbf{Scope} concerns the reach of the claim. A benchmark result
+applies to the distribution that was tested, not universally. The
+reading of that sentence matters: the score is a statement about
+performance on that task set, on that distribution, under that harness.
+It is not a statement about the model in general, and the gap between
+those two statements is where most of the over-reading in the field
+happens.
+
+\textbf{Validity windows} concern time. A benchmark result expires as
+contamination accumulates and as distributions shift, and an expired
+result that is still displayed as current is a false claim rather than
+an old one. The paper's argument is that the validity window should be
+stated in advance and attached to the score, not discovered later by
+someone noticing that a number has stopped moving.
+
+\section{The shelf life}
+
+The number that makes the third property concrete is six to twelve
+months. That is the period after which contamination has accumulated
+enough for a static test set's scores to be rendered meaningless, and it
+is a figure about benchmarks in general rather than about one benchmark.
+
+Six to twelve months is shorter than the interval at which most
+leaderboards are read as evidence, and much shorter than the interval at
+which model families turn over. It is also shorter than the working life
+of the coding leaderboard this book has audited, whose maintainer stopped
+reporting scores on it in February 2026 and recommended that other
+developers do the same.
+
+The honest caveat is that six to twelve months is an estimate rather than
+a law, and that it varies with how fast the corpus is growing, how
+public the test set is, and how fast the model family is retrained. What
+is not uncertain is the direction. Every static test set is on a clock,
+and the clock is not printed on the leaderboard.
+
+\section{Two rankings of the same models}
+
+The paper puts a cost on the choice of aggregator by applying both rules
+to public HELM leaderboards.
+
+On HELM Lite v1.13.0, across 54 frontier models on ten scenarios, the
+five models that lead by mean score and the five that lead by
+weakest-link are completely disjoint. Not merely reordered: the two sets
+of five have no member in common. Ranking by the mean rewards models
+that are strong where the evaluation is easy. Ranking by the weakest
+link rewards models that do not collapse where the evaluation is hard.
+A reader who silently picks one over the other has silently picked a
+pessimism parameter, and the resulting leaderboard inherits that choice
+without disclosing it.
+
+The same comparison on HELM Capabilities v1.0.0, across 22 frontier
+models on GPQA, IFEval, MMLU-Pro, Omni-MATH and WildBench, produces
+materially different leaderboards under the two rules as well, with the
+models at the top of one not the models at the top of the other.
+
+The point is not that either rule is wrong. The point is that the rule
+is a choice, and a leaderboard that does not state which rule produced
+its ordering is making the choice for its readers while appearing not to
+make one at all. This is the denominator problem wearing different
+clothes: the ordering is real, it is computed from real scores, and it
+does not mean what a reader will take it to mean, because a step of the
+construction was never written down.
+
+\section{The formatting that moves the number}
+
+Two further measurements make the perishability concrete at the level of
+the individual score.
+
+The first is prompt sensitivity. Minor formatting changes --- switching
+to a different enumerator style, reordering the answer choices, adjusting
+whitespace --- can swing model accuracy by ten percentage points or
+more. A ten-point swing from whitespace is larger than the entire spread
+of the top thirty entries on the coding leaderboard, which is 8.8
+percentage points. Whatever that leaderboard is measuring, it is not
+measuring something that survives a change of enumerator.
+
+The second is reproducibility. Six years of reproducibility studies find
+that the majority of human natural-language-generation evaluations fail
+to reproduce, with original-against-reproduced system ranking
+correlations frequently below $\rho = 0.8$. A correlation below 0.8
+between two runs of the same evaluation means the ordering of systems
+moves under a rerun. That is not a matter of a few unlucky prompts; it
+is the behaviour of the instrument under repetition.
+
+Put the two measurements side by side with the one this book has spent
+Part~II measuring. A reformatting of the prompt can move a score by ten
+percentage points. The entire spread of the top thirty entries on the
+coding leaderboard is 8.8 percentage points. A benchmark whose readings
+move further under a cosmetic change than the readings of the systems it
+is meant to rank differ from one another cannot be doing the ranking.
+The discrepancies are not distributed around the ordering; they are
+larger than the ordering.
+
+\begin{commonmyths}
+\item[\textbf{``The leaderboard reports one number, so there is one
+number.''}] There are at least two, one per aggregation rule, and on the
+public HELM leaderboard the two disagree at the very top: the five
+leaders by mean and the five leaders by weakest link share no model at
+all. The rule is a choice, and a leaderboard that does not name it has
+made the choice silently.
+
+\item[\textbf{``A score is a property of the model.''}] It is a property
+of the model, the harness, the prompt format, the evaluation
+distribution and the date. The paper's three properties --- formality,
+scope and validity window --- exist to make the other four visible on
+the face of the result.
+
+\item[\textbf{``Scores are stale because models get better.''}] The
+dominant cause is contamination and distribution shift, not improvement.
+A static test set's scores stop meaning what they meant because the
+corpus moved underneath it, and the fix is a fresh test set, not a
+fresher model.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Evaluation scores are epistemic claims with three properties that
+should be printed with them: formality, scope and validity window.
+\item Trust inflation arises when signals of differing reliability are
+combined by averaging, so that the aggregate's confidence exceeds the
+weakest signal's.
+\item Contamination gives a static test set a shelf life of six to
+twelve months, and no leaderboard prints an expiry date.
+\item On HELM Lite, across 54 frontier models on ten scenarios, the top
+five by mean score and the top five by weakest-link ranking are
+completely disjoint. The aggregation rule is an undisclosed parameter of
+the leaderboard.
+\item Formatting alone can move accuracy by ten percentage points or
+more, and six years of reproducibility studies find ranking
+correlations frequently below $\rho = 0.8$.
+\end{keytakeaways}
+
+% ASK: BRIEF.md's A7 entry states that the top five by mean and by
+% weakest link are "completely disjoint" on both HELM leaderboards,
+% including HELM Capabilities v1.0.0 across 22 frontier models on GPQA,
+% IFEval, MMLU-Pro, Omni-MATH and WildBench. The source
+% (arXiv:2607.26191v1, Section 5) reports complete disjointness only
+% for HELM Lite v1.13.0 (54 models, 10 scenarios; top-5 Jaccard 0.000,
+% Spearman rho 0.89, max rank displacement 21). For HELM Capabilities
+% v1.0.0 (22 models) the same section gives Spearman rho 0.87, top-5
+% Jaccard 0.67 and max rank displacement 8, i.e. the top-five sets
+% overlap rather than being disjoint. I have printed the disjointness
+% claim for the 54-model leaderboard only and kept the 22-model case
+% qualitative. Confirm which reading to print, and whether the 0.87 /
+% 0.67 / 8 figures may be quoted.

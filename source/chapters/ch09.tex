@@ -1,0 +1,144 @@
+% =====================================================================
+%  Chapter 9 — The paired test
+% =====================================================================
+
+\chapter{The Paired Test}
+\label{ch:paired}
+
+\thispagestyle{opener}
+
+A leaderboard compares two systems by comparing their totals. This is a
+mistake that most people make without noticing, and it is worth
+explaining exactly why before showing what happens when it is corrected.
+
+\section{Why totals are the wrong instrument}
+
+Suppose system A solves 396 instances and system B solves 394. If the
+two systems solved their instances independently, at random, from the
+same pool, what would you expect?
+
+You would expect them to agree on very few. With 500 instances and two
+systems each solving about 395, the expected overlap would be around
+310, and the expected number of instances where they differ would be
+around 85. A two-instance difference would be unremarkable.
+
+But the systems are not independent. They are solving the same
+benchmark, and the benchmark has a structure: some instances are easy
+for every system and some are hard for every system. Two frontier
+systems will agree on far more than chance, because they are both good
+at the easy ones.
+
+This is exactly what the anchor paper measures when it reports the
+median discordance: **61 instances** where the systems disagree on
+Verified, and 57 on Lite, for adjacent pairs in the top thirty. The
+median gap between those same pairs is **one instance**.
+
+So the situation at the top of this leaderboard is a two-instance
+difference in totals, set against sixty-one instances of genuine
+disagreement. The totals are a very lossy summary of the underlying
+data, and the loss is systematic: the lossy summary is precisely the part
+where the systems are alike.
+
+\begin{seamnote}{The whole problem in two numbers}
+Adjacent systems in the top thirty of SWE-bench Verified differ, in
+total, by a median of **one instance out of five hundred** --- and they
+disagree on a median of **sixty-one instances**. The leaderboard
+reports the first number. The second is what the first one is made of.
+\end{seamnote}
+
+\section{What a paired test does}
+
+The fix is to stop summarising and start comparing. Both systems were
+graded on the same instances by the same harness, so you can put the
+paired verdicts side by side and look at where they differ.
+
+The standard tool is the **McNemar test**. For a pair of systems, each
+instance falls into one of four categories: both resolve it, neither
+resolves it, only the first resolves it, only the second. The test asks
+whether the two discordant counts --- the instances only the first solved
+and the instances only the second solved --- are balanced.
+
+If A resolves ten instances that B does not, and B resolves twelve that A
+does not, that is a difference of two, and the test asks whether such an
+imbalance would arise by chance given the discordance. With sixty-one
+discordant instances, a two-instance imbalance is nowhere near
+significant.
+
+This is the right test for this situation and it is not a subtle
+choice. An unpaired comparison of two proportions with the same
+discordance would be badly underpowered, because it throws away the
+pairing --- the fact that both systems saw the same instance --- and
+with it most of the information.
+
+\section{The exact test, and why it matters here}
+
+The anchor paper applies the \emph{exact} McNemar test, which means it
+computes the null distribution exactly rather than approximating it with
+a chi-squared statistic. With discordant counts in the tens, the
+approximation is poor, and the approximation is exactly the kind of
+shortcut that produces a comfortable answer.
+
+The test is applied to each adjacent pair in the top thirty, which is the
+comparison a leaderboard invites a reader to make. Adjacent means
+adjacent: rank 1 against rank 2, rank 2 against rank 3, and so on for
+twenty-nine pairs.
+
+\begin{deeper}{Why adjacent pairs and not all pairs}
+A leaderboard invites the comparison \emph{is this one better than
+that one}, which is most naturally read as adjacent ranks. It also
+invites the reader to assume that a chain of adjacent wins implies a
+total order --- that if A beats B and B beats C then A beats C. The
+anchor paper reports both: all 435 pairs in the top thirty, and the 29
+adjacent ones. The result is instructive, and Chapter~\ref{ch:tests}
+takes it up.
+\end{deeper}
+
+\section{What the test asks, and what it does not
+
+The test asks whether a difference in the discordant counts is larger
+than chance would produce.
+
+It does not establish that the two systems are equal. That is the
+single most important caveat in this book, and the anchor paper states it
+in three separate places: non-rejection does not establish equivalence
+or non-inferiority; no practical equivalence margin was specified; and
+non-significance is not transitive.
+
+A test that fails to reject is a test that did not find a difference.
+It is not a test that found the absence of one. If you want to claim two
+systems are equivalent, you need a different design: you need to say in
+advance what size of difference you would consider practically
+irrelevant, and then design an experiment capable of detecting a
+difference that large. The anchor paper notes that detecting a 0.2
+percentage-point gap --- one instance in five hundred --- at a 75\%
+baseline with 80\% power requires about **734,000 instances** per system.
+That figure is Chapter~\ref{ch:tiers}.
+
+\begin{commonmyths}
+\item[\textbf{``If the test cannot tell them apart, they are the
+same.''}] No. The test says the instrument cannot resolve them at this
+sample size. The two systems may differ substantially on the 164
+instances they do disagree about; the test simply cannot show you by
+how much.
+
+\item[\textbf{``Unpaired would be fine here.''}] It would be worse, and
+much worse. Discarding the pairing discards the shared structure of the
+benchmark and throws away most of the power.
+
+\item[\textbf{``Exact versus approximate hardly matters.''}} With
+discordant counts in the tens it matters a great deal, and the exact
+test is cheap.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Adjacent systems differ, in total, by a median of one instance out
+of five hundred, while disagreeing on a median of sixty-one.
+\item The McNemar test compares the discordant counts directly, using
+the pairing that the common instance set provides.
+\item The exact test is the right one at these discordance levels; the
+chi-squared approximation is poor and would favour a convenient answer.
+\item Non-rejection is not equivalence, and non-significance is not
+transitive.
+\item Detecting a one-instance difference would take about 734,000
+instances per system.
+\end{keytakeaways}

@@ -1,0 +1,182 @@
+% =====================================================================
+%  Chapter 3 — August 2024: 93 developers, 1,699 samples, 500 kept
+% =====================================================================
+
+\chapter{Ninety-Three Developers, Sixteen Hundred and Ninety-Nine
+Samples, Five Hundred Kept}
+\label{ch:curation}
+
+\thispagestyle{opener}
+
+In August 2024 OpenAI published a subset of SWE-bench and called it
+SWE-bench Verified. The name promises a stronger claim than it could
+keep, and the way it was made is the reason the benchmark ended where
+it did.
+
+\section{The problem in one sentence}
+
+The original benchmark's tasks were not all fair, and the unfairness was
+not uniform. Some tasks were impossible because their tests were
+malformed; some were ambiguous because their issue statements admitted
+several readings; some failed for reasons that had nothing to do with
+the model.
+
+The obvious response is to throw the unfair tasks out. That is what
+OpenAI did, at considerable expense, and it is the single most important
+decision in the benchmark's history.
+
+\section{Ninety-three developers and a rubric}
+
+The annotation campaign was run with **93 software developers experienced
+in Python**. They were not necessarily prior experts in the twelve
+repositories the benchmark draws from, and they were given time to
+familiarise themselves with each codebase they worked on. Fifty samples
+were hand-labelled first, to a high degree of confidence, to serve as
+the onboarding test; every prospective annotator had to pass it before
+being allowed to label anything.
+
+Each sample was scored on two criteria, and each criterion used a
+four-point ordinal scale in increasing severity, where 0 and 1 are minor
+and 2 and 3 are severe:
+
+\begin{enumerate}
+\item whether the issue description was underspecified, and hence unfair
+to test on;
+\item whether the FAIL\_TO\_PASS unit tests filtered out valid
+solutions.
+\end{enumerate}
+
+Annotators also estimated the difficulty of each sample, by how long it
+would take a developer to decide on and implement a solution assuming
+the sample was sound. And there was a free-text field for other major
+issues, with a worked example: if the FAIL\_TO\_PASS tests were easily
+gamed, an invalid solution could be marked as correct.
+
+\section{Three labels, and the worst one wins}
+
+Each sample was **labelled three times**, by separate annotators. The
+ensemble rule was to take the **highest severity** among the three.
+
+That is a deliberately conservative choice, and it is worth being exact
+about what it buys and what it costs. It buys confidence: a sample
+survives only if no annotator found it severe, which is a strong
+guarantee. It costs false positives: a single over-strict annotator can
+remove a perfectly good sample.
+
+OpenAI said so at the time. Given the ensembling method, filtering out
+a sample is equivalent to filtering it out if any single annotator of
+three flagged an issue. This approach leads to a higher false-positive
+rate in removing samples, but helps increase our confidence in sample
+quality for the final dataset.
+
+\section{What the annotation found}
+
+The results are the numbers that explain everything afterwards.
+
+> **38.3\%** of samples were flagged for underspecified problem
+> statements, and **61.1\%** were flagged for unit tests that may
+> unfairly mark valid solutions as incorrect.
+
+> Overall, our annotation process resulted in **68.3\%** of SWE-bench
+> samples being filtered out.
+
+Two thirds of the benchmark, removed in one campaign, because a majority
+of its tasks had at least one of the three defects from the previous
+chapter. That is a striking figure and it deserves to be read carefully.
+It is not a claim that two thirds of SWE-bench was broken. It is a claim
+that two thirds of it was \emph{ambiguous in a way that a careful reader
+could detect}, and that OpenAI preferred to remove all of it rather
+than keep the parts that were fine.
+
+This is the point at which the book's argument becomes visible. A
+benchmark in which two thirds of the items are removed for ambiguity,
+and in which the removal is complete rather than partial, is a
+benchmark whose remaining items have been selected to be
+\emph{unambiguous}. The curation was doing exactly what it was designed
+to do.
+
+\section{How the five hundred were chosen}
+
+The construction is worth a paragraph, because it shows the trade-off
+that was made. OpenAI included as many samples as possible with
+difficulty in the one-to-four-hour and over-four-hour bands, and then
+sampled the remainder at random, arriving at **500 samples**.
+
+The difficulty stratification is visible in the released subsets: the
+'easy' subset is **196** tasks estimated at under fifteen minutes, and
+the 'hard' subset is **45** tasks estimated at over an hour. The
+difficulty distribution was estimated from the 1,699 annotated samples,
+compared against 231 random samples of SWE-bench Lite, and it shifted
+markedly: the original benchmark skewed easy, and Lite skewed easier
+still, while Verified skews harder.
+
+There is a mechanical difference between the two ways of moving the
+distribution, and OpenAI says so explicitly. SWE-bench Lite subsampled
+the original dataset to make the benchmark easier, whereas SWE-bench
+Verified attempts to remove infeasible samples from the dataset. One
+takes the distribution and moves the threshold; the other takes the
+distribution and deletes the tail. The second is harder to do well, and
+it is the one that was done.
+
+\section{What the first models did with it}
+
+SWE-bench Verified superseded the original SWE-bench and SWE-bench Lite
+test sets. OpenAI also released its human annotations for \emph{all} the
+SWE-bench samples, which is what makes the difficulty stratification and
+the later audits possible.
+
+GPT-4o resolved **33.2\%** of the new set. The best-performing
+open-source scaffold, Agentless, doubled its previous score of 16\% on
+the original benchmark. For context, at the start of August 2024 the
+top agents on the leaderboard were scoring 20\% on SWE-bench and 43\%
+on SWE-bench Lite.
+
+\section{And then it stopped working}
+
+Here is the thing about the 33.2\%. The curation took a benchmark whose
+tasks were two thirds ambiguous and turned it into one whose tasks were
+selected to be unambiguous, and the effect was immediate and large. GPT-4o
+scored 33.2\% on a set that had been carefully made harder.
+
+Eighteen months later, the score was 80.9\%, and the benchmark's own
+creator had stopped reporting it.
+
+\begin{seamnote}{What the curation bought}
+The decision to filter out everything ambiguous, at the cost of
+two thirds of the dataset, is the reason the benchmark gave a clean
+signal for a while. It is also the reason it eventually gave none at
+all, and Chapter~\ref{ch:retire} is the story of how the same two facts
+--- the curation was thorough, and the benchmark was useful --- turned
+into a benchmark that could not separate the systems using it.
+\end{seamnote}
+
+\begin{commonmyths}
+\item[\textbf{``Curation is what made the benchmark reliable.''}] It
+made the benchmark reliable \emph{about the tasks}. Reliability about
+the tasks and discriminative power between systems are different
+properties, and the second one decayed.
+
+\item[\textbf{``68.3\% filtered out means the benchmark was
+bad.''}] It means the benchmark was three times better after the
+campaign than before it. The benchmark that was released in August 2024
+was a better instrument than the one it replaced.
+
+\item[\textbf{``Three annotators and the worst label wins is
+conservative but fine.''}] It is conservative in the right direction for
+fairness and in the wrong direction for coverage, and Chapter~\ref{ch:fourways}
+shows which of the two directions turned out to matter more.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Ninety-three Python-experienced developers annotated 1,699 random
+samples; each was labelled three times and the highest severity won.
+\item 38.3\% of samples had underspecified statements and 61.1\% had
+tests that could unfairly reject valid solutions; 68.3\% were filtered
+out in total.
+\item The remaining 500 skew deliberately hard: 196 tasks under fifteen
+minutes, 45 over an hour.
+\item The curation was thorough, expensive and correct, and it is the
+reason the benchmark worked at all --- for a while.
+\item GPT-4o scored 33.2\% on the new set. Eighteen months later the
+score was 80.9\% and the benchmark had been retired by its own creator.
+\end{keytakeaways}

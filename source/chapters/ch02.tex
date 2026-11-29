@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 2 — How a GitHub issue becomes a task
+% =====================================================================
+
+\chapter{How a GitHub Issue Becomes a Task}
+\label{ch:task}
+
+\thispagestyle{opener}
+
+A benchmark is a machine for turning the world into a table of numbers,
+and the interesting part is always what the machine throws away.
+
+SWE-bench throws away a great deal. It takes a real bug report from a
+real repository, throws away the conversation, the people, the
+back-and-forth, the half-finished attempts, the abandoned branches and
+the four months of discussion that preceded the fix, and keeps two
+things: the issue text and the repository state at the moment before
+the fix. Everything else has to be reconstructed by a model that has
+never seen the repository.
+
+What it keeps, and what it adds, is the subject of this chapter. The
+details matter, because they are the details that later turn out to
+matter enormously: a task that is fair is a task whose issue text
+contains everything the grader will require.
+
+\section{Twelve repositories and a pull request}
+
+The original benchmark, by Jimenez and colleagues at Princeton, draws
+every sample from a resolved GitHub issue in one of **twelve
+open-source Python repositories**. Each issue is paired with the pull
+request that resolved it, and the pull request contributes two things:
+the code that fixes the problem, and the unit tests that verify the
+fix.
+
+Those tests come in two families, and the distinction is the hinge of
+everything that follows.
+
+\textbf{FAIL\_TO\_PASS} tests are the ones that fail on the unmodified
+codebase and pass once the fix is applied. They are the tests that
+actually check the issue was resolved. If a model produces a patch and
+the FAIL\_TO\_PASS tests all pass, the model has, in the benchmark's
+terms, solved the problem.
+
+\textbf{PASS\_TO\_PASS} tests are the ones that pass both before and
+after. They exist to check that the patch did not break anything else.
+A model that fixes the bug by deleting a test suite will fail them.
+
+\begin{seamnote}{The rule that decides everything}
+The model never sees the tests. It receives the issue text and the
+repository state before the fix, and produces a patch. The harness then
+applies that patch to a fresh copy of the repository and runs both test
+families. The model passes an instance only if \emph{every} test passes.
+\end{seamnote}
+
+That last condition is where the benchmark's strictness lives, and also
+where its fragility lives. Every test is a veto. A single test that
+checks an implementation detail the issue text never mentioned will
+reject a patch that is functionally correct, and the benchmark will
+score it as a failure.
+
+\section{The gold patch}
+
+The pull request's own code change is called the **gold patch**: the
+human-written fix that serves as the ground truth. It is what a
+correct solution is supposed to look like, and it is not used to grade
+anything directly.
+
+It is used for three other things, and the third of them is the reason
+this chapter exists.
+
+First, the FAIL\_TO\_PASS and PASS\_TO\_PASS tests are derived from it,
+so the gold patch defines what the benchmark is asking for. Second, it is
+used to check whether a model produced a genuinely equivalent fix or
+merely something that satisfies the tests --- a distinction that matters
+for auditing but not for scoring. Third, and decisively, the gold patch
+is a piece of text that exists publicly, in a public repository, and
+that every frontier model has been trained on.
+
+\section{What the benchmark is for}
+
+SWE-bench was built to answer a question with teeth: can a language model
+resolve a real GitHub issue? Not a toy problem, not a unit test written
+for the purpose, but a bug that a person filed, in a codebase that
+other people depend on.
+
+That ambition is the source of both its value and its problems. A
+benchmark made of toy tasks can be gamed, and the toy versions of this
+benchmark were gamed within months. A benchmark made of real tasks
+cannot be gamed in the same way, because the real tasks are not
+well-specified, and the specification gap is exactly where the
+difficulty and the unfairness live.
+
+\section{The three problems OpenAI found in the original}
+
+When OpenAI evaluated SWE-bench for use in its Preparedness Framework in
+2024, it found that the benchmark systematically \emph{under}reported
+capability, for three identifiable reasons.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{Overly specific unit tests.}] Some tests assert
+implementation details rather than behaviour. A test that checks that the
+fix uses a particular internal variable name, or a particular loop
+structure, rejects a correct fix that does the same thing more cleanly.
+
+\item[\textbf{Underspecified task statements.}] Some issue texts admit
+several valid readings, and the tests cover only one of them. The model
+is not wrong; it is differently right, and it is marked wrong.
+
+\item[\textbf{Environment-dependent failures.}] Some tests pass on one
+operating system or one Python version and fail on another. The task
+then measures the harness's container rather than the model.
+\end{description}
+
+None of these is a scandal. All three are ordinary consequences of
+building an evaluation out of real software. The interesting question is
+what happened when the benchmark's own maintainer tried to remove them.
+
+\section{The harness, and what it publishes}
+
+The grading is done by an official harness, and this matters more than it
+might appear. Because every submission is graded by the same harness on
+the same instances, the per-instance verdicts are comparable across
+submissions. That is the licence for the paired statistical tests in
+Part~II: a McNemar test is only meaningful if both systems were
+measured on the same items under the same conditions.
+
+And the verdicts are published. The SWE-bench team releases
+open-sourced predictions and execution results, so for each submission
+you can obtain the list of instances it resolved and the list it did
+not.
+
+That is the fact on which this entire book rests. Almost nothing else
+in AI can be checked from the outside. A frontier model's weights are
+not published, its training data is not published, its evaluation
+harness is not published, and its test sets are usually proprietary. When
+a lab reports a score, there is nothing behind the number that a reader
+can interrogate.
+
+Here there is. The leaderboard is not a claim. It is a dataset.
+
+\begin{commonmyths}
+\item[\textbf{``SWE-bench Verified is 500 easy tasks.''}] It is 500
+curated tasks, and the curation removed 68.3 per cent of what it
+annotated, with the express intention of making them harder to solve
+without being impossible. Chapter~\ref{ch:curation} tells that story in
+full.
+
+\item[\textbf{``A model passes a task when it fixes the bug.''}] It
+passes when every FAIL\_TO\_PASS and PASS\_TO\_PASS test passes. Those
+are not the same predicate, and the gap between them is where this book
+lives.
+
+\item[\textbf{``The gold patch is the answer key.''}] It is a reference
+solution, and it is published on the public internet, in a repository
+that model providers scrape. Chapter~\ref{ch:goldpatch} follows what
+that does to the score.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Every sample is a resolved GitHub issue from one of twelve
+open-source Python repositories, paired with the pull request that fixed
+it.
+\item Two test families: FAIL\_TO\_PASS checks the fix, PASS\_TO\_PASS
+checks that nothing else broke. Every test is a veto, and the model never
+sees either.
+\item The gold patch is the human-written reference fix. It is public, and
+that will matter.
+\item The original benchmark's three defects --- overly specific tests,
+underspecified statements, environment-dependent failures --- all
+understate capability.
+\item Because one official harness grades every submission on the same
+instances, and the per-instance verdicts are published, the leaderboard
+can be audited rather than merely believed.
+\end{keytakeaways}

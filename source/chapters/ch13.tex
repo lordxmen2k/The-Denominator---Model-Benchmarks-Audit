@@ -44,13 +44,42 @@ Median over models with two or more scaffolds & & 78 instances (15.6 pp) \\
 \end{tabular}
 \end{center}
 
-Read the table with the direction of travel in mind. At a fixed model,
-substituting one scaffold for another moves the score by a median of 78
-instances. At a fixed scaffold, substituting one model for another moves
-it by a median of 60. Those two numbers are the same order of magnitude,
-and they are the same order of magnitude as the 8.8-point spread of the
-top thirty, which is the spread the leaderboard prints and the industry
-argues about.
+The construction is simple and worth stating, because it is the
+construction that the rest of this part rests on. A model's range is the
+difference between its best and its worst cell: the spread of the
+resolved-instance counts of every scaffold that model was submitted
+with. The median is taken over the models that have at least two
+scaffolds, since a model with one scaffold has a range of zero by
+construction and would pull the median down for no reason. The
+percentage points are those same instance ranges expressed against the
+500-instance denominator.
+
+Note the asymmetry in the two medians. At a fixed model, substituting
+one scaffold for another moves the score by a median of 78 instances. At
+a fixed scaffold, substituting one model for another moves it by a
+median of 60. The loop is, on this grid, at least as much of a nuisance
+as the model is, and both are the same order of magnitude as the 8.8
+points that the leaderboard prints and the industry argues about.
+
+\section{What a mixed comparison costs}
+
+The ranges have an immediate consequence for the comparison the
+leaderboard actually makes. A row for a model is one cell: one model,
+one scaffold, one date. A comparison between two rows is therefore a
+comparison between two cells, and the gap between them contains two
+terms and not one: the difference between the two models, and the
+difference between the two scaffolds.
+
+Nobody can say how much of any particular gap is which, because the row
+records neither scaffold nor model in machine-readable form. The
+alternative reading is worse: the gap might be almost entirely
+scaffold, in which case a leaderboard row two places above another is
+saying very little about the model that produced it.
+
+This is why the ranges are worth computing at all. They set a floor on
+the nuisance term. When the gap between two rows is smaller than the
+scaffold term at the same model, the ordering of those two rows is not
+a statement about the models.
 
 \section{The floor under the ranges}
 
@@ -100,6 +129,13 @@ offset and a model offset, and that the two offsets are of the same
 order of magnitude. The scaffold effect is not a footnote to the model
 effect. It is the same size.
 
+There is a second thing the fit settles, and it is the more useful one.
+If the two effects were the same size, the leaderboard's rows would be
+uninformative about models in general. If the scaffold effect were
+negligible, the rows would be usable for model comparison even though
+the record is poor. The fit says the first, and it says so with a
+caveat attached.
+
 The caveats are not decorative. These are observational associations on a
 sparse core, not causal effects and not fractions of variance explained.
 Team effort is confounded with the scaffold, because the teams who build
@@ -126,6 +162,16 @@ what they would need to subtract is a function of the model as well as of
 the scaffold, for reasons that Chapter~\ref{ch:interaction} will give in
 detail.
 
+One more piece of evidence belongs here, because it changes what the
+ranges mean. In the frontier band, systems resolve overlapping sets of
+instances far more than their scores imply: the nesting coefficient
+there is 0.935 against a score-implied baseline of 0.774, an excess of
++0.161. The leaders are not solving disjoint sets of problems. So a wide
+range at fixed model is at least partly a redistribution of which
+instances were solved, rather than a difference in how many problems
+the system can do at all. The spread is real; what it is a spread of is
+not what a reader would guess.
+
 What the leaderboard therefore cannot say is any of the following: which
 model is better; which scaffold is better; and, most importantly, that
 two rows ordered one above the other are ordered because of anything a
@@ -142,15 +188,13 @@ middle two are the instrument's own properties. The third is the one
 that appears on the leaderboard.
 
 \begin{commonmyths}
-\item[
-\item[\textbf{``Scaffolds matter more than models.''}]
- The fit gives a
+\item[\textbf{``Scaffolds matter more than models.''}] The fit gives a
 scaffold-effect range of 37.6 percentage points against 47.9 for models,
 a ratio of 0.78. The claim is not about which is larger. It is about
 what a leaderboard that prints only the pair can separate at all.
 
-\item[\textbf{``$R^2 = 0.989$ means the scaffold explains 98.9 per cent of the score.''}]
- It is the fit of a two-way additive model on 20 cells,
+\item[\textbf{``$R^2 = 0.989$ means the scaffold explains 98.9 per cent
+of the score.''}] It is the fit of a two-way additive model on 20 cells,
 10 scaffolds and 7 models, and these are observational associations on
 a sparse core with team effort and co-optimisation confounded, not
 causal effects and not fractions of variance explained.

@@ -46,6 +46,24 @@ splits, spanning 2023 to 2025, and on the Verified split they range from
 did not yet exist, in a year when the harness did not have the shape it
 has now, sit in the same table as the systems at the top of it.
 
+\section{Why the same pair was submitted twice}
+
+The record does not say why a pair appears more than once, and the
+answer changes what the repeat means.
+
+A re-run under a new harness version is a different configuration
+entirely, and its gap from the earlier run measures the harness change.
+A re-run under an unchanged configuration is a replicate, and its gap
+measures the noise of the stack. A resubmission after a fix to the
+submitter's own tooling is a correction of a previous measurement, and
+its gap measures the error. A dated series from one team is a time
+series, and its gaps are a trend.
+
+Read as one number, the five ranges of 13, 15, 27, 41 and 116 instances
+mix these readings together. The leaderboard carries the date, which is
+enough to sort them, and carries nothing else, which is enough to
+prevent them from being interpreted.
+
 \section{The floor against the spread}
 
 Compare the floor with what the leaderboard prints. The median distance
@@ -59,6 +77,11 @@ not a statement that the top thirty are indistinguishable. It is a
 statement about the instrument: a difference of a few instances between
 two entries may be a difference of date, and the reader has no way to
 know, because the reader has no way to know what was run.
+
+For scale, the median gap between two adjacent ranks in the top thirty
+is one instance. The step the leaderboard asks a reader to take as a
+meaningful distinction is one instance; the noise of the instrument is
+twenty-seven.
 
 \begin{seamnote}{The sentence this part turns on}
 A leaderboard entry is a snapshot of a configuration, and the
@@ -81,8 +104,13 @@ field has to an ordering that means something. They are descriptive
 groups built by comparing each entry to the current tier leader, and
 they exist precisely because the ranks between their members are not
 separable. A configuration moving between them on a different date means
-the tier a reader is invited to place trust in is partly a statement
+the group a reader is invited to place trust in is partly a statement
 about when the submission was made.
+
+The descriptive tiers at the very top are narrower still: 382 to 396
+resolved instances for 8 systems, 362 to 378 for 12, 352 to 359 for 10.
+A configuration that moves 116 instances can leave that tiered region
+altogether and come back.
 
 The three scores also tell a story about how much work the loop does. The
 same weights, the same issue set, the same harness: 198, then 277, then
@@ -103,6 +131,13 @@ The artefact records none of that. Which is why the floor has to be
 taken from observation rather than from design: the 13, 15, 27, 41 and
 116 are the only evidence available about how far apart two entries of
 the same nominal configuration can land.
+
+For scale, the median discordance between two systems on the Verified
+split, the number of instances on which they disagree, is 61. The
+largest distance between two submissions of the same configuration, 116
+instances, is of the same order as the disagreement between two
+different systems. The instrument cannot distinguish a change of
+configuration from a change of day.
 
 \begin{deeper}{Go deeper: what a scaffold version is}
 A scaffold is not one thing. It is a loop, a set of tools with schemas,

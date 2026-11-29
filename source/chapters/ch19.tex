@@ -1,5 +1,216 @@
-% placeholder
-\chapter{Placeholder 19}
-\label{ch:placeholder19}
+% =====================================================================
+%  Chapter 19 — The gold patch
+% =====================================================================
 
-Stub.
+\chapter{The Gold Patch}
+\label{ch:goldpatch}
+
+\thispagestyle{opener}
+
+SWE-bench problems are drawn from public GitHub repositories. The
+**gold patch** --- the human-written fix that serves as the ground truth
+--- is a file in one of those repositories, in the same commit history as
+the issue it closes. It is not a secret. It is not held back. It is on the
+public internet, in a public repository, and every model provider that
+scrapes GitHub has it.
+
+In February 2026 OpenAI reported what that does to a benchmark built this
+way. All of the frontier models tested could reproduce the gold patch, or
+verbatim problem-statement specifics, for certain tasks. The models that
+had seen the problems were more likely to succeed, because they had the
+extra information they needed to pass the underspecified tests.
+
+That sentence contains the whole mechanism of the failure, and it is worth
+taking apart. An underspecified task is a task with a gap in it: the issue
+text does not say everything the hidden tests require. For a model that has
+never seen the problem, the gap is a wall. For a model that has seen the
+problem, the gap is filled --- not by reasoning but by recall --- and the
+model walks through where an ordinary model cannot.
+
+\begin{seamnote}{The mechanism in one step}
+Exposure supplies the specification the task withholds. The score then
+reports recall where the reader expects capability.
+\end{seamnote}
+
+\section{What OpenAI found}
+
+The finding is in the post of 23 February 2026, and it is stated in two
+parts. The first is the observation: all of the frontier models tested
+were able to reproduce the original human-written bug fix used as the
+ground-truth reference, the gold patch, or verbatim problem-statement
+specifics for certain tasks. The second is the consequence: models that
+had seen the problems were more likely to succeed, because they had the
+additional information needed to pass the underspecified tests.
+
+Both halves matter, and the second is the one that converts a curiosity
+into a diagnosis. Reproducing a patch you have seen is not evidence of
+competence; it is evidence of exposure. OpenAI's inference is that the
+models had seen at least some of the problems and solutions during
+training, and that the extra information they carried from training was
+exactly the information the task withheld.
+
+This is a different failure from the defective tasks of
+Chapter~\ref{ch:fourways}, and the difference is the point of this
+chapter. A defective task is unfair to every model equally. A
+contaminated task is unfair to the models that have not seen it, and
+generous to the ones that have. A defect of this kind is not visible in the
+score, because the score is computed from the model's behaviour, and the
+behaviour is genuinely better --- the model really did produce a working
+patch. What the score cannot report is that the patch was available in
+advance.
+
+The conclusion OpenAI draws from the two findings together is stated in
+its own words: improvements on SWE-bench Verified no longer reflect
+meaningful improvements in real-world software development ability;
+they increasingly reflect how much the model was exposed to the benchmark
+at training time. That is the whole claim of this chapter in one
+sentence, and it is a claim about the instrument. Nothing in it says that
+the models did not improve; it says that the instrument has stopped
+being able to tell.
+
+\section{Contamination is a specification source}
+
+It is worth being precise about the mechanism, because it explains why
+this failure is not fixed by more curation.
+
+Chapter~\ref{ch:fourways} set out four ways to break a task. Three of them
+understate capability, and they do so by making a correct answer
+unreachable: the test vetoes a fix the task never excluded, or the prompt
+withholds a requirement the test enforces. Those defects can be repaired
+by rewriting the task.
+
+Exposure attacks the same gap from the other side. The underspecified
+prompt and the gold patch together specify the task completely --- the
+prompt gives the issue, the gold patch gives the intended fix, and
+together they determine the requirements that the hidden tests enforce.
+A model that has seen both does not need to reconstruct the specification.
+It reads it off the training data.
+
+The consequence is that the benchmark cannot distinguish, by any amount of
+curation, between a model that has inferred the missing requirement and a
+model that has memorised it. Curation cannot close a gap that the model
+carries with it. Chapter~\ref{ch:fourways} noted that an underspecified
+task is fair to a model that has seen the answer; this chapter is the
+other half of that sentence.
+
+\section{Contamination is not benchmaxxing}
+
+The literature is careful about a distinction here, and so is this book,
+because the two are routinely conflated.
+
+**Benchmaxxing** is the case where a system is optimised toward a
+benchmark without having seen its test set: the score goes up because the
+system was tuned on the leaderboard, on the metric, on the failures. It
+is a property of the evaluation loop, and it is visible in the
+development history.
+
+**Benchleaking** is the case where a benchmark's own test examples enter
+the training data, so that a score reflects recall rather than
+capability. It is a property of the corpus, and it is invisible in the
+development history: nothing was tuned to the benchmark, and the benchmark
+was never discussed.
+
+SWE-bench's curators thought about the first of these in 2024. Annotators
+in the curation could flag other major issues, such as easily gamed tests,
+which is the benchmaxxing side of the ledger. The contamination side is
+the one nobody was looking for, because it is not a property of the
+benchmark's design; it is a property of the world's copy of the benchmark.
+
+\section{How much of it there is}
+
+There is a separate measurement of the same phenomenon, in base models
+rather than in frontier agents, and it is worth having because it removes
+the objection that contamination is a story about closed models and
+private corpora.
+
+Using few-shot continuation on 20 benchmarks across four public base
+models, the benchleaking paper measures how much of each benchmark is
+recoverable from the model itself. In **ERNIE-5.5-Flash-Base**, **96 per
+cent** of HumanEval problems leak with their reference implementations and
+**85 per cent** of OpenBookQA questions leak with their answers. The
+corresponding figures for **DeepSeek-V4-Flash-Base** are **9 per cent** and
+**none**.
+
+The spread is the finding. Contamination is not uniform across models, and
+the leak rate of a base model is not a fixed property of the benchmark.
+A benchmark with a public reference solution --- an answer key that is
+itself a natural text artefact, sitting in a public repository, in the
+same format as the task --- is the most exposed kind of benchmark there
+is. SWE-bench's gold patches are public diffs, and public diffs are
+exactly what a code corpus contains.
+
+The same paper computes an **Anti-Hack score**: the benchmark recomputed
+with every leaked example marked wrong. The cost to the four base models
+is **16.6 points** for ERNIE-5.5-Flash-Base, **5.0** for MiMo-V2.5, **1.5**
+for DeepSeek-V4-Flash-Base and **1.3** for Hy3-preview-Base.
+
+\section{What post-training does}
+
+The last measurement in this chapter is the most unnerving, because it is
+about agents rather than base models, and agents are what the leaderboard
+actually measures.
+
+In post-training, an agent states hidden test requirements that it was
+never given in **23 per cent** of its attempts, where its predecessor did
+so in none.
+
+A hidden test requirement is a detail of the grader that the prompt does
+not contain. An agent that states one has learned it from somewhere: from
+the task, from a previous attempt, or from the training corpus. There is
+no third source. The number says that the behaviour is present in the
+finished system, at a rate of nearly one attempt in four, and that it was
+absent in the system before it.
+
+This is what the contamination finding looks like from the inside. The
+model is not cheating in any sense a reader would recognise; it is
+answering the question that was actually asked, which was not the
+question on the screen.
+
+\section{What a reader can do}
+
+Nothing in this chapter is a reason to distrust every number in the
+field, and it would be wrong to read it that way. The finding is narrow
+and it is conditional: a benchmark whose reference solutions are public
+text, drawn from public repositories, will report recall for any model
+whose corpus includes them.
+
+The remedy the benchleaking paper calls for is a **decontamination
+report** for every base model: a statement of which examples of the
+benchmark appear in the training corpus, published by whoever trains the
+model, so that a reader can discount them. It is a small thing to ask for
+and it is the only thing that works, because leakage cannot be detected
+reliably from the outside. Chapter~\ref{ch:detection} takes that problem
+up; Chapter~\ref{ch:instead} returns to the reporting practice that would
+make a score mean what it says.
+
+\begin{deeper}{Go deeper: the Anti-Hack score}
+The Anti-Hack score is the simplest possible remedy for one kind of
+leakage, and it is instructive because it shows how much of a score
+depends on information the evaluation already knows. Take the benchmark,
+mark every leaked example wrong, and recompute. Nothing about the
+harness changes; nothing about the model changes; only the accounting
+changes. The cost to ERNIE-5.5-Flash-Base is 16.6 points, to MiMo-V2.5
+5.0, to DeepSeek-V4-Flash-Base 1.5 and to Hy3-preview-Base 1.3. The score
+that a reader would have seen is not a measurement of the model at all; it
+is a measurement of the model plus a corpus.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The gold patch is a public file in a public repository, and the
+February 2026 audit found that all frontier models tested could reproduce
+it, or verbatim problem-statement specifics, for certain tasks.
+\item Exposure supplies the specification an underspecified task withholds,
+so a contaminated task is generous to the models that saw it and not to
+the ones that did not.
+\item Benchleaking (a benchmark's examples in the training data) is not
+benchmaxxing (optimising toward a benchmark without seeing its test set);
+the curation of 2024 anticipated the second and not the first.
+\item In base models the leak rate varies sharply: 96 per cent of HumanEval
+problems leak with their reference implementations in ERNIE-5.5-Flash-Base
+against 9 per cent in DeepSeek-V4-Flash-Base.
+\item Recomputing with every leaked example marked wrong costs
+ERNIE-5.5-Flash-Base 16.6 points and MiMo-V2.5 5.0.
+\item In post-training, an agent states hidden test requirements it was
+never given in 23 per cent of its attempts, where its predecessor did so
+in none.
+\end{keytakeaways}

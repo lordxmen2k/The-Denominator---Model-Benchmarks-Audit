@@ -18,7 +18,7 @@ correction over the family of nine tests with an adjusted $p = 0.0035$.
 
 The sharper cases are the ones where the sign changes.
 \code{agentless} against \code{epam-ai-run} reverses sign between
-\code{claude-3-5-sonnet} and \code{gpt-4o}: the interaction is $-75.5$
+\code{claude-3-5-sonet} and \code{gpt-4o}: the interaction is $-75.5$
 instances, or $-15.1$ percentage points, with an adjusted $p < 0.001$.
 \code{autocoderover} against \code{epam-ai-run} reverses as well, by
 $-83$ instances.
@@ -52,10 +52,35 @@ the result. The instances are the right unit because they are the shared
 randomness. Two submissions are not two independent draws from a
 population of attempts; they are two measurements on the same items.
 
-The tests are run on cell means, and there are nine of them. Holm
-correction is applied across that family of nine, not across each
-comparison separately, so the reported adjusted $p$-values are what
-survive the whole family rather than one test at a time.
+The tests are run on cell means, meaning the aggregate score of an
+occupied cell rather than the individual instance verdicts, and there
+are nine of them. Holm correction is applied across that family of nine,
+not across each comparison separately, so the reported adjusted
+$p$-values are what survive the whole family rather than one test at a
+time. Six of the nine do.
+
+\section{Two kinds of result}
+
+Not all of the nine tests do the same work, and the difference between
+them is the difference between a nuisance and a contradiction.
+
+A change of magnitude, such as the +44 instances between
+\code{epam-ai-run} and \code{sweagent}, rules out the claim that a
+scaffold's contribution is a constant. It says the loop and the model
+interact, but it leaves open which loop is ahead: a correction could
+still be written that was merely large.
+
+A reversal rules out more. When \code{agentless} and \code{epam-ai-run}
+trade places between two models, the ordering of the two scaffolds is a
+property of the pair of models and scaffolds, not a property of either
+one. There is no version of the leaderboard on which the same two rows
+mean the same thing for every model on the sheet, and no single number
+per scaffold that could be subtracted from every row.
+
+Both kinds exceed the noise of the instrument. The median distance
+between two submissions of the same configuration is 27 instances, and
+all three of the interactions above are larger than that floor. These
+are not differences that a rerun would erase.
 
 \section{What the reversals rule out}
 
@@ -65,21 +90,13 @@ every pair. Then $\delta(m)$ would be the same number for every $m$, the
 interaction $\delta(m_1) - \delta(m_2)$ would be zero, and all nine
 tests would come back null. Six do not.
 
-The magnitudes are not small either. The interaction between
-\code{epam-ai-run} and \code{sweagent} is +44 instances between
-\code{claude-3-5-sonnet} and \code{claude-4-sonnet}. The interaction
-between \code{agentless} and \code{epam-ai-run} is $-75.5$ instances,
-and between \code{autocoderover} and \code{epam-ai-run} it is $-83$.
-These are gaps of the same order as the ranges of Chapter~\ref{ch:ranges}
-and far larger than the median gap between adjacent ranks, which is one
-instance.
-
-A change of magnitude is suggestive. A reversal is decisive. When
-\code{agentless} and \code{epam-ai-run} trade places between two models,
-the ordering of the two scaffolds is a property of the pair of models
-and scaffolds, not a property of either one. There is no version of the
-leaderboard on which the same two rows mean the same thing for every
-model on the sheet.
+The magnitudes are not small either, and they are of a different order
+from the differences the leaderboard is usually argued over. The
+median gap between adjacent ranks in the top thirty is one instance.
+The median discordance between two systems, the number of instances on
+which they disagree, is 61. An interaction of $-75.5$ instances is
+larger than the disagreement that separates the leading entries from
+one another.
 
 \section{What this means for a leaderboard}
 
@@ -91,12 +108,26 @@ configuration is not recorded. This chapter establishes the third thing:
 the components of the rows are not separable, because their ordering
 depends on which model you hold fixed.
 
+The two results are not in conflict, and it is worth being precise
+about why. Part~II found that the top thirty cannot be told apart
+because so few instances separate them. This chapter finds that the
+loop's contribution is not constant, on a handful of cells where the
+differences are large enough to see. Crowding and model-dependence are
+different failures, and an artefact can have both: the rows at the top
+are not separable, and the gap between two scaffolds depends on the
+model you measure them with.
+
 The consequence for the reader is precise. The observed scaffold
 ordering depends on the model, and a fixed scaffold correction cannot
 recover a model ranking from these submissions. Not because the
 correction is hard to estimate, but because there is no constant to
 estimate. The correction you would need for one model is wrong for
 another, and in two of the observed cases it has the wrong sign.
+
+For a team choosing a scaffold, the practical reading is that the choice
+is a choice per model. A published ranking of scaffolds, of the kind
+that exists for models, is a ranking of the model each scaffold happened
+to be paired with.
 
 % FIGURE: fig:interaction-reversals  -- the scaffold ordering reverses with the model
 
@@ -122,6 +153,13 @@ That distinction matters for the next chapter, which is about what to do
 with a reversal once you have one. A cause you can name can be adjusted
 for. What the reversal demonstrates is that the adjustment is not
 constant, and that is enough.
+
+There is also an irony in how the test was possible. It required that
+both systems were run on the same instances by the same harness, and
+that the verdicts were published so that the comparison could be
+recomputed. The artefact records the verdicts better than anything else
+in the field records anything, and it records least well the one thing
+that says which system produced them.
 \end{deeper}
 
 \begin{keytakeaways}

@@ -8,8 +8,8 @@ Repair the structural LaTeX defects in the book's source.
   2. A mythbox or description item whose label is a \\textbf{...} group
      is rebuilt in the house form: the label alone inside the brackets
      on one source line, with the body text below it.
-  3. A stray closing brace immediately after an item's bracket is
-     removed.
+  3. A stray closing brace immediately after the label, or left inside
+     the optional argument, is removed.
 
 Usage: python3 build/fix_structure.py [file ...]
 """
@@ -17,11 +17,13 @@ import glob
 import re
 import sys
 
-TITLE = re.compile(r"\\(section|subsection|chapter|subsubsection)\{")
-ITEM = re.compile(r"\\item\[")
+TITLE_RE = re.compile(r"\\(section|subsection|subsubsection|chapter)\{")
+ITEM_RE = re.compile(r"\\item\[")
+TEXTBF = "\\textbf{"
 
 
 def match_bracket(s, i):
+    """i points at '['. Return the index of the matching ']' or -1."""
     depth = 0
     n = len(s)
     while i < n:
@@ -30,15 +32,16 @@ def match_bracket(s, i):
             depth += 1
         elif c == "}":
             depth -= 1
-        elif c == "[" and depth == 0:
-            depth += 1
         elif c == "]" and depth == 0:
+            # LaTeX ends an \item argument at the first closing bracket
+            # at brace depth zero; a nested '[' does not open a level.
             return i
         i += 1
     return -1
 
 
 def match_brace(s, i):
+    """i points at '{'. Return the index of the matching '}' or -1."""
     depth = 0
     n = len(s)
     while i < n:
@@ -53,29 +56,41 @@ def match_brace(s, i):
 
 
 def fix_titles(text):
-    """A title command with no closing brace on its line gets one."""
-    out = []
-    for line in text.split("\n"):
-        m = TITLE.search(line)
-        if m:
-            seg = line[m.end() - 1:]
-            opens = len(re.findall(r"(?<!\\)\{", seg))
-            closes = len(re.findall(r"(?<!\\)\}", seg))
-            if opens > closes:
-                line = line + "}"
-        out.append(line)
-    return "\n".join(out)
+    """Flatten a title whose closing brace is on a later line, and close a
+    title whose closing brace is missing altogether."""
+    out = text
+    pos = 0
+    while True:
+        m = TITLE_RE.search(out, pos)
+        if m is None:
+            return out
+        ob = m.end() - 1          # the '{' of the title
+        te = match_brace(out, ob)
+        if te == -1:
+            # no closing brace anywhere: close it on this line
+            nl = out.find("\n", m.start())
+            if nl == -1:
+                nl = len(out)
+            out = out[:nl] + "}" + out[nl:]
+            pos = nl + 1
+            continue
+        if "\n" in out[m.end():te]:
+            flat = re.sub(r"\s*\n\s*", " ", out[m.end():te]).strip()
+            rep = out[m.start():m.end() - 1] + "{" + flat + "}"
+            out = out[:m.start()] + rep + out[te + 1:]
+            pos = m.start() + len(rep)
+            continue
+        pos = te + 1
 
 
 def fix_items(text):
-    """Rebuild \\item[label] in the house form."""
     out = text
     pos = 0
     changed = 0
     while True:
-        m = ITEM.search(out, pos)
-        if not m:
-            return out, changed
+        m = ITEM_RE.search(out, pos)
+        if m is None:
+            break
         ob = m.end()
         cb = match_bracket(out, ob)
         if cb < 0:
@@ -83,12 +98,14 @@ def fix_items(text):
             continue
         content = out[ob:cb]
         after = out[cb + 1:]
-        tb = out.find("\\textbf{", ob)
-        if tb >= 0 and tb < cb:
-            te = match_brace(out, tb + len("\\textbf"))
-            if te > 0:
-                label = out[tb - len("\\textbf"):te + 1]
+        tb = out.find(TEXTBF, ob)
+        if tb != -1 and tb < cb:
+            te = match_brace(out, tb + len(TEXTBF))
+            if te != -1:
+                label = out[tb - len(TEXTBF):te + 1]
                 body = out[te + 1:cb].strip()
+                if body.startswith("}"):
+                    body = body[1:].strip()
                 tail = after
                 if tail.startswith("}"):
                     tail = tail[1:]
@@ -102,14 +119,15 @@ def fix_items(text):
                 changed += 1
                 pos = m.start() + len(rep)
                 continue
-        # no \textbf label: flatten the label onto one line
         flat = re.sub(r"\s*\n\s*", " ", content).strip()
-        rep = "\\item[" + flat + "]"
-        if after.startswith("}"):
-            after = after[1:]
-        out = out[:m.start()] + rep + after
+        tail = after
+        if tail.startswith("}"):
+            tail = tail[1:]
+        rep = "\\item[" + flat + "]" + tail
+        out = out[:m.start()] + rep
         changed += 1
         pos = m.start() + len(rep)
+    return out, changed
 
 
 def main():
@@ -118,10 +136,10 @@ def main():
         files = sorted(glob.glob("source/chapters/*.tex")) + \
             ["source/frontmatter.tex", "source/backmatter.tex"]
     for f in files:
-        s = open(f, encoding="utf-8").read()
-        s = fix_titles(s)
+        original = open(f, encoding="utf-8").read()
+        s = fix_titles(original)
         s, n = fix_items(s)
-        if s != open(f, encoding="utf-8").read():
+        if s != original:
             open(f, "w", encoding="utf-8").write(s)
             print("%-30s %d items rebuilt" % (f, n))
 

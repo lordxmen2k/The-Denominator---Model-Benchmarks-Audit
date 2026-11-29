@@ -13,7 +13,7 @@
 \contentsline {section}{\numberline {2.3}What the benchmark is for}{8}{section.2.3}%
 \contentsline {section}{\numberline {2.4}The three problems OpenAI found in the original}{8}{section.2.4}%
 \contentsline {section}{\numberline {2.5}The harness, and what it publishes}{9}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Ninety-Three Developers, Sixteen Hundred and Ninety-Nine Samples, Five Hundred Kept}{11}{chapter.3}%
+\contentsline {chapter}{\numberline {3}Ninety-Three Developers, Sixteen Hundred and Ninety-Nine}{11}{chapter.3}%
 \contentsline {section}{\numberline {3.1}The problem in one sentence}{11}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Ninety-three developers and a rubric}{11}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Three labels, and the worst one wins}{12}{section.3.3}%

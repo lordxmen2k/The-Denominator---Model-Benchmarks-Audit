@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build "The Quantum Ledger" to PDF.
+# Build "The Denominator" to PDF.
 # Usage: ./build.sh
 set +e
 cd "$(dirname "$0")"
@@ -32,10 +32,8 @@ print("body word count:", words)
 pathlib.Path("source/.wordcount").write_text(str(words), encoding="utf-8")
 PY
 
-# 1b. figures: four computed charts, then five schematic diagrams.
-# One generator per figure, so that no stale copy can overwrite a good one.
+# 1b. figures: nine computed charts.
 python3 build/make_figures.py >/dev/null || echo "WARNING: make_figures.py failed"
-python3 build/make_diagrams.py >/dev/null || echo "WARNING: make_diagrams.py failed"
 
 # 2. typeset
 cd "$SRC"
@@ -60,6 +58,6 @@ PY
 xelatex -interaction=nonstopmode main.tex >/dev/null
 xelatex -interaction=nonstopmode main.tex >/dev/null
 cd ..
-cp "$SRC/main.pdf" "$OUT/The-Quantum-Ledger.pdf"
+cp "$SRC/main.pdf" "$OUT/The-Denominator.pdf"
 echo "PAGES=$PAGES (of $TOTAL including covers)  WORDS=$WORDS"
-pdfinfo "$OUT/The-Quantum-Ledger.pdf" | head -12
+pdfinfo "$OUT/The-Denominator.pdf" | head -12

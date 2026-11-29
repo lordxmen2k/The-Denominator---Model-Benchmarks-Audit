@@ -23,6 +23,13 @@ of scaffold, with the model held constant, moves the score further than
 the whole leaderboard's top thirty moves. Everything else here is the
 audit of that statement.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_ranges.pdf}
+\caption{What moves a score on this leaderboard. The within-model scaffold range is larger than the entire spread of the top thirty, and the spread is larger than the replication floor for a single pair submitted twice.}
+\label{fig:fig_ranges}
+\end{figure}
+
 \section{The ranges in full}
 
 The 29.8-point figure is the largest case. Across every model on the
@@ -188,19 +195,19 @@ middle two are the instrument's own properties. The third is the one
 that appears on the leaderboard.
 
 \begin{commonmyths}
-\item[\textbf{``Scaffolds matter more than models.''}]
+\item \textbf{``Scaffolds matter more than models.''}
 The fit gives a scaffold-effect range of 37.6 percentage points against
 47.9 for models, a ratio of 0.78. The claim is not about which is
 larger. It is about what a leaderboard that prints only the pair can
 separate at all.
 
-\item[\textbf{``An $R^2$ of 0.989 explains nearly all of the score.''}]
+\item \textbf{``An $R^2$ of 0.989 explains nearly all of the score.''}
 It is the fit of a two-way additive model on 20 cells, 10 scaffolds and
 7 models, and these are observational associations on a sparse core with
 team effort and co-optimisation confounded, not causal effects and not
 fractions of variance explained.
 
-\item[\textbf{``A 29.8-point swing makes the leaderboard nonsense.''}]
+\item \textbf{``A 29.8-point swing makes the leaderboard nonsense.''}
 It means the leaderboard's unit is a configuration. The instrument is
 measuring what it measures; what fails is the reading that treats a row
 as though it were a model.

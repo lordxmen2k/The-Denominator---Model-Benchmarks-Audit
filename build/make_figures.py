@@ -161,15 +161,21 @@ def fig_nesting():
         ax.text(x[i] - w / 2, observed[i] + 0.015, "%.3f" % observed[i],
                 ha="center", va="bottom", fontsize=6.4, color=ACCENT)
         ax.text(x[i], 0.03, "excess +%.3f" % (observed[i] - baseline[i]),
-                ha="center", va="bottom", fontsize=6.4, color=AMBER)
+                ha="center", va="bottom", fontsize=6.4, color=AMBER,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=1.0, alpha=0.9))
 
     ax.set_xticks(x)
     ax.set_xticklabels(bands)
-    ax.set_ylim(0, 1.06)
+    ax.set_ylim(0, 1.22)
     ax.set_ylabel("coverage coefficient")
     ax.set_xlabel("ability band (resolved instances)")
     ax.set_title("Nested, not complementary")
-    ax.legend(loc="lower right", fontsize=6.8)
+    # the legend sits inside the axes, in the clear band above the
+    # tallest bar label, so that it clears both the excess annotations
+    # at the foot of each pair and the figure title above the axes
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=2,
+              fontsize=6.8, columnspacing=1.8, handlelength=1.5,
+              frameon=True, facecolor=BG, edgecolor="none", framealpha=0.92)
     save(fig, "fig_nesting")
 
 
@@ -223,14 +229,19 @@ def fig_ranges():
 
 # ---------------------------------------------------------------------------
 def fig_funnel():
-    fig, ax = plt.subplots(figsize=(4.6, 2.3))
+    fig, ax = plt.subplots(figsize=(4.6, 2.4))
     style(ax)
 
-    stages = ["annotated\n(1,699 random samples)",
-              "passed the filter\n(31.7% kept)",
-              "sampled into\nSWE-bench Verified",
-              "audited in 2026\n(o3 failed on 64 runs)",
-              "materially defective\n(59.4% of those audited)"]
+    # The axis carries the stage names only. The parenthetical rates
+    # (31.7 per cent kept, o3 failing on 64 runs, 59.4 per cent
+    # materially defective) are set in the paragraph immediately above
+    # the figure, where they can be read at full size; at 6.2 pt on a
+    # five-column axis they collide with their neighbours.
+    stages = ["annotated",
+              "passed the\nfilter",
+              "sampled into\nVerified",
+              "audited\nin 2026",
+              "materially\ndefective"]
     values = [1699, 539, 500, 138, 82]
     colours = [ACCENTDIM, ACCENTDIM, ACCENT, AMBER, AMBER]
 
@@ -241,7 +252,8 @@ def fig_funnel():
                 fontsize=7.2, color=TXT, weight="bold")
 
     ax.set_xticks(x)
-    ax.set_xticklabels(stages, fontsize=6.2)
+    ax.set_xticklabels(stages, fontsize=6.6)
+    ax.set_xlim(-0.62, len(stages) - 0.38)
     ax.set_ylim(0, 1950)
     ax.set_ylabel("samples")
     ax.set_title("From the curation to the audit")

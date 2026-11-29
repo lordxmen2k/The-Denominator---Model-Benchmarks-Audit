@@ -284,3 +284,51 @@ A benchmark that was built by filtering to remove ambiguity has, within
 eighteen months, become an instrument in which the differences between
 the leaders are carried by a set of instances smaller than the original
 annotation sample.
+
+## 9. Corrections made in preparation
+
+Every entry below was found by the build's own verification and fixed at
+the root. None of them changes a number, a quotation or a claim; they
+are the defects listed in the build notes.
+
+1. **The mythbox item labels.** In ch12, ch13 and ch16 the optional
+   argument of `\item` was written by hand inside a tcolorbox, where it
+   is read as a macro argument. Nine items were affected. The labels
+   lost their bullets and overhung the left trim by as much as 43 pt.
+   All nine now use the house idiom, `\item \textbf{...}`.
+2. **The enumeration label in ch03.** The label is set in a monospace
+   face at 11 pt, which is 13.25 pt wide, but enumitem computed a
+   label width of 10.45 pt. The label overhung the left margin by
+   2.8 pt. The list's `leftmargin`, `labelwidth` and `labelsep` are now
+   set explicitly.
+3. **The funnel figure.** The five x-axis labels were prose-length and
+   collided with one another. The axis now carries the stage names only;
+   the rates — 31.7 per cent kept, o3 failing on 64 runs, 59.4 per cent
+   materially defective — are set in the paragraph immediately above the
+   figure, where they can be read at full size. The counts on the bars
+   are unchanged.
+4. **The nesting figure.** The legend was drawn over the amber excess
+   annotations, and, when moved above the axes, over the figure title.
+   It now sits inside the axes in the clear band above the tallest bar,
+   and the excess annotations carry a background so they read over the
+   bars.
+5. **The back cover carried the wrong title.** It read "THE QUANTUM
+   LEDGER", carried over from the sibling project. It now reads "THE
+   DENOMINATOR".
+6. **The identity block was stated three times** — in the preamble and in
+   each cover document — so that the DOI had to be changed in three
+   places. It is now in `source/identity.tex`, read by all three, and
+   the DOI is a single edit.
+7. **One figure was orphaned.** `fig_ranges` was generated but never
+   placed in the manuscript, because the placement script had run
+   against a draft of ch13 that did not yet carry the anchor. It is now
+   placed, and the List of Figures carries all nine.
+8. **Markdown bold written by hand printed literally** in five chapters
+   and in the back matter. It was converted to `\textbf{}`.
+9. **The build script was the sibling project's.** It wrote the output
+   as `The-Quantum-Ledger.pdf` and ran a leftover diagram generator
+   from that project. Both were corrected, and four orphaned figures
+   from the sibling project were removed from this repository.
+
+The final sweep over the rendered PDF finds no word outside the text
+block, no overlapping pair of words, and no stray markup.

@@ -2,3 +2,6 @@
 # to inspect the book, and the scratch copies made before a repair pass
 .render/
 .bak/
+
+# scratch directories used while diagnosing a single page
+.test/

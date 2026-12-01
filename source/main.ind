@@ -28,7 +28,6 @@
   \indexspace
 
   \item failure trace, \hyperpage{110}
-  \item Frontier decoder, \hyperpage{4}, \hyperpage{39}
 
   \indexspace
 
@@ -41,7 +40,6 @@
   \indexspace
 
   \item leaderboard, \hyperpage{97}, \hyperpage{116}
-  \item Leakage, \hyperpage{107}
   \item lucky pass, \hyperpage{116}
 
   \indexspace
@@ -57,8 +55,6 @@
 
   \item test case, \hyperpage{87}
   \item test suite, \hyperpage{99}
-  \item Threshold, \hyperpage{14}, \hyperpage{38}, \hyperpage{45}, 
-		\hyperpage{90}, \hyperpage{125}
   \item trust inflation, \hyperpage{135}
 
   \indexspace
